@@ -9,12 +9,12 @@
     <meta name="referrer" content="no-referrer" />
     <title>CampusVerse · Robot studio</title>
     <link rel="icon" href="./assets/public-mark-DuikoLV6.svg" />
-    <script type="module" crossorigin src="./assets/world-DXITgKNI.js"></script>
+    <script type="module" crossorigin src="./assets/world-Cf27kKre.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="modulepreload" crossorigin href="./assets/three-core-CXkKQ4vr.js">
-    <link rel="modulepreload" crossorigin href="./assets/three-renderer-Bzce_YGe.js">
-    <link rel="modulepreload" crossorigin href="./assets/steps-HyQJOT3k.js">
-    <link rel="stylesheet" crossorigin href="./assets/world-4NMMmD7X.css">
+    <link rel="modulepreload" crossorigin href="./assets/three-core-z2-DbIbZ.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-renderer-DyIL7ydx.js">
+    <link rel="modulepreload" crossorigin href="./assets/steps-DEKg2zzE.js">
+    <link rel="stylesheet" crossorigin href="./assets/world-KJhCW1Ly.css">
   </head>
   <body>
     <canvas id="view" aria-label="Campus simulation in metres"></canvas>
@@ -41,6 +41,37 @@
             /></label>
             <select id="building" class="latch" aria-label="Building"></select>
             <div id="floors" aria-label="Floor"></div>
+            <div id="entryPanel" hidden>
+              <div class="entryTitle">Path ⇄ Ground floor</div>
+              <div class="entry-options">
+                <label>Entrance<select id="entryChoice" class="latch"></select></label>
+                <label
+                  >Test width<select id="gap" class="latch">
+                    <option value="0.9">0.90 m</option>
+                    <option value="1.16">1.16 m</option>
+                    <option value="1.6" selected>1.60 m</option>
+                    <option value="2">2.00 m</option>
+                  </select></label
+                >
+              </div>
+              <label
+                >Start position<select id="offset" class="latch">
+                  <option value="0.2">20 cm left</option>
+                  <option value="0.1">10 cm left</option>
+                  <option value="0" selected>Centred</option>
+                  <option value="-0.1">10 cm right</option>
+                  <option value="-0.2">20 cm right</option>
+                </select></label
+              >
+              <label id="shapeLabel"
+                >Wall clearance model<select id="shape" class="latch">
+                  <option value="box">Oriented body + 6 cm</option>
+                  <option value="disk">Body circle + 6 cm</option>
+                </select></label
+              >
+              <button class="latch" id="enter">Start at entrance</button>
+              <div id="entranceTip">Assumed width and level landing. Access is unverified.</div>
+            </div>
             <div id="roomRow">
               <label>Room · jump to centre<select id="room" class="latch"></select></label>
             </div>
@@ -84,8 +115,8 @@
             <button id="stock" class="latch">Reset to standard robot</button>
             <div id="joints"></div>
             <p>
-              Primitives or binary STL selected with the URDF. No remote assets. The base uses a circular
-              clearance proxy at its initial joint positions. Wheels, joints and heights are
+              Primitives or binary STL selected with the URDF. No remote assets. Imported robots use a
+              circular clearance proxy at their initial joint positions. Wheels, joints and heights are
               illustrative. No physics or hardware control.
             </p>
           </section>
@@ -148,6 +179,9 @@
         ><button id="top">Plan</button>
       </div>
       <div id="hud">
+        <div id="routeZone" hidden></div>
+        <button id="trial" hidden>Run &amp; record approach</button>
+        <div id="outcome" role="status" hidden></div>
         <div id="telemetry"></div>
         <div id="prompt">WASD or arrows · Drag to orbit · Tap a surface to relocate</div>
       </div>

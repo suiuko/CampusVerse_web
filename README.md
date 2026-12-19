@@ -8,17 +8,25 @@ CampusVerse is a browser-based research demonstrator for outdoor robot navigatio
 
 The **mini map** in the upper left shows your position in Walk mode and the camera focus in Explore. North stays up. The arrow tracks heading and the blue line follows the planned route. Tap the map for a campus overview or press the minus button to fold it.
 
+## Cross an entrance
+
+[Drive into Fulton](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&entry=n9469334108&gap=1.16&drive=ackermann&shape=box) · [Try the same door with a circular footprint](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&entry=n9469334108&gap=1.16&drive=ackermann&shape=disk) · [Approach Chichester I](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=r9969122&entry=n5204197379&view=eye)
+
+Select **Run & record approach**. The simulated robot drives from the mapped path to a point one metre inside or stops at an obstacle. Switch to **Onboard** for the camera view and **Capture** to replay or export. Your recording stays in the current tab until you save it.
+
+Six path-to-door connections are available at four Sussex buildings. Open **Scene** to change the entrance, assumed width, lateral offset or clearance model. In the 1.16 m Fulton example, the stock Ackermann robot fits when aligned. A circular footprint reserves space for every heading and stops sooner. This is a simulation with assumed level landings. Access and clearances have not been verified on site.
+
 ## Drive a robot
 
 [Sussex · Fulton ground floor](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&floor=G&view=top) · [Chichester I](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=r9969122&floor=G) · [Brighton Falmer outdoors](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&view=follow)
 
 1. Choose **Studio** in the campus map. Use **Scene** to jump between buildings and available floors. Tap the building name on a small screen to open the controls.
 2. Pick **Differential** or **Ackermann** in **Robot**. Use W/A/S/D, arrow keys or the joystick. Drag to orbit. Tap a clear surface to reposition before recording. Try **Follow**, **Onboard** and **Plan**.
-3. Select a local URDF and any binary STL meshes together to view your own robot. Keep the original files on your device. Collision checks use a circular footprint. The imported model controls appearance and size, while the drive selector sets the motion.
+3. Select a local URDF and any binary STL meshes together to view your own robot. Keep the original files on your device. Imported robots use a circular footprint. The imported model controls appearance and size, while the drive selector sets the motion.
 4. Use **Capture** to record simulated poses, controls, blocked motion and a horizontal range scan. Save the JSON before leaving. Replay runs the commands again and compares the frames. **RGB** saves the current render.
 5. Stop recording and open **Export RGB-D dataset**. Choose 1, 2 or 10 Hz, then **Save RGB-D ZIP**. Continue from the automatically selected tick for a longer episode. Each download contains the episode, calibration, simulated 320 × 240 colour PNGs and axial depth in millimetres as unsigned 16-bit NumPy arrays. Zero means no depth. Images use an assumed level forward camera. The scene, including indoor ceilings, is approximate. Keep exports containing any private overlays local.
 
-This kinematic sandbox has no hardware connection. Mapped interiors cover parts of five Sussex buildings on eight floors. Door openings, wall heights, vegetation and building appearance include visual assumptions. Floor changes jump directly between layers. Brighton currently offers an exterior scene. Check the [Sussex floor directory](https://www.sussex.ac.uk/studentsystems/plans/roomplan.php) and [Brighton campus guide](https://www.brighton.ac.uk/about-us/contact-us/maps/falmer-campus.aspx) for university information. CampusVerse is an independent research project.
+This kinematic sandbox has no hardware connection. Mapped interiors cover parts of five Sussex buildings on eight floors. Door openings, wall heights, vegetation and building appearance include visual assumptions. Moving between numbered floors uses a scene switch. Brighton currently offers an exterior scene. Check the [Sussex floor directory](https://www.sussex.ac.uk/studentsystems/plans/roomplan.php) and [Brighton campus guide](https://www.brighton.ac.uk/about-us/contact-us/maps/falmer-campus.aspx) for university information. CampusVerse is an independent research project.
 
 ## Shared survey budget
 
@@ -26,7 +34,7 @@ The [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 
 
 In the time-budget view, both strategies face the same 288 simulated scenarios. Unvisited sites keep the original route. At five assumed minutes per stop, allowing 20 minutes per campus gave 14 extra arrivals for the original scores and 7 for calibration. With 75 minutes the gains were 40 and 47. This exploratory comparison reuses the shortlisted sites and assumes a walking speed. Field times are still unknown.
 
-Only one Sussex gap in the historical laser sample was repeatable across dates. It was offset from the map centreline and remains unverified. The [phone form](https://suiuko.github.io/CampusVerse_web/collect.html) opens empty and accepts separately supplied local plans. The form sends no observations. Physical paired navigation has yet to be verified.
+One Sussex road segment showed a repeatable obstacle gap in the historical laser sample. Further checks along that segment could not confirm its full usable width. The [phone form](https://suiuko.github.io/CampusVerse_web/collect.html) opens empty and accepts separately supplied local plans. The form sends no observations. Physical paired navigation has yet to be verified.
 
 ## More studies
 
@@ -69,6 +77,8 @@ The [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 
 - **Simulation** — Budget comparisons and MuJoCo runs are computational experiments. The route checks and proposed visits do not establish real-world accessibility or robot performance. No real robot outcomes are claimed.
 
 ## 中文介绍
+
+**[从室外驶入 Fulton](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&entry=n9469334108&gap=1.16&drive=ackermann&shape=box)**。点击 **Run & record approach** 录制一次直行。打开 **Onboard** 看车载视角，在 **Capture** 里回放或导出。切换到[圆形边界](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&entry=n9469334108&gap=1.16&drive=ackermann&shape=disk)可以比较同一辆车面对同一扇门时的不同判断。Sussex 共开放 4 栋楼的 6 个入口场景，宽度和水平平台均为仿真假设。入口是否开放及真机通行条件尚未核验。
 
 直接进入 [Sussex 的 Fulton 底层](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&floor=G&view=top) 或 [Brighton Falmer 室外](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&view=follow)。手机点楼名展开面板。在 **Scene** 选楼层，**Robot** 选底盘或加载本地 URDF 和二进制 STL，再用摇杆或方向键移动。**Capture** 可保存模拟位姿、控制、受阻事件和合成测距，再按指令回放。切换场景前先导出文件。
 
