@@ -8,6 +8,12 @@ CampusVerse is a browser-based research demonstrator for outdoor robot navigatio
 
 The **mini map** in the upper left shows your position in Walk mode and the camera focus in Explore. North stays up. The arrow tracks heading and the blue line follows the planned route. Tap the map for a campus overview or press the minus button to fold it.
 
+## Try the new studies
+
+- **[Chichester II window viewer](https://suiuko.github.io/CampusVerse_web/splat.html)** — Move the camera slider, then drag the divider to compare a single baked texture and 3D Gaussian splatting at 32 positions. The public page contains reviewed renders. Anyone with the matching local file can render directly with WebGL 2. The model stays in the browser tab. Glass and oblique views still show streaks.
+- **[Which surveys change arrivals?](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot)** — Select a robot, campus, budget and width scenario. At six sites per campus per robot the reference simulation gained 31 arrivals across 96 comparisons. The same rankings gained 18 when we changed the assumed widths. Each comparison reveals one local width. No physical robot trials have been completed.
+- **[Sussex stairs](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&ground=steps)** · **[Brighton hedges](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=walk&ground=road)** · **[Sussex pavement](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&ground=road)** — Open Layers for more street views. Riser dimensions, untagged counts, pavement widths and planting details are illustrative. These features do not change route costs.
+
 ## Take a short tour
 
 | Open a scene | What to try |
@@ -43,6 +49,12 @@ The [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 
 - **Simulation** — Budget comparisons and MuJoCo runs are computational experiments. The route checks and proposed visits do not establish real-world accessibility or robot performance. No real robot outcomes are claimed.
 
 ## 中文介绍
+
+打开 [Chichester II 窗带对照](https://suiuko.github.io/CampusVerse_web/splat.html)，拖动相机滑块，在同一视角比较固定贴图与高斯渲染。公网默认提供 32 组经检查的渲染图。持有匹配模型的用户可在本机用 WebGL 2 实时绘制，文件不会上传。当前只覆盖一小段窗带，斜视角仍有拖影。
+
+[补测收益实验](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 支持切换校区、机器人、预算与仿真假设。每校每种机器人各选 6 区时，96 个配对仿真情景合计净增 31 次到达。固定排序并改变假设宽度后净增 18 次。各情景分别模拟单个区域的信息更新，同一路线的宽度情景并非独立样本。当前没有真机配对结果。
+
+进入 [Sussex 台阶](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&ground=steps) 或 [Brighton 绿篱车道](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=walk&ground=road)，可通过 Layers 选择其他近景。台阶尺寸、缺失的阶数、铺装宽度和植物形态使用示意值，不参与通行判定。
 
 [第十阶段交互对比](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 可以切换北门新旧剖面、逐视角查看 Chichester II 的两次渲染，并比较不同补测预算。网站只展示审核过的衍生图和汇总结果。激光轮廓是历史记录的局部估计，不能用来判断真机净空。838 个候选片段已全部复核，保留原安装外参。
 
