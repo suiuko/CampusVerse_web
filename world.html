@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head><meta name="campusverse-static" content="1">
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>CampusVerse · Robot studio</title>
+    <link rel="icon" href="./assets/public-mark-DuikoLV6.svg" />
+    <script type="module" crossorigin src="./assets/world-D76VHea9.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-core-CXkKQ4vr.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-renderer-Bzce_YGe.js">
+    <link rel="modulepreload" crossorigin href="./assets/steps-Bznu4dns.js">
+    <link rel="stylesheet" crossorigin href="./assets/world-4NMMmD7X.css">
+  </head>
+  <body>
+    <canvas id="view" aria-label="Campus simulation in metres"></canvas>
+    <header>
+      <a id="home" href="./"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%20fill='none'%3e%3cpath%20d='m2%2024%2018%2010%2018-10v5L20%2039%202%2029Z'%20fill='%23174fe0'/%3e%3cpath%20d='m2%2016%2018%2010%2018-10v5L20%2031%202%2021Z'%20fill='%235c90ff'/%3e%3cpath%20d='M2%2011%2020%201l18%2010-18%2010Z'%20fill='%232362f5'/%3e%3cpath%20d='m20%2021%2018-10v3L20%2024Z'%20fill='%231646c3'/%3e%3cpath%20d='M2%2011%2020%2021v3L2%2014Z'%20fill='%23437cff'/%3e%3c/svg%3e" alt="" />CampusVerse</a
+      ><strong>Robot studio</strong><span class="sim"><i></i>Simulation</span
+      ><a href="./lab.html?tab=pilot">Lab ↗</a>
+    </header>
+    <div id="loading">Preparing the campus…</div>
+    <div id="studio" hidden>
+      <aside>
+        <button id="collapse" aria-expanded="true">
+          <span id="where">Scene</span><span id="chevron">⌃</span>
+        </button>
+        <div id="tools">
+          <div class="tabs">
+            <button id="sceneTab" aria-pressed="true">Scene</button><button id="robotTab">Robot</button
+            ><button id="dataTab">Capture</button>
+          </div>
+          <section id="scene">
+            <label>Campus<select id="campus" class="latch"></select></label>
+            <label
+              >Find a building<input id="query" class="latch" type="search" placeholder="Search by name"
+            /></label>
+            <select id="building" class="latch" aria-label="Building"></select>
+            <div id="floors" aria-label="Floor"></div>
+            <div id="roomRow">
+              <label>Room · jump to centre<select id="room" class="latch"></select></label>
+            </div>
+            <p id="source"></p>
+            <div class="links">
+              <a id="visit">Walk outside ↗</a><a href="./splat.html" id="window" hidden>3DGS detail ↗</a>
+            </div>
+            <div class="links">
+              <a id="official" rel="noopener" target="_blank">University guide ↗</a
+              ><a href="./collect.html">Field form ↗</a>
+            </div>
+            <details>
+              <summary>Local floor overlay</summary>
+              <p>
+                Only use plans you can access and adapt. Import a registered local floor in metres. This
+                tab keeps it in memory. Switching buildings discards it.
+              </p>
+              <button id="template">Example format ↓</button>
+              <label class="load"
+                >Open floor JSON<input type="file" accept=".json" id="floorFile" class="latch"
+              /></label>
+            </details>
+          </section>
+          <section id="robot" hidden>
+            <label
+              >Drive model<select id="drive" class="latch">
+                <option value="differential">Differential</option>
+                <option value="ackermann">Ackermann</option>
+              </select></label
+            >
+            <p id="kinematics"></p>
+            <div id="model"></div>
+            <label class="load"
+              >Load URDF + STL<input
+                id="urdf"
+                class="latch"
+                type="file"
+                multiple
+                accept=".xml,.urdf,.stl"
+            /></label>
+            <button id="stock" class="latch">Reset to standard robot</button>
+            <div id="joints"></div>
+            <p>
+              Primitives or binary STL selected with the URDF. No remote assets. The base uses a circular
+              clearance proxy at its initial joint positions. Wheels, joints and heights are
+              illustrative. No physics or hardware control.
+            </p>
+          </section>
+          <section id="data" hidden>
+            <h2>Simulated episodes</h2>
+            <p>
+              Record pose, commands, blocked motion and a 72-beam horizontal scan of wall and hedge lines
+              at 10 Hz of simulation time. No real sensors or ground truth.
+            </p>
+            <button id="record" class="accent">Start recording</button>
+            <p id="duration">0 frames · 0.0 s</p>
+            <div class="links">
+              <button id="save" disabled>Save JSON</button><button id="shot">RGB ↓</button>
+            </div>
+            <button id="replay" disabled>Replay commands</button>
+            <label class="load"
+              >Open episode<input type="file" class="latch" accept=".json" id="episode"
+            /></label>
+            <p>
+              Files stay in this tab until saved. Open an episode on the same campus, layer and robot to
+              re-run the commands. Save before leaving. Maximum 5 simulated minutes.
+            </p>
+          </section>
+        </div>
+      </aside>
+      <div id="radar">
+        <canvas id="map" width="400" height="400" aria-label="Local map, grid north up"></canvas
+        ><span>N ↑</span><b id="scale"></b>
+      </div>
+      <div id="views">
+        <button id="follow" title="Follow robot">Follow</button><button id="eye">Onboard</button
+        ><button id="top">Plan</button>
+      </div>
+      <div id="hud">
+        <div id="telemetry"></div>
+        <div id="prompt">WASD or arrows · Drag to orbit · Tap a surface to relocate</div>
+      </div>
+      <div id="joystick"><div></div></div>
+      <span id="pointer" hidden></span>
+      <div id="marker" hidden></div>
+      <div id="toast" role="status" hidden></div>
+      <footer>
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"
+          >© OpenStreetMap contributors</a
+        >
+        ·
+        <a
+          href="https://environment.data.gov.uk/dataset/13787b9a-26a4-4775-8523-806d13af58fc"
+          target="_blank"
+          rel="noopener"
+          >© Environment Agency 2022</a
+        >
+        · <a href="./lab.html?tab=pilot">Sources</a>
+      </footer>
+    </div>
+  </body>
+</html>

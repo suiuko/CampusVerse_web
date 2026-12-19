@@ -8,7 +8,24 @@ CampusVerse is a browser-based research demonstrator for outdoor robot navigatio
 
 The **mini map** in the upper left shows your position in Walk mode and the camera focus in Explore. North stays up. The arrow tracks heading and the blue line follows the planned route. Tap the map for a campus overview or press the minus button to fold it.
 
-## Try the new studies
+## Drive a robot
+
+[Sussex · Fulton ground floor](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&floor=G&view=top) · [Chichester I](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=r9969122&floor=G) · [Brighton Falmer outdoors](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&view=follow)
+
+1. Choose **Studio** in the campus map. Use **Scene** to jump between buildings and available floors. Tap the building name on a small screen to open the controls.
+2. Pick **Differential** or **Ackermann** in **Robot**. Use W/A/S/D, arrow keys or the joystick. Drag to orbit. Tap a clear surface to reposition before recording. Try **Follow**, **Onboard** and **Plan**.
+3. Select a local URDF and any binary STL meshes together to view your own robot. Keep the original files on your device. Collision checks use a circular footprint. The imported model controls appearance and size, while the drive selector sets the motion.
+4. Use **Capture** to record simulated poses, controls, blocked motion and a horizontal range scan. Save the JSON before leaving. Replay runs the commands again and compares the frames. **RGB** saves the current render.
+
+This kinematic sandbox has no hardware connection. Mapped interiors cover parts of five Sussex buildings on eight floors. Door openings, wall heights, vegetation and building appearance include visual assumptions. Floor changes jump directly between layers. Brighton currently offers an exterior scene. Check the [Sussex floor directory](https://www.sussex.ac.uk/studentsystems/plans/roomplan.php) and [Brighton campus guide](https://www.brighton.ac.uk/about-us/contact-us/maps/falmer-campus.aspx) for university information. CampusVerse is an independent research project.
+
+## Shared survey budget
+
+The [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) shows what happened in **simulation** when both drives shared six checks per campus. Each strategy picked its own routes. On 96 reference scenarios the original ranking gained 25 arrivals after disclosure and the calibrated ranking gained 30. On 192 additional scenarios the gains were 39 and 48. The extra nine arrivals all came from Ackermann. Repeated widths on one route are related observations.
+
+Only one Sussex gap in the historical laser sample was repeatable across dates. It was offset from the map centreline and remains unverified. The [phone form](https://suiuko.github.io/CampusVerse_web/collect.html) opens empty and accepts separately supplied local plans. The form sends no observations. Physical paired navigation has yet to be verified.
+
+## More studies
 
 - **[Chichester II window viewer](https://suiuko.github.io/CampusVerse_web/splat.html)** — Move the camera slider, then drag the divider to compare a single baked texture and 3D Gaussian splatting at 32 positions. The public page contains reviewed renders. Anyone with the matching local file can render directly with WebGL 2. The model stays in the browser tab. Glass and oblique views still show streaks.
 - **[Which surveys change arrivals?](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot)** — Select a robot, campus, budget and width scenario. At six sites per campus per robot the reference simulation gained 31 arrivals across 96 comparisons. The same rankings gained 18 when we changed the assumed widths. Each comparison reveals one local width. No physical robot trials have been completed.
@@ -49,6 +66,12 @@ The [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 
 - **Simulation** — Budget comparisons and MuJoCo runs are computational experiments. The route checks and proposed visits do not establish real-world accessibility or robot performance. No real robot outcomes are claimed.
 
 ## 中文介绍
+
+直接进入 [Sussex 的 Fulton 底层](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&floor=G&view=top) 或 [Brighton Falmer 室外](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&view=follow)。手机点楼名展开面板。在 **Scene** 选楼层，**Robot** 选底盘或加载本地 URDF 和二进制 STL，再用摇杆或方向键移动。**Capture** 可保存模拟位姿、控制、受阻事件和合成测距，再按指令回放。切换场景前先导出文件。
+
+室内几何来自公开地图，目前覆盖 Sussex 5 栋楼的部分区域，共 8 层。门宽、墙高为示意值，切层采用跳转。Brighton 暂时只提供室外场景。网页运动学体验、物理仿真、历史激光估计和真机记录分开处理。
+
+在两种底盘共用 12 个补测区的仿真中，参考情景净新增到达由 25 提升到 30。另测 8 档净宽时由 39 提升到 48，差额来自 Ackermann。不同排序选择了不同路线。历史激光仅有一处跨日期稳定间隙，仍需核实。[手机空表](https://suiuko.github.io/CampusVerse_web/collect.html) 只接收另行提供的本机计划。
 
 打开 [Chichester II 窗带对照](https://suiuko.github.io/CampusVerse_web/splat.html)，拖动相机滑块，在同一视角比较固定贴图与高斯渲染。公网默认提供 32 组经检查的渲染图。持有匹配模型的用户可在本机用 WebGL 2 实时绘制，文件不会上传。当前只覆盖一小段窗带，斜视角仍有拖影。
 
