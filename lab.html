@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+  <head><meta name="campusverse-static" content="1">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f7fb" />
+    <meta
+      name="description"
+      content="Compare active survey policies, replay MuJoCo trials and prepare field checks at Sussex and Brighton Falmer. Simulation results and field plans are separate."
+    />
+    <title>Research Lab · CampusVerse</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/lab.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a id="brand" href="/"
+          ><svg viewBox="0 0 40 40" aria-hidden="true">
+            <path d="m2 24 18 10 18-10v5L20 39 2 29Z" fill="#174fe0" />
+            <path d="m2 16 18 10 18-10v5L20 31 2 21Z" fill="#5c90ff" />
+            <path d="M2 11 20 1l18 10-18 10Z" fill="#2362f5" /></svg
+          >CampusVerse</a
+        >
+        <span class="name">Research Lab</span>
+        <a id="explorer" href="/" aria-label="3D explorer"
+          ><i data-lucide="box"></i><span>3D explorer</span></a
+        >
+        <a id="atlas" href="/field.html" aria-label="Field Atlas"
+          ><i data-lucide="map"></i><span>Field Atlas</span></a
+        >
+        <button id="share" aria-label="Copy share link" class="primary" disabled>
+          <i data-lucide="share-2"></i><span>Share</span>
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1>Active reconstruction</h1>
+          <p>Which regions should a robot survey first?</p>
+        </div>
+        <a
+          href="/study.json"
+          download="CampusVerse-simulation.json"
+          id="download"
+          aria-label="Download simulation data"
+          ><i data-lucide="download"></i><span>Simulation data</span></a
+        >
+      </div>
+      <nav aria-label="Research views">
+        <button data-tab="budget" disabled><i data-lucide="chart-line"></i>Budget study</button>
+        <button data-tab="physics" disabled><i data-lucide="scan-line"></i>Physics replay</button>
+        <button data-tab="drives" disabled><i data-lucide="route"></i>Campus runs</button>
+        <button data-tab="visits" disabled><i data-lucide="clipboard-list"></i>Field plan</button>
+        <button data-tab="pilot" disabled hidden><i data-lucide="scan-line"></i>Falmer House</button>
+      </nav>
+      <div id="loading" role="status">Loading study…</div>
+      <section id="pilot" hidden></section>
+      <section id="budget" hidden>
+        <div class="toolbar">
+          <div>
+            <b>Robot</b>
+            <div class="seg" id="robot"></div>
+          </div>
+          <div>
+            <b>Budget unit</b>
+            <div class="seg" id="mode"></div>
+          </div>
+          <div>
+            <b>Map prior</b>
+            <div class="seg" id="regime"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="topic">
+            <div>
+              <div class="tag"><i data-lucide="flask-conical"></i>Synthetic grid</div>
+              <h2>Held-out route pass rate</h2>
+              <p id="sample"></p>
+            </div>
+            <div class="pick">
+              <b>Survey budget</b>
+              <div class="seg" id="pct"></div>
+            </div>
+          </div>
+          <div class="chartrow">
+            <div class="plot">
+              <svg id="chart" role="img" aria-label="Simulation results by budget"></svg>
+              <div class="axis">Share of reference budget (%)</div>
+              <label class="zoom-axis"><input type="checkbox" id="full-scale" />Show 0–100% scale</label>
+            </div>
+            <div class="comparison">
+              <div class="between">
+                <h3 id="at"></h3>
+                <span>Pass rate</span>
+              </div>
+              <div id="policies"></div>
+              <label class="reference"
+                >Compare with
+                <select id="baseline">
+                  <option value="random">Random</option>
+                  <option value="junction">Junctions</option>
+                  <option value="uncertainty">Uncertainty</option>
+                  <option value="usage">Route usage</option>
+                  <option value="impact">Route impact</option>
+                  <option value="none">No survey</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div id="metrics" aria-live="polite"></div>
+        </div>
+        <div class="pair">
+          <div class="card example">
+            <div class="tag">Selection example</div>
+            <h2 id="example-title"></h2>
+            <div class="example-art">
+              <svg
+                id="grid"
+                role="img"
+                aria-label="Purchased survey sites in an example world"
+                viewBox="-20 -20 340 340"
+              ></svg>
+              <div>
+                <p id="example-summary"></p>
+                <div class="key"><b></b>Turn area</div>
+                <div class="key"><b></b>Gate</div>
+                <div class="key"><b></b>Unobserved</div>
+                <p class="small">Numbers show visit order. Both robots use the same observations.</p>
+              </div>
+            </div>
+          </div>
+          <div class="card methods">
+            <div class="tag">Interpretation</div>
+            <h2>What counts as a pass?</h2>
+            <p>
+              The first planned route must exist and every gate and turn must clear the local MuJoCo
+              trials. Tasks without a route remain in the denominator. Each manoeuvre starts
+              independently.
+            </p>
+            <p id="assumptions"></p>
+            <p id="policy-description"></p>
+            <details>
+              <summary>Costs and intervals</summary>
+              <p>
+                65 regions or a reference sweep of 3,750 seconds. Gates cost 40 s and corners 70 s, plus
+                grid travel at 1 m/s. Each policy stops before exceeding the cap. All times are
+                assumptions.
+              </p>
+              <p>
+                Each seed uses 16 training and 24 disjoint evaluation pairs. Differences are in
+                percentage points (pp) against the chosen reference at the same cap. No survey uses zero
+                budget. The 95% paired bootstrap intervals resample 64 seeds 2,000 times. No
+                multiple-testing correction.
+              </p>
+            </details>
+            <button class="text-link" id="csv">
+              <i data-lucide="download"></i>Download comparison CSV
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="physics" hidden>
+        <div class="toolbar">
+          <div>
+            <b>Manoeuvre</b>
+            <div class="seg" id="course"></div>
+          </div>
+          <div>
+            <b>Clear width</b>
+            <div class="seg" id="width"></div>
+          </div>
+        </div>
+        <div class="card replay">
+          <div class="topic">
+            <div>
+              <div class="tag"><i data-lucide="flask-conical"></i>MuJoCo simulation</div>
+              <h2 id="course-title"></h2>
+              <p id="replay-caption"></p>
+            </div>
+            <div class="stamp" id="solver"></div>
+          </div>
+          <div class="transport">
+            <button class="primary" id="play">Play</button
+            ><button id="restart" aria-label="Reset replay"><i data-lucide="rotate-ccw"></i></button>
+            <input aria-label="Replay time" id="clock" type="range" min="0" step="0.01" /><output
+              id="time"
+            ></output>
+          </div>
+          <div class="simgrid" id="replays"></div>
+          <p class="small">
+            Recorded axle poses in a top view. The dashed line marks the exit. Colours distinguish the
+            two chassis. Playback interpolates the sampled poses and stops at the last sample.
+          </p>
+        </div>
+        <div class="card methods">
+          <h2>What the simulator tested</h2>
+          <p id="sim-summary"></p>
+          <p>
+            These are synthetic, level corridors with assumed robot dimensions and tyre contact. An
+            impact is a failure of the tested manoeuvre. Other controllers or approach poses could behave
+            differently.
+          </p>
+        </div>
+      </section>
+      <section id="drives" hidden>
+        <div class="toolbar">
+          <div>
+            <b>Campus</b>
+            <div class="seg" id="drive-site"></div>
+          </div>
+          <div>
+            <b>Robot</b>
+            <div class="seg" id="drive-robot"></div>
+          </div>
+          <div>
+            <b>Assumed width</b>
+            <div class="seg" id="drive-width"></div>
+          </div>
+        </div>
+        <div id="drive-content"></div>
+        <div class="card methods">
+          <h2>How to read these runs</h2>
+          <p>
+            Each campus has 24 development tasks. The robot follows the mapped path with continuous wheel
+            control. No resets at corners. Each run starts and ends 2 m inside the path. The map shows
+            the full centre line. Door gaps are excluded.
+          </p>
+          <p>
+            Walls follow mapped footprints and the assumed corridor around the planned path. Width
+            settings apply only where OSM has no value. The ground is flat. Neighbouring open space,
+            crowds, slopes and sensor noise are excluded. Changing a width assumption tests sensitivity.
+            Field benefit remains unknown.
+          </p>
+          <p>
+            Replay interpolates reduced axle traces over 12 seconds. Integration steps of 4 ms and 2 ms
+            gave matching outcome categories across both campuses. Repeated configurations share routes.
+          </p>
+        </div>
+      </section>
+      <section id="visits" hidden>
+        <div class="toolbar">
+          <div>
+            <b>Campus</b>
+            <div class="seg" id="campus"></div>
+          </div>
+        </div>
+        <div class="card field">
+          <div class="topic">
+            <div>
+              <div class="tag"><i data-lucide="map-pin"></i>OSM inspection plan</div>
+              <h2 id="visit-title">First field visit</h2>
+              <p>Proposed checks only. No field results are published.</p>
+            </div>
+            <a id="open-field" class="primary">Open Field Atlas</a>
+          </div>
+          <div id="panels"></div>
+          <div id="itinerary" aria-live="polite"></div>
+        </div>
+        <div class="card methods">
+          <h2>Collect and review privately</h2>
+          <p>
+            Confirm permitted access, check both landings or the entrance and measure the narrowest
+            section twice. Record uncertainty, travel, time with zone and evidence references. Leave
+            missing readings blank.
+          </p>
+          <p>
+            Use the atlas or the CSV working copy. Export observations per campus. The import command
+            checks the original campus, map version, point identifiers and units. Add
+            <code>--save</code> only after review. This writes a private unverified register. Nothing is
+            uploaded.
+          </p>
+          <code class="command" id="command"></code>
+          <p>
+            Export V observations separately and import with <code>--validation</code>. After independent
+            review, freeze plans using U measurements. Then score against V and record paired robot
+            trials separately. No field observations or robot outcomes are published here.
+          </p>
+          <code class="command" id="validation-command"></code>
+        </div>
+      </section>
+      <footer>
+        <span>CampusVerse · Research Lab</span
+        ><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"
+          >Map data © OpenStreetMap contributors · ODbL</a
+        >
+      </footer>
+    </main>
+    <div id="toast" hidden role="status"></div>
+    <script src="/lab.js"></script>
+  </body>
+</html>

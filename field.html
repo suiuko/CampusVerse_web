@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="campusverse-static" content="1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f9fc">
+  <meta name="description" content="Explore CampusVerse survey points, route failures and field inspection priorities at Sussex and Brighton Falmer.">
+  <title>Field Atlas · CampusVerse</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="field.css">
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m2 24 18 10 18-10v5L20 39 2 29Z" fill="#174fe0"/><path d="m2 16 18 10 18-10v5L20 31 2 21Z" fill="#5c90ff"/><path d="M2 11 20 1l18 10-18 10Z" fill="#2362f5"/></svg><span>CampusVerse</span><b>Field Atlas</b></div>
+  <label class="campus"><i data-lucide="map-pin"></i><select id="campus" aria-label="Campus"></select><i data-lucide="chevron-down"></i></label>
+  <div class="space"></div>
+  <a id="explorer" aria-label="3D explorer"><i data-lucide="box"></i>3D explorer</a>
+  <button id="share" title="Copy share link" aria-label="Copy share link" hidden><i data-lucide="share-2"></i></button>
+  <button id="export" aria-label="Export" class="primary" aria-expanded="false" disabled><i data-lucide="download"></i><span>Export</span></button>
+  <div id="exports" class="floating" hidden></div>
+</header>
+<main>
+  <section id="catalogue">
+    <div class="intro">
+      <div class="eyebrow"><span class="dot"></span> FIELDWORK <span id="snapshot"></span></div>
+      <h1>Survey priorities</h1>
+      <div id="progress"></div>
+      <div class="tabs"><button id="checks">Checks</button><button id="cases">Route failures</button></div>
+      <div id="cohort" aria-label="Survey set" role="group"></div>
+      <div class="search"><label><i data-lucide="search"></i><input type="search" placeholder="Find a check or building" aria-label="Search the atlas" id="find"></label>
+        <button id="filters" title="Filter results" aria-label="Filter results"><i data-lucide="sliders-horizontal"></i></button></div>
+      <div id="choices" hidden></div>
+    </div>
+    <div id="list"></div>
+    <div class="footnote"><i data-lucide="info"></i><span>OSM estimates · No verified passage</span></div>
+  </section>
+  <section id="map" aria-label="Campus survey map">
+    <canvas id="drawing" tabindex="0" aria-label="Use arrow keys to pan and plus or minus to zoom"></canvas>
+    <div id="pins"></div>
+    <div id="legend" class="floating"></div>
+    <div id="tools">
+      <button class="floating" id="fit" aria-label="Fit checks" title="Fit filtered checks"><i data-lucide="scan"></i></button>
+      <div class="floating"><button id="in" title="Zoom in" aria-label="Zoom in"><i data-lucide="plus"></i></button><button id="out" title="Zoom out" aria-label="Zoom out"><i data-lucide="minus"></i></button></div>
+    </div>
+    <div id="scale"></div><a id="copyright" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a>
+    <button id="showlist" class="floating"><i data-lucide="list"></i> Browse</button>
+    <aside id="card" class="floating" hidden></aside>
+  </section>
+  <div id="loading" role="status">Loading field atlas…</div>
+</main>
+<dialog id="entry"></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="field.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"ackermann":{"drive":"ackermann","length":1.1,"width":0.65,"clearance":0.1,"wheelbase":0.72,"max_steer_deg":30,"allow_reverse":false},"differential":{"drive":"differential","length":0.65,"width":0.5,"clearance":0.1,"wheelbase":0.0,"max_steer_deg":0,"allow_reverse":true}}

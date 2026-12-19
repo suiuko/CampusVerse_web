@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head><meta name="campusverse-static" content="1">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#e1ebdf" />
+    <meta
+      name="description"
+      content="Explore Sussex and Brighton Falmer in 3D, compare robot route candidates and inspect survey priorities in the Field Atlas."
+    />
+    <meta property="og:title" content="CampusVerse · Sussex and Brighton Falmer" />
+    <meta
+      property="og:description"
+      content="Walk two 3D campuses. Compare outdoor routes and explore the interactive Field Atlas."
+    />
+    <link rel="icon" type="image/svg+xml" href="/assets/public-mark-DuikoLV6.svg" />
+    <title>CampusVerse · 3D campus explorer</title>
+    <script type="module" crossorigin src="/assets/index-ClXXx-TH.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-2OTJZ30U.css">
+  </head>
+  <body>
+    <main id="view" aria-label="Interactive 3D campus">
+      <canvas></canvas>
+      <div id="markers"></div>
+      <div id="loading" role="status">
+        <div><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%20fill='none'%3e%3cpath%20d='m2%2024%2018%2010%2018-10v5L20%2039%202%2029Z'%20fill='%23174fe0'/%3e%3cpath%20d='m2%2016%2018%2010%2018-10v5L20%2031%202%2021Z'%20fill='%235c90ff'/%3e%3cpath%20d='M2%2011%2020%201l18%2010-18%2010Z'%20fill='%232362f5'/%3e%3cpath%20d='m20%2021%2018-10v3L20%2024Z'%20fill='%231646c3'/%3e%3cpath%20d='M2%2011%2020%2021v3L2%2014Z'%20fill='%23437cff'/%3e%3c/svg%3e" alt="" /><span>Building the campus…</span></div>
+      </div>
+    </main>
+    <header>
+      <div class="identity card">
+        <div class="brand"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%20fill='none'%3e%3cpath%20d='m2%2024%2018%2010%2018-10v5L20%2039%202%2029Z'%20fill='%23174fe0'/%3e%3cpath%20d='m2%2016%2018%2010%2018-10v5L20%2031%202%2021Z'%20fill='%235c90ff'/%3e%3cpath%20d='M2%2011%2020%201l18%2010-18%2010Z'%20fill='%232362f5'/%3e%3cpath%20d='m20%2021%2018-10v3L20%2024Z'%20fill='%231646c3'/%3e%3cpath%20d='M2%2011%2020%2021v3L2%2014Z'%20fill='%23437cff'/%3e%3c/svg%3e" alt="" />CampusVerse</div>
+        <button id="university" aria-expanded="false">
+          <span id="current">Campus</span><i data-lucide="chevron-down"></i>
+        </button>
+        <div id="campuses" class="card menu" hidden></div>
+      </div>
+      <div class="spacer"></div>
+      <a class="card atlas" id="atlas" hidden><i data-lucide="map"></i>Field Atlas</a>
+      <div id="searchbox" class="card">
+        <i data-lucide="search"></i>
+        <input
+          placeholder="Search buildings"
+          aria-label="Search buildings"
+          autocomplete="off"
+          id="search"
+        />
+        <kbd>/</kbd>
+        <div class="card menu" id="matches" hidden></div>
+      </div>
+      <button class="card" id="layers" aria-label="Map layers" aria-expanded="false">
+        <i data-lucide="layers"></i><span>Layers</span>
+      </button>
+      <button
+        class="card square"
+        id="lighting"
+        aria-label="Dusk lighting"
+        aria-pressed="false"
+        title="Switch to dusk"
+      >
+        <i data-lucide="moon"></i>
+      </button>
+      <button class="card square" id="help" aria-label="Map help" title="Map help">
+        <i data-lucide="circle-help"></i>
+      </button>
+      <button class="card" id="share" aria-label="Copy share link" title="Copy share link" disabled>
+        <i data-lucide="share-2"></i><span>Share</span>
+      </button>
+      <div class="card menu" id="options" hidden>
+        <h3>Map layers</h3>
+        <label
+          ><i data-lucide="tags"></i>Building labels<input type="checkbox" checked value="labels"
+        /></label>
+        <label
+          ><i data-lucide="route"></i>Roads and paths<input type="checkbox" checked value="roads"
+        /></label>
+        <label
+          ><i data-lucide="door-open"></i>Entrances<input type="checkbox" value="entrances"
+        /></label>
+        <label
+          ><i data-lucide="circle-dashed"></i>Unknown geometry<input type="checkbox" value="unknown"
+        /></label>
+        <label
+          ><i data-lucide="ban"></i>Excluded segments<input type="checkbox" value="blocked"
+        /></label>
+        <label><i data-lucide="scan"></i>Campus boundary<input type="checkbox" value="outline" /></label>
+        <p>
+          Amber marks missing width or uncertain features. Red marks exclusions. Entrance markers include
+          unmapped connections.
+        </p>
+      </div>
+    </header>
+    <aside id="panel" class="card" hidden></aside>
+    <div id="walkinfo" class="card" hidden>
+      <i data-lucide="move"></i><span>WASD to move · Drag to look · Esc to exit</span>
+    </div>
+    <div id="joy" hidden><div></div></div>
+    <div class="controls">
+      <button id="north" title="Face grid north" aria-label="Face grid north" class="card">
+        <span>N</span>
+        <svg width="20" height="24" viewBox="0 0 20 24">
+          <path d="M10 0 18 18 10 14 2 18Z" fill="#ed5451" />
+          <path d="M10 0v14l8 4Z" fill="#be393e" />
+          <path d="M2 20l8-4 8 4-8 4Z" fill="#667388" />
+        </svg>
+      </button>
+      <div class="card zoom">
+        <button title="Zoom in" aria-label="Zoom in" id="plus"><i data-lucide="plus"></i></button>
+        <button title="Zoom out" aria-label="Zoom out" id="minus"><i data-lucide="minus"></i></button>
+      </div>
+      <button class="card square" id="fit" aria-label="Fit campus" title="Fit campus">
+        <i data-lucide="map"></i>
+      </button>
+      <button class="card square" id="home" aria-label="Reset view" title="Reset view">
+        <i data-lucide="scan"></i>
+      </button>
+    </div>
+    <nav class="card" aria-label="Map mode">
+      <button data-mode="explore" aria-pressed="true"><i data-lucide="compass"></i>Explore</button>
+      <button data-mode="walk"><i data-lucide="person-standing"></i>Walk</button>
+      <button data-mode="route"><i data-lucide="waypoints"></i>Route</button>
+      <button data-mode="survey"><i data-lucide="scan-line"></i>Survey</button>
+      <a id="mobile-atlas" aria-label="Field Atlas" hidden><i data-lucide="map"></i>Atlas</a>
+      <a id="lab" href="/lab.html" aria-label="Research Lab"><i data-lucide="flask-conical"></i>Lab</a>
+    </nav>
+    <div id="toast" role="status" hidden></div>
+    <footer>
+      <div id="scale"><span></span></div>
+      <div class="credit">
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"
+          >© OpenStreetMap contributors</a
+        ><span>·</span><button id="source">Map data</button>
+      </div>
+    </footer>
+  </body>
+</html>
