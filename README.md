@@ -36,6 +36,12 @@ In the time-budget view, both strategies face the same 288 simulated scenarios. 
 
 One Sussex road segment showed a repeatable obstacle gap in the historical laser sample. Further checks along that segment could not confirm its full usable width. The [phone form](https://suiuko.github.io/CampusVerse_web/collect.html) opens empty and accepts separately supplied local plans. The form sends no observations. Physical paired navigation has yet to be verified.
 
+## Window detail
+
+[Open the Chichester II comparison](https://suiuko.github.io/CampusVerse_web/splat.html). Move the slider to compare a fixed texture with 32 rendered views of a local window patch. The public page contains images only. You can open a compatible local file for live WebGL drawing. The private model stays in the tab.
+
+In a software-rendered desktop benchmark at 320 pixels, the 16,384-Gaussian version took 6.6 ms per warm frame compared with 9.8 ms for 33,600. The 24,576-Gaussian version supplied the rendered comparison. Glass and oblique angles remain challenging. Performance on physical phones is unknown.
+
 ## More studies
 
 - **[Chichester II window viewer](https://suiuko.github.io/CampusVerse_web/splat.html)** — Move the camera slider, then drag the divider to compare a single baked texture and 3D Gaussian splatting at 32 positions. The public page contains reviewed renders. Anyone with the matching local file can render directly with WebGL 2. The model stays in the browser tab. Glass and oblique views still show streaks.
@@ -99,6 +105,8 @@ The [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 
 [第十阶段交互对比](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 可以切换北门新旧剖面、逐视角查看 Chichester II 的两次渲染，并比较不同补测预算。网站只展示审核过的衍生图和汇总结果。激光轮廓是历史记录的局部估计，不能用来判断真机净空。838 个候选片段已全部复核，保留原安装外参。
 
 [漫游 Falmer House 北门](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=r5650417) · [穿过 Chichester II 车道](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=w973853899)
+
+[Chichester II 窗户对比](https://suiuko.github.io/CampusVerse_web/splat.html) 支持 32 个预渲染视点。公网没有放模型权重。拥有本地文件时可以使用 WebGL 直接绘制。桌面模拟手机视口的结果与真实手机测试分开。
 
 **[打开双校园三维地图](https://suiuko.github.io/CampusVerse_web/)**。选择 Sussex 或 Brighton Falmer，在「Walk」模式下用键盘或手机摇杆漫游。可以从 [Chichester II 车道拱门](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=w973853899) 出发，用「Route」比较差速与阿克曼转向约束，再到 [补测地图](https://suiuko.github.io/CampusVerse_web/field.html?campus=sussex&view=coverage) 查看拟采集点。
 
