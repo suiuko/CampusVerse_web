@@ -9,11 +9,11 @@
     <meta name="referrer" content="no-referrer" />
     <title>CampusVerse · Robot studio</title>
     <link rel="icon" href="./assets/public-mark-DuikoLV6.svg" />
-    <script type="module" crossorigin src="./assets/world-D76VHea9.js"></script>
+    <script type="module" crossorigin src="./assets/world-DXITgKNI.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="./assets/three-core-CXkKQ4vr.js">
     <link rel="modulepreload" crossorigin href="./assets/three-renderer-Bzce_YGe.js">
-    <link rel="modulepreload" crossorigin href="./assets/steps-Bznu4dns.js">
+    <link rel="modulepreload" crossorigin href="./assets/steps-HyQJOT3k.js">
     <link rel="stylesheet" crossorigin href="./assets/world-4NMMmD7X.css">
   </head>
   <body>
@@ -100,6 +100,34 @@
             <div class="links">
               <button id="save" disabled>Save JSON</button><button id="shot">RGB ↓</button>
             </div>
+            <details>
+              <summary>Export RGB-D dataset</summary>
+              <p>
+                Onboard pinhole camera · 320 × 240. Save paired colour PNG, depth in mm, calibration and
+                the full simulation JSON in a local ZIP. Each tick follows a 0.1 s step.
+              </p>
+              <div class="links">
+                <label
+                  >First tick<input
+                    type="number"
+                    min="0"
+                    max="2999"
+                    step="1"
+                    id="firstTick"
+                    class="latch"
+                    value="0"
+                /></label>
+                <label
+                  >Rate<select id="frequency" class="latch">
+                    <option value="5">2 Hz</option>
+                    <option value="1">10 Hz</option>
+                    <option value="10">1 Hz</option>
+                  </select></label
+                >
+              </div>
+              <p id="packStatus" role="status"></p>
+              <button id="rgbd" class="accent" disabled>Save RGB-D ZIP</button>
+            </details>
             <button id="replay" disabled>Replay commands</button>
             <label class="load"
               >Open episode<input type="file" class="latch" accept=".json" id="episode"

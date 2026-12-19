@@ -16,12 +16,15 @@ The **mini map** in the upper left shows your position in Walk mode and the came
 2. Pick **Differential** or **Ackermann** in **Robot**. Use W/A/S/D, arrow keys or the joystick. Drag to orbit. Tap a clear surface to reposition before recording. Try **Follow**, **Onboard** and **Plan**.
 3. Select a local URDF and any binary STL meshes together to view your own robot. Keep the original files on your device. Collision checks use a circular footprint. The imported model controls appearance and size, while the drive selector sets the motion.
 4. Use **Capture** to record simulated poses, controls, blocked motion and a horizontal range scan. Save the JSON before leaving. Replay runs the commands again and compares the frames. **RGB** saves the current render.
+5. Stop recording and open **Export RGB-D dataset**. Choose 1, 2 or 10 Hz, then **Save RGB-D ZIP**. Continue from the automatically selected tick for a longer episode. Each download contains the episode, calibration, simulated 320 × 240 colour PNGs and axial depth in millimetres as unsigned 16-bit NumPy arrays. Zero means no depth. Images use an assumed level forward camera. The scene, including indoor ceilings, is approximate. Keep exports containing any private overlays local.
 
 This kinematic sandbox has no hardware connection. Mapped interiors cover parts of five Sussex buildings on eight floors. Door openings, wall heights, vegetation and building appearance include visual assumptions. Floor changes jump directly between layers. Brighton currently offers an exterior scene. Check the [Sussex floor directory](https://www.sussex.ac.uk/studentsystems/plans/roomplan.php) and [Brighton campus guide](https://www.brighton.ac.uk/about-us/contact-us/maps/falmer-campus.aspx) for university information. CampusVerse is an independent research project.
 
 ## Shared survey budget
 
 The [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) shows what happened in **simulation** when both drives shared six checks per campus. Each strategy picked its own routes. On 96 reference scenarios the original ranking gained 25 arrivals after disclosure and the calibrated ranking gained 30. On 192 additional scenarios the gains were 39 and 48. The extra nine arrivals all came from Ackermann. Repeated widths on one route are related observations.
+
+In the time-budget view, both strategies face the same 288 simulated scenarios. Unvisited sites keep the original route. At five assumed minutes per stop, allowing 20 minutes per campus gave 14 extra arrivals for the original scores and 7 for calibration. With 75 minutes the gains were 40 and 47. This exploratory comparison reuses the shortlisted sites and assumes a walking speed. Field times are still unknown.
 
 Only one Sussex gap in the historical laser sample was repeatable across dates. It was offset from the map centreline and remains unverified. The [phone form](https://suiuko.github.io/CampusVerse_web/collect.html) opens empty and accepts separately supplied local plans. The form sends no observations. Physical paired navigation has yet to be verified.
 
@@ -69,9 +72,13 @@ The [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 
 
 直接进入 [Sussex 的 Fulton 底层](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&floor=G&view=top) 或 [Brighton Falmer 室外](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&view=follow)。手机点楼名展开面板。在 **Scene** 选楼层，**Robot** 选底盘或加载本地 URDF 和二进制 STL，再用摇杆或方向键移动。**Capture** 可保存模拟位姿、控制、受阻事件和合成测距，再按指令回放。切换场景前先导出文件。
 
+停止录制后展开 **Export RGB-D dataset**，选采样频率再点 **Save RGB-D ZIP**。压缩包内含合成彩色图、毫米深度图、相机参数和全部运动记录。每张图用帧号匹配时间、位姿和测距。长记录可按自动更新的起始帧分批下载。数据只保存在你的设备。
+
 室内几何来自公开地图，目前覆盖 Sussex 5 栋楼的部分区域，共 8 层。门宽、墙高为示意值，切层采用跳转。Brighton 暂时只提供室外场景。网页运动学体验、物理仿真、历史激光估计和真机记录分开处理。
 
 在两种底盘共用 12 个补测区的仿真中，参考情景净新增到达由 25 提升到 30。另测 8 档净宽时由 39 提升到 48，差额来自 Ackermann。不同排序选择了不同路线。历史激光仅有一处跨日期稳定间隙，仍需核实。[手机空表](https://suiuko.github.io/CampusVerse_web/collect.html) 只接收另行提供的本机计划。
+
+研究页可以调整每校时间上限和单点耗时。同样的 288 个仿真情景下，假设每点量 5 分钟，每校限时 20 分钟时，原评分和校准评分分别净增 14 和 7 次到达。改为 75 分钟时分别为 40 和 47 次。转场采用图上步行距离，尚无现场耗时验证。
 
 打开 [Chichester II 窗带对照](https://suiuko.github.io/CampusVerse_web/splat.html)，拖动相机滑块，在同一视角比较固定贴图与高斯渲染。公网默认提供 32 组经检查的渲染图。持有匹配模型的用户可在本机用 WebGL 2 实时绘制，文件不会上传。当前只覆盖一小段窗带，斜视角仍有拖影。
 
