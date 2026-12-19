@@ -12,6 +12,7 @@ The **mini map** in the upper left shows your position in Walk mode and the came
 
 | Open a scene | What to try |
 | --- | --- |
+| [Pevensey I · 3DGS preview](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=r7700982&reverse=1&detail=1) | Look above the underpass. Switch between Original and 3DGS preview. Compare the [same-day and cross-day renders](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) using the view slider. |
 | [North–South Road](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=w973853899) | Walk under the building at Chichester II. Try [Pevensey I](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=r7700982&reverse=1), [Arts Road](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=w1024663506) or [Biology Road](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=w644488769). |
 | [Falmer House](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=r5650417) | Find the textured panel above the gate. In the [façade study](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot), switch dates and drag the divider to compare a fused photo texture and a Gaussian render. |
 | [Street scene](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=r5650417&life=1) | Try Layers to switch street details or fictional people and cars on and off. At the gate, bins, rails and bollards use approximate dimensions from recorded observations. Placement is illustrative. |
@@ -20,6 +21,12 @@ The **mini map** in the upper left shows your position in Walk mode and the came
 | [Campus simulations](https://suiuko.github.io/CampusVerse_web/lab.html?tab=drives) | Replay a simulated task. Compare it with the [field plan](https://suiuko.github.io/CampusVerse_web/lab.html?tab=visits) or the [synthetic budget experiment](https://suiuko.github.io/CampusVerse_web/lab.html?tab=budget). |
 
 **Controls** — In Walk mode, use W/A/S/D and drag to look around. Press Esc to leave. On a phone, use the joystick and drag with a second finger to turn. Share copies a link to the current view. The [2D atlas](https://suiuko.github.io/CampusVerse_web/field.html?campus=sussex) also works without WebGL 2.
+
+## Façade studies
+
+At Pevensey I we tested the north window band on ten held-out views in May and 48 views in August. The Gaussian renderer preserved slightly more image structure across dates than a fused photo texture. Baking a single image for mobile display lost that advantage, so the map keeps the original by default. The café windows showed a drop on another day and remain unchanged. Only pre-rendered crops are served.
+
+The [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) also compares edge agreement across three targetless alignment methods. All start from the existing mount estimate. None passed the transfer and stability checks. The measurements describe sensor agreement, with independent pose verification still pending.
 
 ## Reading the evidence
 
@@ -33,7 +40,9 @@ The **mini map** in the upper left shows your position in Walk mode and the came
 
 左上角小地图朝北显示。在漫游中，箭头表示当前位置与朝向，蓝线表示规划路线。点击切换全校视图，减号可收起。在 [街景示例](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=r5650417&life=1) 中打开 Layers 可以关闭示意人物与车辆。垃圾桶、护栏和路桩参考历史影像与激光点云估计尺寸，位置仅作示意。
 
-[Falmer House 研究页](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 可切换采集日期，对比照片贴图与 3D 高斯泼溅的渲染结果。历史传感器记录用于离线分析。建筑细节和拱门轮廓含示意建模，导航实验为仿真，独立控制点测量和真实机器人对照验证仍待开展。现场记录由浏览器本地保存，请自行导出备份。
+打开 [Pevensey I 连廊预览](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=r7700982&reverse=1&detail=1)，在「Original」和「3DGS preview」之间切换。预览只替换连廊北侧上方的局部窗带外观。跨日逐视角渲染有小幅提升，压缩成单张网页贴图后收益消失，所以默认场景保留原样。咖啡馆跨日效果退步，没有替换。网页仅提供离线渲染结果。
+
+[立面研究页](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 可按日期和视角对比照片贴图与 3D 高斯泼溅渲染，查看三种无标定板方法的复核结果。历史传感器记录用于离线分析。建筑细节和拱门轮廓含示意建模，导航实验为仿真，独立控制点测量和真实机器人对照验证仍待开展。现场记录由浏览器本地保存，请自行导出备份。
 
 ## Credits and distribution
 
