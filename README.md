@@ -22,6 +22,14 @@ The **mini map** in the upper left shows your position in Walk mode and the came
 
 **Controls** — In Walk mode, use W/A/S/D and drag to look around. Press Esc to leave. On a phone, use the joystick and drag with a second finger to turn. Share copies a link to the current view. The [2D atlas](https://suiuko.github.io/CampusVerse_web/field.html?campus=sussex) also works without WebGL 2.
 
+## Repeated visits and entrance profiles
+
+[Compare the gate and window renders](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) or walk through [Falmer House](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=r5650417) and [Chichester II](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=w973853899). The two entrances use provisional laser profiles. The north gate comparison shows how a local arch fit agrees with two later passes on the same day. These are relative estimates. Independent surveyed clearance remains unknown.
+
+At Chichester II, use the viewpoint slider to compare two recorded approaches. The offline 3D Gaussian renderer recovered more of the window band on average, with streaks at some angles. A single compressed texture performed worse on both days. The walk retains its original façade. The site serves only reviewed render crops and summary measurements for this experiment.
+
+The Lab also shows results from screening all 838 motion candidates and a **simulation** of repeat surveys. At six survey squares, a combined selection rule covered four previous contact locations, compared with three for turn risk alone. Both produced 66 arrivals from 116 initially planned trials, up from 65. Four routes became unavailable. These repeated scenarios give no evidence of an additional arrival benefit from the coverage term.
+
 ## Façade studies
 
 At Pevensey I we tested the north window band on ten held-out views in May and 48 views in August. The Gaussian renderer preserved slightly more image structure across dates than a fused photo texture. Baking a single image for mobile display lost that advantage, so the map keeps the original by default. The café windows showed a drop on another day and remain unchanged. Only pre-rendered crops are served.
@@ -35,6 +43,10 @@ The [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 
 - **Simulation** — Budget comparisons and MuJoCo runs are computational experiments. The route checks and proposed visits do not establish real-world accessibility or robot performance. No real robot outcomes are claimed.
 
 ## 中文介绍
+
+[第十阶段交互对比](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 可以切换北门新旧剖面、逐视角查看 Chichester II 的两次渲染，并比较不同补测预算。网站只展示审核过的衍生图和汇总结果。激光轮廓是历史记录的局部估计，不能用来判断真机净空。838 个候选片段已全部复核，保留原安装外参。
+
+[漫游 Falmer House 北门](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=r5650417) · [穿过 Chichester II 车道](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=w973853899)
 
 **[打开双校园三维地图](https://suiuko.github.io/CampusVerse_web/)**。选择 Sussex 或 Brighton Falmer，在「Walk」模式下用键盘或手机摇杆漫游。可以从 [Chichester II 车道拱门](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=w973853899) 出发，用「Route」比较差速与阿克曼转向约束，再到 [补测地图](https://suiuko.github.io/CampusVerse_web/field.html?campus=sussex&view=coverage) 查看拟采集点。
 
