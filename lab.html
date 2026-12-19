@@ -10,12 +10,12 @@
     />
     <title>Research Lab · CampusVerse</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="/lab.css" />
+    <link rel="stylesheet" href="./lab.css" />
   </head>
   <body>
     <header>
       <div class="wrap">
-        <a id="brand" href="/"
+        <a id="brand" href="./"
           ><svg viewBox="0 0 40 40" aria-hidden="true">
             <path d="m2 24 18 10 18-10v5L20 39 2 29Z" fill="#174fe0" />
             <path d="m2 16 18 10 18-10v5L20 31 2 21Z" fill="#5c90ff" />
@@ -23,10 +23,10 @@
           >CampusVerse</a
         >
         <span class="name">Research Lab</span>
-        <a id="explorer" href="/" aria-label="3D explorer"
+        <a id="explorer" href="./" aria-label="3D explorer"
           ><i data-lucide="box"></i><span>3D explorer</span></a
         >
-        <a id="atlas" href="/field.html" aria-label="Field Atlas"
+        <a id="atlas" href="./field.html" aria-label="Field Atlas"
           ><i data-lucide="map"></i><span>Field Atlas</span></a
         >
         <button id="share" aria-label="Copy share link" class="primary" disabled>
@@ -41,7 +41,7 @@
           <p>Which regions should a robot survey first?</p>
         </div>
         <a
-          href="/study.json"
+          href="./study.json"
           download="CampusVerse-simulation.json"
           id="download"
           aria-label="Download simulation data"
@@ -266,18 +266,16 @@
             missing readings blank.
           </p>
           <p>
-            Use the atlas or the CSV working copy. Export observations per campus. The import command
-            checks the original campus, map version, point identifiers and units. Add
-            <code>--save</code> only after review. This writes a private unverified register. Nothing is
-            uploaded.
+            Export each campus and survey group separately. Keep the file on your device for review. The
+            browser does not submit readings to the website. Use U readings for map updates. Keep V and
+            route-targeted R observations separate until the plans are frozen.
           </p>
-          <code class="command" id="command"></code>
+          <h3>Independent checks</h3>
           <p>
-            Export V observations separately and import with <code>--validation</code>. After independent
-            review, freeze plans using U measurements. Then score against V and record paired robot
-            trials separately. No field observations or robot outcomes are published here.
+            Survey control points in a separate coordinate survey and reserve check points before
+            alignment. Assess real robot runs in matched before and after pairs with the same robot and
+            endpoints. No surveyed control coordinates or real robot outcomes are published here.
           </p>
-          <code class="command" id="validation-command"></code>
         </div>
       </section>
       <footer>
@@ -288,6 +286,6 @@
       </footer>
     </main>
     <div id="toast" hidden role="status"></div>
-    <script src="/lab.js"></script>
+    <script src="./lab.js"></script>
   </body>
 </html>
