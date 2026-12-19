@@ -5,6 +5,11 @@ Terrain derived from EA LiDAR Composite DTM · https://environment.data.gov.uk/d
 © Environment Agency copyright and/or database right 2022. All rights reserved.
 https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
 
+Outdoor display geometry adapted from Kenney, Nature Kit and Car Kit (CC0 1.0)
+https://kenney.nl/assets/nature-kit
+https://kenney.nl/assets/car-kit
+https://creativecommons.org/publicdomain/zero/1.0/
+
 The MIT License
 
 Copyright © 2010-2025 three.js authors

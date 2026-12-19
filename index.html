@@ -22,7 +22,7 @@
     />
     <link rel="icon" type="image/svg+xml" href="./assets/public-mark-DuikoLV6.svg" />
     <title>CampusVerse · 3D campus explorer</title>
-    <script type="module" crossorigin src="./assets/index-usHoWCtW.js"></script>
+    <script type="module" crossorigin src="./assets/index-DFxKont_.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-DTAz0Vx5.css">
   </head>
   <body>
@@ -89,13 +89,38 @@
         <label
           ><i data-lucide="ban"></i>Excluded segments<input type="checkbox" value="blocked"
         /></label>
+        <label
+          ><i data-lucide="map"></i>Street details<input type="checkbox" checked value="street"
+        /></label>
+        <label
+          ><i data-lucide="person-standing"></i>Illustrative people &amp; cars<input
+            type="checkbox"
+            value="life"
+        /></label>
         <label><i data-lucide="scan"></i>Campus boundary<input type="checkbox" value="outline" /></label>
         <p>
           Amber marks missing width or uncertain features. Red marks exclusions. Entrance markers include
-          unmapped connections.
+          unmapped connections. Street props are visual only. People and cars are illustrative.
         </p>
       </div>
     </header>
+    <section id="minimap" class="card" aria-label="Campus mini map" hidden>
+      <button id="map-extent">
+        <canvas width="400" height="300"></canvas>
+        <span class="bearing"
+          ><svg viewBox="0 0 32 32">
+            <path
+              d="M16 2 28 29 16 24 4 29Z"
+              fill="#1958f0"
+              stroke="#fff"
+              stroke-linejoin="round"
+              stroke-width="3"
+            /></svg
+        ></span>
+        <b>N</b><small>Focus</small><output></output>
+      </button>
+      <button id="hide-map"><i data-lucide="minus"></i><i data-lucide="map"></i></button>
+    </section>
     <aside id="panel" class="card" hidden></aside>
     <div id="walkinfo" class="card" hidden>
       <i data-lucide="move"></i><span>WASD to move · Drag to look · Esc to exit</span>
