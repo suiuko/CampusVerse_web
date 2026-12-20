@@ -8,6 +8,16 @@ CampusVerse is a browser-based research demonstrator for outdoor robot navigatio
 
 The **mini map** in the upper left shows your position in Walk mode and the camera focus in Explore. North stays up. The arrow tracks heading and the blue line follows the planned route. Tap the map for a campus overview or press the minus button to fold it.
 
+## Explore by floor
+
+[Separate the three mapped levels of Fulton](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&layers=1). Drag to orbit. Select an area or a level, choose **Isolate floor** to look inside and use **Jump** to switch views. **Close** returns to the previous robot pose. The spacing is illustrative. The available Sussex layouts are partial OpenStreetMap geometry. A lift or stair shape does not establish a route between levels.
+
+## Capture simulated RGB-D and LiDAR
+
+[Try Fulton indoors](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&floor=G&sensors=1) · [Try Brighton outdoors](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&sensors=1)
+
+Select **Start recording**, drive or turn, then **Stop recording**. Under **Export RGB-D dataset**, enable **Add simulated 3D LiDAR** and save the ZIP. Each selected tick has an image, optical depth, a 16 × 360 radial range array and two poses. Use the stored ray directions. Both distance arrays use millimetres and zero marks missing returns. These ideal snapshots show the rendered scene. They do not reproduce a specific hardware sensor. Files download locally in batches of up to three ticks on small screens or eight on larger screens.
+
 ## Cross an entrance
 
 [Drive into Fulton](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&entry=n9469334108&gap=1.16&drive=ackermann&shape=box) · [Try the same door with a circular footprint](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&entry=n9469334108&gap=1.16&drive=ackermann&shape=disk) · [Approach Chichester I](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=r9969122&entry=n5204197379&view=eye)
@@ -89,6 +99,10 @@ The [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 
 - **Simulation** — Budget comparisons and MuJoCo runs are computational experiments. The route checks and proposed visits do not establish real-world accessibility or robot performance. No real robot outcomes are claimed.
 
 ## 中文介绍
+
+[分层查看 Fulton](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&layers=1)。拖动旋转，点选楼层或房间，点 **Isolate floor** 单独看一层。**Jump** 切换查看位置，**Close** 返回原位。楼层间距仅作示意，楼梯和电梯的实际连通性尚未核实。
+
+[在 Sussex 室内](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&floor=G&sensors=1)或[在 Brighton 室外](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&sensors=1)试录。点 **Start recording**，驾驶后点 **Stop recording**。勾选 **Add simulated 3D LiDAR**，保存 ZIP。同一时刻导出图像、光轴深度、16 × 360 斜距与位姿，距离单位为毫米，零表示缺测。小屏每批最多 3 帧，大屏 8 帧。文件仅在本机下载，内容均为仿真。
 
 [在 Fulton 查看后轴转向预览](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&entry=n9469334108&gap=1.16&drive=rear-axle&shape=box)，打开 **Robot**。在手机上先点楼名展开。图中每格 1 米，两条曲线为左右满舵时的车体中心轨迹。橙色表示仿真提前拦停。旧录制请选择原先的 **Ackermann · centre approximation**。预览不能证明实地通行。
 

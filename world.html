@@ -9,12 +9,12 @@
     <meta name="referrer" content="no-referrer" />
     <title>CampusVerse · Robot studio</title>
     <link rel="icon" href="./assets/public-mark-DuikoLV6.svg" />
-    <script type="module" crossorigin src="./assets/world-DW9ncbBh.js"></script>
+    <script type="module" crossorigin src="./assets/world-Bmmanfmn.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="modulepreload" crossorigin href="./assets/three-core-z2-DbIbZ.js">
-    <link rel="modulepreload" crossorigin href="./assets/three-renderer-DyIL7ydx.js">
-    <link rel="modulepreload" crossorigin href="./assets/steps-DEKg2zzE.js">
-    <link rel="stylesheet" crossorigin href="./assets/world-B-lT4GON.css">
+    <link rel="modulepreload" crossorigin href="./assets/three-core-CtvhYQLH.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-renderer-uJ4oFW0S.js">
+    <link rel="modulepreload" crossorigin href="./assets/steps-BJe5yrrs.js">
+    <link rel="stylesheet" crossorigin href="./assets/world-DN3SmhXs.css">
   </head>
   <body>
     <canvas id="view" aria-label="Campus simulation in metres"></canvas>
@@ -41,6 +41,7 @@
             /></label>
             <select id="building" class="latch" aria-label="Building"></select>
             <div id="floors" aria-label="Floor"></div>
+            <button id="layers" hidden class="latch">Explore floors in 3D ↗</button>
             <div id="entryPanel" hidden>
               <div class="entryTitle">Path ⇄ Ground floor</div>
               <div class="entry-options">
@@ -141,7 +142,7 @@
             <div class="links">
               <button id="save" disabled>Save JSON</button><button id="shot">RGB ↓</button>
             </div>
-            <details>
+            <details id="exports">
               <summary>Export RGB-D dataset</summary>
               <p>
                 Onboard pinhole camera · 320 × 240. Save paired colour PNG, depth in mm, calibration and
@@ -166,6 +167,13 @@
                   </select></label
                 >
               </div>
+              <label class="laser-choice"
+                ><input id="laser" type="checkbox" class="latch" />Add simulated 3D LiDAR</label
+              >
+              <p class="laser-info">
+                16 rings × 360 rays · 40 m range. Same tick, 8 cm above camera. Four extra views per
+                scan. Slower on phones.
+              </p>
               <p id="packStatus" role="status"></p>
               <button id="rgbd" class="accent" disabled>Save RGB-D ZIP</button>
             </details>
@@ -213,5 +221,37 @@
         · <a href="./lab.html?tab=pilot">Sources</a>
       </footer>
     </div>
+    <dialog id="deck" aria-labelledby="deckName">
+      <div id="deckHit" aria-label="Drag to rotate. Select a coloured room."></div>
+      <div id="deckTags"></div>
+      <div id="deckLabel" hidden></div>
+      <div id="deckTop">
+        <img id="deckMark" alt="" /><strong>CampusVerse</strong><span>Floor explorer</span
+        ><button id="deckClose">Close ×</button>
+      </div>
+      <div id="deckMenu">
+        <h2 id="deckName"></h2>
+        <div id="deckFacts"></div>
+        <div id="deckTabs" aria-label="Mapped levels"></div>
+        <select id="deckRoom" aria-label="Mapped area"></select>
+        <button class="accent" id="deckJump"></button>
+        <div id="deckKey">
+          <span><i style="background: #78c7b3"></i>Teaching</span>
+          <span><i style="background: #ffe2a6"></i>Circulation</span>
+          <span><i style="background: #f8ad55"></i>Stairs</span>
+          <span><i style="background: #9686db"></i>Lift</span>
+        </div>
+        <label id="deckSpacingLabel"
+          >Layer spacing<input id="deckSpacing" type="range" min="38" max="165" value="100"
+        /></label>
+        <p id="deckNote"></p>
+      </div>
+      <div id="deckActions">
+        <span>Drag to orbit · Select a room</span
+        ><button id="deckFocus" aria-pressed="false">Isolate floor</button
+        ><button id="deckReset">Reset view</button>
+      </div>
+      <div id="deckCredit">© OpenStreetMap contributors · Partial geometry</div>
+    </dialog>
   </body>
 </html>
