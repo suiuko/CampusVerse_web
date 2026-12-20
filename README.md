@@ -1,12 +1,16 @@
 # CampusVerse
 
-**[Explore in 3D](https://suiuko.github.io/CampusVerse_web/)** · [University of Sussex](https://suiuko.github.io/CampusVerse_web/?campus=sussex) · [Brighton Falmer](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer) · [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) · [中文介绍](#中文介绍)
+**[Explore in 3D](https://suiuko.github.io/CampusVerse_web/)** · [University of Sussex](https://suiuko.github.io/CampusVerse_web/?campus=sussex) · [Brighton Falmer](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer) · [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) · [中文版](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh) · [中文介绍](#中文介绍)
 
 [![The University of Sussex in the interactive CampusVerse explorer. Open the live map.](./preview.jpg)](https://suiuko.github.io/CampusVerse_web/)
 
 CampusVerse is a browser-based research demonstrator for outdoor robot navigation and selective 3D reconstruction. Explore two neighbouring campuses in Falmer, England, see where a route may fail, and inspect which missing measurements would help test it.
 
 The **mini map** in the upper left shows your position in Walk mode and the camera focus in Explore. North stays up. The arrow tracks heading and the blue line follows the planned route. Tap the map for a campus overview or press the minus button to fold it.
+
+## Choose a language
+
+Select **中文** or **EN** in the header. An open experiment has its own language button. Switching languages keeps the camera, robot and unsaved form entries in place. Shared links can set `lang=zh` or `lang=en`. Local files and exported record identifiers stay in their original format. Names on the campus signs stay searchable.
 
 ## Try a campus route
 
@@ -222,6 +226,10 @@ The [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 
 - **Simulation** — Budget comparisons and MuJoCo runs are computational experiments. The route checks and proposed visits do not establish real-world accessibility or robot performance. No real robot outcomes are claimed.
 
 ## 中文介绍
+
+**[萨塞克斯大学](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh)** · [布莱顿大学法尔默校区](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&lang=zh) · [机器人试驾](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&trail=w17057714:0&lang=zh) · [实验室](https://suiuko.github.io/CampusVerse_web/lab.html?tab=budget&lang=zh) · [补测地图](https://suiuko.github.io/CampusVerse_web/field.html?campus=sussex&lang=zh)
+
+点页面上方的 **中文** 或 **EN** 随时切换。全屏实验可用右侧按钮，切换时保留视角、当前机器人和未提交的表单。分享链接中的 `lang=zh` 可直达中文界面。建筑保留校园原名，便于对照路牌。导出文件的字段与单位保持一致。
 
 | 打开机器人仿真 | 可以体验的内容 |
 | --- | --- |
