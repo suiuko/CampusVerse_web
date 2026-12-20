@@ -12,6 +12,8 @@ The **mini map** in the upper left shows your position in Walk mode and the came
 
 Select **中文** or **EN** in the header. An open experiment has its own language button. Switching languages keeps the camera, robot and unsaved form entries in place. Shared links can set `lang=zh` or `lang=en`. Local files and exported record identifiers stay in their original format. Names on the campus signs stay searchable.
 
+Ground materials, canopy shapes and sky colours are generated for the viewer. Road grain and lawn shading have no effect on collision geometry or navigation estimates.
+
 ## Try a campus route
 
 | Open Robot Studio | What to try |
@@ -226,6 +228,8 @@ The [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 
 - **Simulation** — Budget comparisons and MuJoCo runs are computational experiments. The route checks and proposed visits do not establish real-world accessibility or robot performance. No real robot outcomes are claimed.
 
 ## 中文介绍
+
+路面纹理、树冠和天空为程序化显示效果。草色、铺装颗粒和树冠形状不代表实测材质，不参与导航判定。
 
 **[萨塞克斯大学](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh)** · [布莱顿大学法尔默校区](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&lang=zh) · [机器人试驾](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&trail=w17057714:0&lang=zh) · [实验室](https://suiuko.github.io/CampusVerse_web/lab.html?tab=budget&lang=zh) · [补测地图](https://suiuko.github.io/CampusVerse_web/field.html?campus=sussex&lang=zh)
 
