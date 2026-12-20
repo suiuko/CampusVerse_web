@@ -40,6 +40,14 @@ Use **Capture** to replay the commands or download the simulated episode and sen
 
 Room routes are available at five entrances across four Sussex buildings. They use partial OpenStreetMap geometry, assumed openings and simulated steering. A failed search does not establish a real obstruction. This demo cannot confirm real access. Brighton Falmer room routing ends outside. A standalone library simulation is available below.
 
+## Try five paths between the same points
+
+Open [Sussex](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&strip=w130797416:6) or [Brighton Falmer](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&strip=w1049106537:2) and choose **Compare arcs**. Pick Differential or Ackermann, select one of the five bends and switch between **Street** and **Surface**. The letters L and R always refer to A → B. Each bend keeps the same start and finish. **Show peak** jumps to the orange marker. The plot shows the mismatch between the heights at four support points as you move along the road. A small value indicates that the points are close to one plane, even on a slope. **Save JSON** includes the sampled geometry and peak for each bend.
+
+This is a map preview. It cannot determine tyre grip, clearance, traffic or safe passage. The numbers show geometry in the model. Millimetres on screen do not imply millimetre survey accuracy.
+
+With a compatible local walking simulation, choose **Open local**, then try both directions and the different controllers. Follow each foot’s simulated load, base tilt and distance to the goal. A dated terrain estimate opens only in **Surface**. The public site has no private robot files, walking records or policy weights. Use **Clear** to return to the public map.
+
 ## Getting moving again
 
 [Open free drive with reverse enabled](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&drive=rear-axle&reverseDrive=1). Use WASD or the joystick. If the vehicle stops at a wall, stair or steep patch, tap **Find a way out**. The simulator checks short turns and reverse moves against the same ground and obstacle rules as manual driving. Interrupt with a direction key, the joystick or **Stop manoeuvre**. If no move is available, pick a different start. A short move cannot guarantee a clear route.
@@ -232,6 +240,14 @@ The [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 
 点 **Play** 从室外步道出发，经过两道自动门和闸口，乘电梯到自习区。**Levels** 显示三层剖面，**Robot** 切换车载视角。点 **Experiment** 调节入口退进深度、闸口净宽和跟踪偏差，对比两种底盘。**Capture** 可保存本机仿真轨迹或模拟 RGB-D 与激光数据包。
 
 楼层功能参考[学校导览](https://university-of-brighton.foleon.com/digital/self-guided-campus-tour-falmer/falmer-library)，部分门和电梯尺寸参考 [AccessAble](https://www.accessable.co.uk/university-of-brighton/falmer-campus-brighton/access-guides/falmer-library)。入口位置、所在楼层、室内布局、层高和动作都按假设生成，未导入楼层图纸。校园地图路线仍在室外结束。实际到访请遵循校方指引。
+
+**试试同一起终点的五条走线**
+
+在 [Sussex](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&strip=w130797416:6) 或 [Brighton Falmer](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&strip=w1049106537:2) 的道路实验室点 **Compare arcs**，选择差速或 Ackermann 以及不同弯曲幅度。左右以 A → B 为准，换方向后定义不变。点 **Show peak** 查看四个支撑点最偏离同一平面的位置。曲线展示沿途的几何差异。点 **Save JSON** 可保存采样结果。
+
+这些数值来自地图模型，不能判断车轮抓地力、实际净宽和通行安全。界面使用毫米显示，地图精度没有达到毫米级。
+
+有兼容的本地步态仿真包时，通过 **Open local** 导入，切换方向和控制器，观察左右脚模拟载荷、机身倾角和剩余距离。带日期的历史地形估计只在 **Surface** 中显示。本站未附带私有机器人文件、步态记录和策略权重。点 **Clear** 回到公开地图。
 
 **[自由驾驶与倒车](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&drive=rear-axle&reverseDrive=1)**
 

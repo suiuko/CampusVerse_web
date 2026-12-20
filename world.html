@@ -12,12 +12,12 @@
       rel="icon"
       href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0ibTIgMjQgMTggMTAgMTgtMTB2NUwyMCAzOSAyIDI5WiIgZmlsbD0iIzE3NGZlMCIvPgogIDxwYXRoIGQ9Im0yIDE2IDE4IDEwIDE4LTEwdjVMMjAgMzEgMiAyMVoiIGZpbGw9IiM1YzkwZmYiLz4KICA8cGF0aCBkPSJNMiAxMSAyMCAxbDE4IDEwLTE4IDEwWiIgZmlsbD0iIzIzNjJmNSIvPgogIDxwYXRoIGQ9Im0yMCAyMSAxOC0xMHYzTDIwIDI0WiIgZmlsbD0iIzE2NDZjMyIvPgogIDxwYXRoIGQ9Ik0yIDExIDIwIDIxdjNMMiAxNFoiIGZpbGw9IiM0MzdjZmYiLz4KPC9zdmc+Cg=="
     />
-    <script type="module" crossorigin src="./assets/world-B79UydqA.js"></script>
+    <script type="module" crossorigin src="./assets/world-3C84w3Fo.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="./assets/three-core-Bxt1jdLf.js">
     <link rel="modulepreload" crossorigin href="./assets/three-renderer-CmyLdZeX.js">
     <link rel="modulepreload" crossorigin href="./assets/steps-COVzdWVN.js">
-    <link rel="stylesheet" crossorigin href="./assets/world-Civy-DuT.css">
+    <link rel="stylesheet" crossorigin href="./assets/world-C2tdkqKP.css">
   </head>
   <body>
     <canvas id="view" aria-label="Campus simulation in metres"></canvas>
@@ -598,6 +598,7 @@
           <select id="stripLayer" aria-label="Terrain source">
             <option value="map">Campus map</option>
           </select>
+          <button id="stripCompare" aria-pressed="false">Compare arcs</button>
           <button id="stripLoad" title="Load a road simulation from this device">Open local</button>
           <input type="file" accept=".json,.zip" hidden id="stripFile" />
           <button id="stripForget" hidden>Clear</button>
@@ -621,7 +622,15 @@
               id="stripTime"
             ></span>
           </div>
+          <div id="walkStats" hidden>
+            <div><span>Left foot</span><b id="stripFootL"></b><i></i></div>
+            <strong id="stripGap" aria-label="Distance to target"></strong>
+            <div><span>Right foot</span><b id="stripFootR"></b><i></i></div>
+          </div>
           <div id="standSettings" hidden>
+            <button type="button" id="walkReverse" hidden aria-label="Reverse direction">
+              A → B
+            </button>
             <button type="button" id="standPrevious" aria-label="Previous stance">←</button>
             <select id="standMethod" aria-label="Stance controller">
               <option value="0">Level pose</option>
@@ -643,8 +652,17 @@
               <option value="2">30 cm right</option>
               <option value="4">60 cm right</option>
             </select>
+            <button hidden id="stripPeak" title="Jump to the largest height mismatch">
+              Show peak
+            </button>
             <button id="stripReverse">A → B</button>
           </div>
+          <div
+            id="stripArcs"
+            role="group"
+            aria-label="Bends and peak wheel height mismatch in millimetres"
+            hidden
+          ></div>
           <div id="stripNote" aria-live="polite"></div>
         </div>
       </div>
