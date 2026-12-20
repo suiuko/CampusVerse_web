@@ -12,13 +12,13 @@
       rel="icon"
       href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0ibTIgMjQgMTggMTAgMTgtMTB2NUwyMCAzOSAyIDI5WiIgZmlsbD0iIzE3NGZlMCIvPgogIDxwYXRoIGQ9Im0yIDE2IDE4IDEwIDE4LTEwdjVMMjAgMzEgMiAyMVoiIGZpbGw9IiM1YzkwZmYiLz4KICA8cGF0aCBkPSJNMiAxMSAyMCAxbDE4IDEwLTE4IDEwWiIgZmlsbD0iIzIzNjJmNSIvPgogIDxwYXRoIGQ9Im0yMCAyMSAxOC0xMHYzTDIwIDI0WiIgZmlsbD0iIzE2NDZjMyIvPgogIDxwYXRoIGQ9Ik0yIDExIDIwIDIxdjNMMiAxNFoiIGZpbGw9IiM0MzdjZmYiLz4KPC9zdmc+Cg=="
     />
-    <script type="module" crossorigin src="./assets/world-fuIyYy7U.js"></script>
+    <script type="module" crossorigin src="./assets/world-DVJ0-rDX.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="./assets/language-Da1KOFMQ.js">
     <link rel="modulepreload" crossorigin href="./assets/three-core-DjCdn16J.js">
     <link rel="modulepreload" crossorigin href="./assets/three-renderer-jj-EKaIe.js">
     <link rel="modulepreload" crossorigin href="./assets/steps-CQT8Sq68.js">
-    <link rel="stylesheet" crossorigin href="./assets/world-Dpr4jAmx.css">
+    <link rel="stylesheet" crossorigin href="./assets/world-BwMnfnvi.css">
   </head>
   <body>
     <canvas id="view" aria-label="Campus simulation in metres"></canvas>
@@ -597,6 +597,13 @@
         <button id="mcFollow">Follow</button><button id="mcEye">Onboard</button
         ><button id="mcTopView">Top view</button><button id="mcScan">Scan</button>
       </div>
+      <div id="mcFleet" class="mcCard" hidden>
+        <button id="mcScoutCam"><b id="mcScoutName"></b><small id="mcScoutState"></small></button>
+        <div><b id="mcRadioState"></b><small id="mcLatency"></small></div>
+        <button id="mcCourierCam">
+          <b id="mcCourierName"></b><small id="mcCourierState"></small>
+        </button>
+      </div>
       <section id="mcRight" class="mcCard">
         <div class="mcBar">
           <b>Mission</b><button id="mcConfig">Settings</button
@@ -609,6 +616,7 @@
               <option value="navigate">Autonomous navigation</option>
               <option value="blocked">Blocked road</option>
               <option value="survey">Active reconstruction</option>
+              <option value="relay">Two-robot relay</option>
             </select></label
           >
           <label
@@ -623,16 +631,23 @@
                 <option value="b">B → A</option>
               </select></label
             >
-            <label
+            <label id="mcVehicleField"
               ><span>Chassis</span
               ><select id="mcRobot">
                 <option value="diff">Differential</option>
                 <option value="ack">Ackermann</option>
               </select></label
             >
+            <label id="mcPayloadField" hidden
+              ><span>Simulated load</span>
+              <select id="mcLoad">
+                <option value="case">6 kg · Case</option>
+                <option value="letter">1 kg · Parcel</option>
+              </select>
+            </label>
             <label
-              ><span>Scenario</span
-              ><select id="mcSeed">
+              ><span>Scenario</span>
+              <select id="mcSeed">
                 <option value="1">1 · Standard</option>
                 <option value="2">2 · Mirrored</option>
                 <option value="3">3 · Narrow</option>
@@ -647,6 +662,14 @@
               </select></label
             >
           </div>
+          <label id="mcRadioField" hidden
+            ><span>Scout radio</span>
+            <select id="mcChannel">
+              <option value="normal">Normal link</option>
+              <option value="retry">Drop first packet</option>
+              <option value="outage">Radio outage</option>
+            </select>
+          </label>
           <label
             ><span>Optional instruction</span
             ><input
@@ -657,8 +680,8 @@
               autocomplete="off"
           /></label>
           <small
-            >Local keywords select navigate, replan or survey. The selected section defines both
-            endpoints. No external model.</small
+            >Local keywords select navigate, replan, survey or relay. The selected section defines
+            both endpoints. No external model.</small
           >
           <button id="mcApply" class="accent">Load task</button
           ><small id="mcError" role="alert"></small>

@@ -22,6 +22,12 @@ Press **Run mission**. Follow the robot, pause at a decision and select an agent
 
 These short exercises run locally in your browser. Rule-based agents handle simulated scans and steering on campus terrain. The barriers, road changes and sensor readings are synthetic. They cannot establish access or safety on a real path.
 
+### Try a two-robot handoff
+
+[Sussex · Recover a lost scan](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&mission=relay&mLink=retry&lang=en) · [Brighton · Radio outage](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&mission=relay&mLink=outage&lang=en)
+
+Select **Run mission**. The blue scout moves forward to scan a temporary opening. The gold courier waits for a valid message and for the scout to park. Select either vehicle below the scene to follow it. **First issue** jumps to a missed packet or a blocked decision. In **Settings**, try the lighter parcel to swap the vehicle roles, or disable communication to see when both vehicles stop. The load and radio are scenario inputs. The simulation uses kinematic steering and a local message queue.
+
 ## Try a campus route
 
 | Open Robot Studio | What to try |
@@ -244,6 +250,12 @@ The [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 
 点击**开始任务**，跟随机器人，暂停并点选智能体查看消息和决策依据。可以切换两种底盘、回放过程，或把本次事件记录保存到自己的设备。
 
 短路段演示在浏览器内运行，智能体按规则调度扫描、规划与运动。路障、道路变化和传感器读数均为合成仿真，不能据此判断真实道路的通行条件或安全性。
+
+### 试试双车协作
+
+[Sussex · 首次丢包后恢复](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&mission=relay&mLink=retry&lang=zh) · [Brighton · 持续断联](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&mission=relay&mLink=outage&lang=zh)
+
+点击**开始任务**。蓝色侦察车先靠近路障测量，黄色运送车要等收到观测且侦察车退回待命区才会选路。点击下方车名切换视角，用**首次异常**查看超时或路线被否决的时刻。在设置中切换到轻包裹可交换两车职责。载荷和通信条件均为模拟输入，网页采用运动学和浏览器内的消息队列。
 
 路面纹理、树冠和天空为程序化显示效果。草色、铺装颗粒和树冠形状不代表实测材质，不参与导航判定。
 
