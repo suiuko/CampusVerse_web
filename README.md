@@ -40,6 +40,14 @@ Use **Capture** to replay the commands or download the simulated episode and sen
 
 Room routes are available at five entrances across four Sussex buildings. They use partial OpenStreetMap geometry, assumed openings and simulated steering. A failed search does not establish a real obstruction. This demo cannot confirm real access. Brighton Falmer room routing ends outside. A standalone library simulation is available below.
 
+## Drive a connected route
+
+Try [Shawcross at Sussex](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&trail=w17057714:0) or [Brighton Falmer](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&trail=w19783863:4). Press **Play** to follow the robot. Choose a new route on the north-up inset, switch between Differential and Ackermann, and use **A → B** to swap the endpoints. Drag to orbit the camera or use **Above** to inspect a stop.
+
+**Centre line** follows the pale line. **Try offsets** tests small left and right shifts if the centre fails. Teal shows the selected path. Orange outlines mark stair exclusion zones. A red marker shows where the preview stopped. **Save JSON** downloads the poses, commands and simulated range readings to your device.
+
+This kinematic preview uses an interpolated terrain model and simplified map objects. It does not establish grip, legal access, safe passage or measured pavement width. The routes are for virtual experiments only.
+
 ## Try five paths between the same points
 
 Open [Sussex](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&strip=w130797416:6) or [Brighton Falmer](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&strip=w1049106537:2) and choose **Compare arcs**. Pick Differential or Ackermann, select one of the five bends and switch between **Street** and **Surface**. The letters L and R always refer to A → B. Each bend keeps the same start and finish. **Show peak** jumps to the orange marker. The plot shows the mismatch between the heights at four support points as you move along the road. A small value indicates that the points are close to one plane, even on a slope. **Save JSON** includes the sampled geometry and peak for each bend.
@@ -240,6 +248,14 @@ The [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 
 点 **Play** 从室外步道出发，经过两道自动门和闸口，乘电梯到自习区。**Levels** 显示三层剖面，**Robot** 切换车载视角。点 **Experiment** 调节入口退进深度、闸口净宽和跟踪偏差，对比两种底盘。**Capture** 可保存本机仿真轨迹或模拟 RGB-D 与激光数据包。
 
 楼层功能参考[学校导览](https://university-of-brighton.foleon.com/digital/self-guided-campus-tour-falmer/falmer-library)，部分门和电梯尺寸参考 [AccessAble](https://www.accessable.co.uk/university-of-brighton/falmer-campus-brighton/access-guides/falmer-library)。入口位置、所在楼层、室内布局、层高和动作都按假设生成，未导入楼层图纸。校园地图路线仍在室外结束。实际到访请遵循校方指引。
+
+**连续道路驾驶**
+
+打开 [Sussex 的 Shawcross 附近](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&trail=w17057714:0) 或 [Brighton Falmer](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&trail=w19783863:4)，按 **Play** 跟随机器人。点左上角小地图换路，选择差速或 Ackermann，用 **A → B** 对调起终点。拖动视角或按 **Above** 俯视停车位置。
+
+浅色线是地图中心线。**Try offsets** 会在沿中心线受阻时尝试左右偏移，青色线显示选中的走线。橙色轮廓标出台阶限制区，红色标记表示提前停车的位置。按 **Save JSON** 可将位姿、控制指令和模拟测距保存到本机。
+
+这是基于插值地形和简化地图物体的运动学模拟，无法验证轮胎抓地力、道路实测净宽、通行权限或安全性，仅供虚拟实验。
 
 **试试同一起终点的五条走线**
 

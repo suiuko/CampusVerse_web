@@ -12,12 +12,12 @@
       rel="icon"
       href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0ibTIgMjQgMTggMTAgMTgtMTB2NUwyMCAzOSAyIDI5WiIgZmlsbD0iIzE3NGZlMCIvPgogIDxwYXRoIGQ9Im0yIDE2IDE4IDEwIDE4LTEwdjVMMjAgMzEgMiAyMVoiIGZpbGw9IiM1YzkwZmYiLz4KICA8cGF0aCBkPSJNMiAxMSAyMCAxbDE4IDEwLTE4IDEwWiIgZmlsbD0iIzIzNjJmNSIvPgogIDxwYXRoIGQ9Im0yMCAyMSAxOC0xMHYzTDIwIDI0WiIgZmlsbD0iIzE2NDZjMyIvPgogIDxwYXRoIGQ9Ik0yIDExIDIwIDIxdjNMMiAxNFoiIGZpbGw9IiM0MzdjZmYiLz4KPC9zdmc+Cg=="
     />
-    <script type="module" crossorigin src="./assets/world-3C84w3Fo.js"></script>
+    <script type="module" crossorigin src="./assets/world-CaZJ_0Ud.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="./assets/three-core-Bxt1jdLf.js">
     <link rel="modulepreload" crossorigin href="./assets/three-renderer-CmyLdZeX.js">
     <link rel="modulepreload" crossorigin href="./assets/steps-COVzdWVN.js">
-    <link rel="stylesheet" crossorigin href="./assets/world-C2tdkqKP.css">
+    <link rel="stylesheet" crossorigin href="./assets/world-pQpYtgmj.css">
   </head>
   <body>
     <canvas id="view" aria-label="Campus simulation in metres"></canvas>
@@ -55,6 +55,7 @@
             <button id="layers" hidden class="latch">Explore floors in 3D ↗</button>
             <button class="latch accent" id="startRoom" hidden>Route to a room ↗</button>
             <button class="latch" id="startRoad" hidden>Outdoor route ↗</button>
+            <button id="openTrail" class="latch accent">Drive a route ↗</button>
             <button id="openStrip" class="latch">Road lab ↗</button>
             <button id="openTerrain" class="latch">Terrain lab ↗</button>
             <button id="openRamp" class="latch">Compare ramp clearance ↗</button>
@@ -554,6 +555,68 @@
             aria-label="Move robot"
           /><output id="rampDistance"></output><button id="rampExport">Save run</button>
         </div>
+      </div>
+    </dialog>
+    <dialog id="trailLab" aria-label="Drive a route">
+      <div id="trailOrbit" aria-hidden="true"></div>
+      <div id="trailTop">
+        <div id="trailSite"></div>
+        <div id="trailLens">
+          <button id="trailFollow">Follow</button><button id="trailBird">Above</button>
+        </div>
+        <button id="trailClose" aria-label="Leave route simulator">✕</button>
+      </div>
+      <div id="trailFind">
+        <button id="trailWhere" aria-label="Choose a route" aria-expanded="false">
+          <canvas
+            id="trailInset"
+            width="448"
+            height="238"
+            aria-label="North-up route preview"
+          ></canvas>
+          <span><b id="trailName"></b><small id="trailWay"></small></span><strong>⌄</strong>
+        </button>
+        <div id="trailPicker" hidden>
+          <div>
+            <input
+              type="search"
+              id="trailFilter"
+              placeholder="Find a building or way"
+              aria-label="Find a route"
+            /><button id="trailDone">Done</button>
+          </div>
+          <small id="trailCount"></small>
+          <div id="trailResults"></div>
+        </div>
+      </div>
+      <div id="trailDock">
+        <div id="trailControls">
+          <select id="trailRobot" aria-label="Wheel drive">
+            <option value="diff">Differential</option>
+            <option value="ack">Ackermann</option>
+          </select>
+          <button id="trailBack" title="Swap start and finish">A → B</button>
+          <button id="trailSave">Save JSON</button>
+        </div>
+        <div id="trailPanel">
+          <div id="trailOptions" aria-label="Compare simulated paths">
+            <button id="trailDirect"><span>Centre line</span><b></b></button>
+            <button id="trailAssist"><span>Try offsets</span><b></b></button>
+            <div id="trailOdo"><small>Route progress</small><b id="trailProgress"></b></div>
+          </div>
+          <div id="trailPlayer">
+            <button id="trailPlay">Play</button>
+            <input id="trailSeek" type="range" min="0" value="0" aria-label="Time on route" />
+            <button id="trailRate" aria-label="Change playback speed">2×</button>
+            <span id="trailTime"></span>
+          </div>
+          <div id="trailExplain">
+            <strong id="trailStatus" aria-live="polite"></strong><span id="trailHint"></span>
+          </div>
+        </div>
+        <small id="trailWarning"
+          >Kinematic simulation · Map proxies only. Road edges and access unverified.</small
+        >
       </div>
     </dialog>
     <dialog id="stripLab" aria-label="Road lab">
