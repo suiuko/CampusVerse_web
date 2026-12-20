@@ -9,12 +9,12 @@
     <meta name="referrer" content="no-referrer" />
     <title>CampusVerse · Robot studio</title>
     <link rel="icon" href="./assets/public-mark-DuikoLV6.svg" />
-    <script type="module" crossorigin src="./assets/world-Bmmanfmn.js"></script>
+    <script type="module" crossorigin src="./assets/world-DsdCNf8g.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="./assets/three-core-CtvhYQLH.js">
     <link rel="modulepreload" crossorigin href="./assets/three-renderer-uJ4oFW0S.js">
     <link rel="modulepreload" crossorigin href="./assets/steps-BJe5yrrs.js">
-    <link rel="stylesheet" crossorigin href="./assets/world-DN3SmhXs.css">
+    <link rel="stylesheet" crossorigin href="./assets/world-2SmZruHL.css">
   </head>
   <body>
     <canvas id="view" aria-label="Campus simulation in metres"></canvas>
@@ -42,6 +42,7 @@
             <select id="building" class="latch" aria-label="Building"></select>
             <div id="floors" aria-label="Floor"></div>
             <button id="layers" hidden class="latch">Explore floors in 3D ↗</button>
+            <button class="latch accent" id="startRoom" hidden>Route to a room ↗</button>
             <div id="entryPanel" hidden>
               <div class="entryTitle">Path ⇄ Ground floor</div>
               <div class="entry-options">
@@ -198,7 +199,10 @@
       </div>
       <div id="hud">
         <div id="routeZone" hidden></div>
-        <button id="trial" hidden>Run &amp; record approach</button>
+        <div class="journeyButtons">
+          <button id="trial" hidden>Run &amp; record approach</button>
+          <button id="rooms" hidden>Room route ↗</button>
+        </div>
         <div id="outcome" role="status" hidden></div>
         <div id="telemetry"></div>
         <div id="prompt">WASD or arrows · Drag to orbit · Tap a surface to relocate</div>
@@ -221,6 +225,38 @@
         · <a href="./lab.html?tab=pilot">Sources</a>
       </footer>
     </div>
+    <dialog id="journey" aria-labelledby="journeyHeading">
+      <div class="routeHeading">
+        <div>
+          <small>ROBOT STUDIO · SIMULATION</small>
+          <h2 id="journeyHeading">Room route</h2>
+        </div>
+        <button id="dismiss" aria-label="Close route planner">×</button>
+      </div>
+      <div id="journeyBuilding"></div>
+      <div class="journeyForm">
+        <label>Destination<select id="destination"></select></label>
+        <label>Drive<select id="journeyDrive"></select></label>
+      </div>
+      <canvas
+        id="routePreview"
+        width="880"
+        height="466"
+        aria-label="Plan from the outdoor start to the selected room, north up"
+      ></canvas>
+      <div class="journeyKey">
+        <span>Start</span><span>Entrance</span><span>Room</span><small>© OpenStreetMap</small>
+      </div>
+      <div id="journeyInfo" role="status"></div>
+      <p id="journeyNote">
+        The robot starts outside. Only mapped halls and shared doors are used. Widths are assumed. Real
+        access is unverified.
+      </p>
+      <div class="journeyForm">
+        <button id="copyRoute">Copy link</button>
+        <button id="journeyRun" class="accent" disabled>Drive &amp; record</button>
+      </div>
+    </dialog>
     <dialog id="deck" aria-labelledby="deckName">
       <div id="deckHit" aria-label="Drag to rotate. Select a coloured room."></div>
       <div id="deckTags"></div>

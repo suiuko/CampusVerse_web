@@ -8,6 +8,14 @@ CampusVerse is a browser-based research demonstrator for outdoor robot navigatio
 
 The **mini map** in the upper left shows your position in Walk mode and the camera focus in Explore. North stays up. The arrow tracks heading and the blue line follows the planned route. Tap the map for a campus overview or press the minus button to fold it.
 
+## Drive to a room
+
+[Preview the route to Fulton G15](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&entry=n9469334108&drive=rear-axle&goal=G15) or [choose a computer room in Chichester I](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=r9969122&entry=n5169457411&goal=CHI-014). Choose the drive model, inspect the route and select **Drive & record**. Switch between Follow, Onboard and Plan as the robot moves. The map shows the remaining route in blue and the recorded path in green.
+
+Use **Capture** to replay the commands or download the simulated episode and sensor frames. **Copy link** shares the setup. No recording or local robot file travels with it. Room signs are illustrative and omitted from sensor exports.
+
+Room routes are available at five entrances across four Sussex buildings. They use partial OpenStreetMap geometry, assumed openings and simulated steering. A failed search does not establish a real obstruction. This demo cannot confirm real access. Brighton Falmer remains exterior-only.
+
 ## Explore by floor
 
 [Separate the three mapped levels of Fulton](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&layers=1). Drag to orbit. Select an area or a level, choose **Isolate floor** to look inside and use **Jump** to switch views. **Close** returns to the previous robot pose. The spacing is illustrative. The available Sussex layouts are partial OpenStreetMap geometry. A lift or stair shape does not establish a route between levels.
@@ -99,6 +107,10 @@ The [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 
 - **Simulation** — Budget comparisons and MuJoCo runs are computational experiments. The route checks and proposed visits do not establish real-world accessibility or robot performance. No real robot outcomes are claimed.
 
 ## 中文介绍
+
+**[从室外驶入 Fulton G15](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&entry=n9469334108&drive=rear-axle&goal=G15)**。先选房间和底盘，检查蓝色路线后按 **Drive & record**。途中可以切换跟随、车载或俯视视角。到达后在 **Capture** 里回放或下载仿真数据。分享链接只保存场景设置，录制文件和本地机器人模型不会随链接发送。
+
+目前 Sussex 四栋楼的五处入口可选室内目标。房间轮廓来自局部开放地图，开口尺寸和门牌仅作示意，导出的传感器画面不含示意房间标签。搜索结果不能证明现场是否通行。Brighton Falmer 暂时只提供室外场景。
 
 [分层查看 Fulton](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&layers=1)。拖动旋转，点选楼层或房间，点 **Isolate floor** 单独看一层。**Jump** 切换查看位置，**Close** 返回原位。楼层间距仅作示意，楼梯和电梯的实际连通性尚未核实。
 
