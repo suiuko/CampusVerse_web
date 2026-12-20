@@ -12,6 +12,7 @@ The **mini map** in the upper left shows your position in Walk mode and the came
 
 | Open Robot Studio | What to try |
 | --- | --- |
+| [Free drive · Sussex](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&drive=rear-axle&reverseDrive=1) | Try a reverse manoeuvre and replay the commands. |
 | [Sussex · Falmer House](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&strip=w1331417265:1) · [Brighton · Dallington House](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&strip=w1049106537:12) | Follow a robot across a short road section or inspect its surface. |
 | [Sussex · wheel lab](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&visit=1&wheels=1) | Compare wheel heights on the modelled campus path. |
 | [Sussex · from the path to room 112 and back](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&visit=1&to=112&works=narrow) | Follow the robot through Fulton. Jump to **Goal** or ride the lift **Down**. |
@@ -38,6 +39,14 @@ These are browser simulations using mapped paths and display terrain. Path width
 Use **Capture** to replay the commands or download the simulated episode and sensor frames. **Copy link** shares the setup. No recording or local robot file travels with it. Room signs are illustrative and omitted from sensor exports.
 
 Room routes are available at five entrances across four Sussex buildings. They use partial OpenStreetMap geometry, assumed openings and simulated steering. A failed search does not establish a real obstruction. This demo cannot confirm real access. Brighton Falmer room routing ends outside. A standalone library simulation is available below.
+
+## Getting moving again
+
+[Open free drive with reverse enabled](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&drive=rear-axle&reverseDrive=1). Use WASD or the joystick. If the vehicle stops at a wall, stair or steep patch, tap **Find a way out**. The simulator checks short turns and reverse moves against the same ground and obstacle rules as manual driving. Interrupt with a direction key, the joystick or **Stop manoeuvre**. If no move is available, pick a different start. A short move cannot guarantee a clear route.
+
+**Robot → Reverse in free drive** is optional for Ackermann. Enable it before recording. Keep the same gear setting for replay. Planned routes retain their original constraints.
+
+**Local robot files** stay in your browser. Choose **Robot → Load URDF + STL or ZIP** to inspect a model and move its joints. In this view the selected wheel drive still controls motion. In [Road lab](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&strip=w1331417265:1), **Open local** also accepts a compatible package with a simulated standing sequence for this campus. Compare posture, tilt and foot contact in **Street** and **Surface**. Clear the file before sharing the view. No robot package or recorded motion is included in the download for the site.
 
 ## Compare lines along the same path
 
@@ -223,6 +232,14 @@ The [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 
 点 **Play** 从室外步道出发，经过两道自动门和闸口，乘电梯到自习区。**Levels** 显示三层剖面，**Robot** 切换车载视角。点 **Experiment** 调节入口退进深度、闸口净宽和跟踪偏差，对比两种底盘。**Capture** 可保存本机仿真轨迹或模拟 RGB-D 与激光数据包。
 
 楼层功能参考[学校导览](https://university-of-brighton.foleon.com/digital/self-guided-campus-tour-falmer/falmer-library)，部分门和电梯尺寸参考 [AccessAble](https://www.accessable.co.uk/university-of-brighton/falmer-campus-brighton/access-guides/falmer-library)。入口位置、所在楼层、室内布局、层高和动作都按假设生成，未导入楼层图纸。校园地图路线仍在室外结束。实际到访请遵循校方指引。
+
+**[自由驾驶与倒车](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&drive=rear-axle&reverseDrive=1)**
+
+用方向键、WASD 或摇杆驾驶。遇到墙、楼梯或坡度限制时点 **Find a way out**，系统会检查能否在附近退让或转向。按方向键、动摇杆或点 **Stop manoeuvre** 随时接管。若没有可行动作，请另选起点。局部脱困不代表整条路线可通行。
+
+Ackermann 默认只向前行驶。可在录制前勾选 **Robot → Reverse in free drive**，回放时保持相同设置。规划路线的原有约束保留。
+
+在 **Robot → Load URDF + STL or ZIP** 打开本地机器人，拖动关节条查看姿势。自由驾驶仍按所选轮式模型运动。[道路实验室](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&strip=w1331417265:1) 的 **Open local** 还可读取带本站点仿真站立序列的兼容包，比较倾角和双足接触。文件只在浏览器内读取。分享链接不包含模型或回放数据。
 
 **[Sussex 道路实验室](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&strip=w1331417265:1)** · [Brighton Falmer 道路实验室](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&strip=w1049106537:12)
 

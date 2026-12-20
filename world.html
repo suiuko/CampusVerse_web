@@ -12,12 +12,12 @@
       rel="icon"
       href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0ibTIgMjQgMTggMTAgMTgtMTB2NUwyMCAzOSAyIDI5WiIgZmlsbD0iIzE3NGZlMCIvPgogIDxwYXRoIGQ9Im0yIDE2IDE4IDEwIDE4LTEwdjVMMjAgMzEgMiAyMVoiIGZpbGw9IiM1YzkwZmYiLz4KICA8cGF0aCBkPSJNMiAxMSAyMCAxbDE4IDEwLTE4IDEwWiIgZmlsbD0iIzIzNjJmNSIvPgogIDxwYXRoIGQ9Im0yMCAyMSAxOC0xMHYzTDIwIDI0WiIgZmlsbD0iIzE2NDZjMyIvPgogIDxwYXRoIGQ9Ik0yIDExIDIwIDIxdjNMMiAxNFoiIGZpbGw9IiM0MzdjZmYiLz4KPC9zdmc+Cg=="
     />
-    <script type="module" crossorigin src="./assets/world-CmG9Rtpe.js"></script>
+    <script type="module" crossorigin src="./assets/world-B79UydqA.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="./assets/three-core-Bxt1jdLf.js">
     <link rel="modulepreload" crossorigin href="./assets/three-renderer-CmyLdZeX.js">
     <link rel="modulepreload" crossorigin href="./assets/steps-COVzdWVN.js">
-    <link rel="stylesheet" crossorigin href="./assets/world-CteBiw7t.css">
+    <link rel="stylesheet" crossorigin href="./assets/world-Civy-DuT.css">
   </head>
   <body>
     <canvas id="view" aria-label="Campus simulation in metres"></canvas>
@@ -122,6 +122,15 @@
               </select></label
             >
             <p id="kinematics"></p>
+            <label id="reverseRow" hidden
+              ><input type="checkbox" class="latch" id="reverseDrive" /> Reverse in free
+              drive</label
+            >
+            <button id="backOut">Find a way out</button>
+            <p>
+              Tries a short, checked manoeuvre. Use any direction key, the joystick or Stop to
+              cancel. Recorded routes keep their original drive rules.
+            </p>
             <section id="turnPreview" hidden>
               <canvas
                 id="arcs"
@@ -133,12 +142,12 @@
             </section>
             <div id="model"></div>
             <label class="load"
-              >Load URDF + STL<input
+              >Load URDF + STL or ZIP<input
                 id="urdf"
                 class="latch"
                 type="file"
                 multiple
-                accept=".xml,.urdf,.stl"
+                accept=".xml,.urdf,.stl,.zip"
             /></label>
             <button id="stock" class="latch">Reset to standard robot</button>
             <div id="joints"></div>
@@ -222,6 +231,7 @@
           <button id="pace" hidden aria-label="Change simulation speed">1×</button>
         </div>
         <div id="outcome" role="status" hidden></div>
+        <button id="escapeDrive" hidden>Find a way out</button>
         <div id="telemetry"></div>
         <div id="prompt">WASD or arrows · Drag to orbit · Tap a surface to relocate</div>
       </div>
@@ -589,7 +599,7 @@
             <option value="map">Campus map</option>
           </select>
           <button id="stripLoad" title="Load a road simulation from this device">Open local</button>
-          <input type="file" accept=".json" hidden id="stripFile" />
+          <input type="file" accept=".json,.zip" hidden id="stripFile" />
           <button id="stripForget" hidden>Clear</button>
           <button id="stripSave">Save JSON</button>
         </div>
@@ -610,6 +620,15 @@
             ><input id="stripSeek" type="range" aria-label="Playback time" value="0" min="0" /><span
               id="stripTime"
             ></span>
+          </div>
+          <div id="standSettings" hidden>
+            <button type="button" id="standPrevious" aria-label="Previous stance">←</button>
+            <select id="standMethod" aria-label="Stance controller">
+              <option value="0">Level pose</option>
+              <option value="1">Fit feet</option>
+              <option value="2">Fit + gravity</option>
+            </select>
+            <button type="button" id="standNext" aria-label="Next stance">→</button>
           </div>
           <div id="stripSettings">
             <select id="stripMode" aria-label="Robot">
