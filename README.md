@@ -16,12 +16,18 @@ Select **Run & record approach**. The simulated robot drives from the mapped pat
 
 Six path-to-door connections are available at four Sussex buildings. Open **Scene** to change the entrance, assumed width, lateral offset or clearance model. In the 1.16 m Fulton example, the stock Ackermann robot fits when aligned. A circular footprint reserves space for every heading and stops sooner. This is a simulation with assumed level landings. Access and clearances have not been verified on site.
 
+### Try a turning check
+
+[Open the rear-axle model at Fulton](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&entry=n9469334108&gap=1.16&drive=rear-axle&shape=box) and choose **Robot**. On a phone, expand the building title first. Two curves show the predicted centre paths for a hard left or right turn. Orange indicates an early stop against the simulated scene. Each grid square is 1 m wide. The steering model assumes a 0.72 m wheelbase, a 0.57 m track and a 30° inner-wheel limit. It reports speed at the rear axle and poses at the body centre. Choose **Ackermann · centre approximation** to replay earlier Ackermann recordings. Imported visuals keep the selected drive assumptions.
+
+These previews use approximate walls and ground. A clear arc does not establish real clearance, access or safe operation.
+
 ## Drive a robot
 
 [Sussex · Fulton ground floor](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&floor=G&view=top) · [Chichester I](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=r9969122&floor=G) · [Brighton Falmer outdoors](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&view=follow)
 
 1. Choose **Studio** in the campus map. Use **Scene** to jump between buildings and available floors. Tap the building name on a small screen to open the controls.
-2. Pick **Differential** or **Ackermann** in **Robot**. Use W/A/S/D, arrow keys or the joystick. Drag to orbit. Tap a clear surface to reposition before recording. Try **Follow**, **Onboard** and **Plan**.
+2. Pick **Differential** or an **Ackermann** model in **Robot**. Use W/A/S/D, arrow keys or the joystick. Drag to orbit. Tap a clear surface to reposition before recording. Try **Follow**, **Onboard** and **Plan**.
 3. Select a local URDF and any binary STL meshes together to view your own robot. Keep the original files on your device. Imported robots use a circular footprint. The imported model controls appearance and size, while the drive selector sets the motion.
 4. Use **Capture** to record simulated poses, controls, blocked motion and a horizontal range scan. Save the JSON before leaving. Replay runs the commands again and compares the frames. **RGB** saves the current render.
 5. Stop recording and open **Export RGB-D dataset**. Choose 1, 2 or 10 Hz, then **Save RGB-D ZIP**. Continue from the automatically selected tick for a longer episode. Each download contains the episode, calibration, simulated 320 × 240 colour PNGs and axial depth in millimetres as unsigned 16-bit NumPy arrays. Zero means no depth. Images use an assumed level forward camera. The scene, including indoor ceilings, is approximate. Keep exports containing any private overlays local.
@@ -83,6 +89,8 @@ The [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 
 - **Simulation** — Budget comparisons and MuJoCo runs are computational experiments. The route checks and proposed visits do not establish real-world accessibility or robot performance. No real robot outcomes are claimed.
 
 ## 中文介绍
+
+[在 Fulton 查看后轴转向预览](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&entry=n9469334108&gap=1.16&drive=rear-axle&shape=box)，打开 **Robot**。在手机上先点楼名展开。图中每格 1 米，两条曲线为左右满舵时的车体中心轨迹。橙色表示仿真提前拦停。旧录制请选择原先的 **Ackermann · centre approximation**。预览不能证明实地通行。
 
 **[从室外驶入 Fulton](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&entry=n9469334108&gap=1.16&drive=ackermann&shape=box)**。点击 **Run & record approach** 录制一次直行。打开 **Onboard** 看车载视角，在 **Capture** 里回放或导出。切换到[圆形边界](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&entry=n9469334108&gap=1.16&drive=ackermann&shape=disk)可以比较同一辆车面对同一扇门时的不同判断。Sussex 共开放 4 栋楼的 6 个入口场景，宽度和水平平台均为仿真假设。入口是否开放及真机通行条件尚未核验。
 

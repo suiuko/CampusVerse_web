@@ -9,12 +9,12 @@
     <meta name="referrer" content="no-referrer" />
     <title>CampusVerse · Robot studio</title>
     <link rel="icon" href="./assets/public-mark-DuikoLV6.svg" />
-    <script type="module" crossorigin src="./assets/world-Cf27kKre.js"></script>
+    <script type="module" crossorigin src="./assets/world-DW9ncbBh.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="./assets/three-core-z2-DbIbZ.js">
     <link rel="modulepreload" crossorigin href="./assets/three-renderer-DyIL7ydx.js">
     <link rel="modulepreload" crossorigin href="./assets/steps-DEKg2zzE.js">
-    <link rel="stylesheet" crossorigin href="./assets/world-KJhCW1Ly.css">
+    <link rel="stylesheet" crossorigin href="./assets/world-B-lT4GON.css">
   </head>
   <body>
     <canvas id="view" aria-label="Campus simulation in metres"></canvas>
@@ -99,10 +99,20 @@
             <label
               >Drive model<select id="drive" class="latch">
                 <option value="differential">Differential</option>
-                <option value="ackermann">Ackermann</option>
+                <option value="rear-axle">Ackermann · rear axle</option>
+                <option value="ackermann">Ackermann · centre approximation</option>
               </select></label
             >
             <p id="kinematics"></p>
+            <section id="turnPreview" hidden>
+              <canvas
+                id="arcs"
+                width="504"
+                height="248"
+                aria-label="Simulated full left and right turns"
+              ></canvas>
+              <p id="limits"></p>
+            </section>
             <div id="model"></div>
             <label class="load"
               >Load URDF + STL<input
