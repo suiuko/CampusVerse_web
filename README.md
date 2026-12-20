@@ -22,6 +22,12 @@ Press **Run mission**. Follow the robot, pause at a decision and select an agent
 
 These short exercises run locally in your browser. Rule-based agents handle simulated scans and steering on campus terrain. The barriers, road changes and sensor readings are synthetic. They cannot establish access or safety on a real path.
 
+### Compare paths
+
+[Open the Sussex road closure](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&mission=blocked&lang=en). Select **Run mission**, then **Compare paths**. On a phone, open **Mission** first. Drag the clock or play back a route. Compare the old map with the scan and choose a lateral offset to inspect a different set of commands. Blue shows the map forecast. Amber shows what the stored commands do in the simulated scene, available after evaluation. Green comes from recorded motion on the selected route. A short command sequence can end before the goal.
+
+The nine opening variants sample the two edge intervals of the simulated scan. Their arrival count has no probability interpretation. The browser does not estimate wheel slip or stalling. **JSON** saves the event history and path comparison to your device.
+
 ### Try a two-robot handoff
 
 [Sussex · Recover a lost scan](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&mission=relay&mLink=retry&lang=en) · [Brighton · Radio outage](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&mission=relay&mLink=outage&lang=en)
@@ -250,6 +256,12 @@ The [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 
 点击**开始任务**，跟随机器人，暂停并点选智能体查看消息和决策依据。可以切换两种底盘、回放过程，或把本次事件记录保存到自己的设备。
 
 短路段演示在浏览器内运行，智能体按规则调度扫描、规划与运动。路障、道路变化和传感器读数均为合成仿真，不能据此判断真实道路的通行条件或安全性。
+
+### 对比路线
+
+[打开 Sussex 道路受阻演示](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&mission=blocked&lang=zh)。点击**开始任务**，结束后点**对比路线**。手机上先点**任务**。可以拖动时间轴或播放，切换旧地图与扫描后的地图，再点不同偏移量查看备选指令。蓝色是地图预测，橙色是评估后在仿真环境重放同一组指令，绿色是选中路线的仿真行驶记录。指令用完时，车辆可能还未到达目标。
+
+9 种组合取自模拟扫描的开口边界。通过的次数不能换算成通行概率。网页没有估计车轮打滑或卡滞。点 **JSON** 可将事件和路线对比保存到本机。
 
 ### 试试双车协作
 

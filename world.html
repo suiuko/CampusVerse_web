@@ -12,13 +12,13 @@
       rel="icon"
       href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0ibTIgMjQgMTggMTAgMTgtMTB2NUwyMCAzOSAyIDI5WiIgZmlsbD0iIzE3NGZlMCIvPgogIDxwYXRoIGQ9Im0yIDE2IDE4IDEwIDE4LTEwdjVMMjAgMzEgMiAyMVoiIGZpbGw9IiM1YzkwZmYiLz4KICA8cGF0aCBkPSJNMiAxMSAyMCAxbDE4IDEwLTE4IDEwWiIgZmlsbD0iIzIzNjJmNSIvPgogIDxwYXRoIGQ9Im0yMCAyMSAxOC0xMHYzTDIwIDI0WiIgZmlsbD0iIzE2NDZjMyIvPgogIDxwYXRoIGQ9Ik0yIDExIDIwIDIxdjNMMiAxNFoiIGZpbGw9IiM0MzdjZmYiLz4KPC9zdmc+Cg=="
     />
-    <script type="module" crossorigin src="./assets/world-DVJ0-rDX.js"></script>
+    <script type="module" crossorigin src="./assets/world-CY72mxKa.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="./assets/language-Da1KOFMQ.js">
     <link rel="modulepreload" crossorigin href="./assets/three-core-DjCdn16J.js">
     <link rel="modulepreload" crossorigin href="./assets/three-renderer-jj-EKaIe.js">
     <link rel="modulepreload" crossorigin href="./assets/steps-CQT8Sq68.js">
-    <link rel="stylesheet" crossorigin href="./assets/world-BwMnfnvi.css">
+    <link rel="stylesheet" crossorigin href="./assets/world-D2IYTnl8.css">
   </head>
   <body>
     <canvas id="view" aria-label="Campus simulation in metres"></canvas>
@@ -690,6 +690,7 @@
           <b id="mcTask"></b>
           <small id="mcOrder" data-original></small>
           <div id="mcFlow"></div>
+          <button id="mcCompare" hidden>Compare paths</button>
           <div id="mcResult"></div>
           <div class="mcBar"><b>Predicted paths</b><span id="mcCount"></span></div>
           <div id="mcPredictions"></div>
@@ -726,6 +727,37 @@
           <div id="mcTimeline"></div>
         </div>
       </section>
+    </dialog>
+    <dialog id="forkLab" aria-labelledby="forkTitle">
+      <div class="forkHead">
+        <div>
+          <h2 id="forkTitle">Compare paths</h2>
+          <small>Browser kinematics · Simulated</small>
+        </div>
+        <button id="forkDone" autofocus>Done</button>
+      </div>
+      <div id="forkBar">
+        <div id="forkMaps" class="forkTabs"></div>
+        <b id="forkGap"></b>
+      </div>
+      <div class="forkStage">
+        <canvas
+          id="forkGraph"
+          width="1760"
+          height="640"
+          aria-label="Predicted, alternative and driven paths"
+        ></canvas>
+        <div class="forkTime">
+          <button id="forkPlay">Play</button>
+          <input type="range" id="forkSeek" min="0" max="1" step="1" aria-label="Path sample" />
+          <output id="forkClock" for="forkSeek"></output>
+        </div>
+      </div>
+      <div id="forkStats"></div>
+      <div id="forkNotice" hidden></div>
+      <div id="forkCases"><b>Target offset</b><small id="forkCoverage"></small></div>
+      <div id="forkPaths"></div>
+      <p id="forkExplanation"></p>
     </dialog>
     <dialog id="gateLab" aria-label="Barrier drive">
       <div id="gateOrbit"></div>
