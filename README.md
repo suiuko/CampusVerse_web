@@ -36,6 +36,14 @@ Use **Capture** to replay the commands or download the simulated episode and sen
 
 Room routes are available at five entrances across four Sussex buildings. They use partial OpenStreetMap geometry, assumed openings and simulated steering. A failed search does not establish a real obstruction. This demo cannot confirm real access. Brighton Falmer remains exterior-only.
 
+## Inspect steps and slopes
+
+[Sussex terrain lab](https://suiuko.github.io/CampusVerse_web/world.html?terrain=1&campus=sussex&flight=w537418702) · [Brighton Falmer terrain lab](https://suiuko.github.io/CampusVerse_web/world.html?terrain=1&campus=brighton_falmer&flight=w1043287299)
+
+Choose one of 167 Sussex or 14 Brighton Falmer stair profiles. Switch between **Steps** and **Smooth slope** to see what smoothing removes. Drag to orbit, choose **Section** for a side view or **Robot** for a low camera. **Details** shows the elevation profile and a link to walk at the same steps on campus.
+
+The profiles combine OpenStreetMap features, Environment Agency terrain and display estimates. The first approach stops short of the steps by design. The smooth surface is hypothetical. Neither preview establishes physical access. You can open a compatible local terrain file or use the envelope of a locally loaded URDF. The file stays in this tab. Local simulation recordings are labelled separately.
+
 ## Ride a simulated lift
 
 [Guide a differential robot to room 112](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&lift=1&to=112&guide=1) · [Take an Ackermann robot to level 2](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&lift=1&to=L2&drive=rear-axle) · [See a narrow opening stop the robot](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&lift=1&to=L1&drive=rear-axle&gate=0.7)
@@ -155,6 +163,12 @@ The [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 
 **[从室外驶入 Fulton G15](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&entry=n9469334108&drive=rear-axle&goal=G15)**。先选房间和底盘，检查蓝色路线后按 **Drive & record**。途中可以切换跟随、车载或俯视视角。到达后在 **Capture** 里回放或下载仿真数据。分享链接只保存场景设置，录制文件和本地机器人模型不会随链接发送。
 
 目前 Sussex 四栋楼的五处入口可选室内目标。房间轮廓来自局部开放地图，开口尺寸和门牌仅作示意，导出的传感器画面不含示意房间标签。搜索结果不能证明现场是否通行。Brighton Falmer 暂时只提供室外场景。
+
+**[Sussex 地形实验室](https://suiuko.github.io/CampusVerse_web/world.html?terrain=1&campus=sussex&flight=w537418702)** · [Brighton Falmer 地形实验室](https://suiuko.github.io/CampusVerse_web/world.html?terrain=1&campus=brighton_falmer&flight=w1043287299)
+
+从 Sussex 的 167 段或 Brighton Falmer 的 14 段楼梯中选一段，切换 **Steps** 和 **Smooth slope** 对比台阶与平滑坡面。拖动旋转，点 **Section** 看侧视图，点 **Robot** 看车载视角。**Details** 展示高度剖面，可从这里跳转到校园里同一段楼梯。
+
+公开剖面依据 OpenStreetMap、英国环境署地形和显示估计生成。台阶前停车是预设动作，平滑坡面是假设情景，均不能作为实地通行依据。兼容的地形文件和 URDF 可在本机打开。载入的仿真回放会单独标注。
 
 **[带差速机器人乘梯去一层 112 室](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&lift=1&to=112&guide=1)** · [Ackermann 前进出梯到二层](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&lift=1&to=L2&drive=rear-axle) · [查看窄门受阻](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&lift=1&to=L1&drive=rear-axle&gate=0.7)
 

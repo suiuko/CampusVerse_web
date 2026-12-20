@@ -8,13 +8,16 @@
     />
     <meta name="referrer" content="no-referrer" />
     <title>CampusVerse · Robot studio</title>
-    <link rel="icon" href="./assets/public-mark-DuikoLV6.svg" />
-    <script type="module" crossorigin src="./assets/world-BczYdbsS.js"></script>
+    <link
+      rel="icon"
+      href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0ibTIgMjQgMTggMTAgMTgtMTB2NUwyMCAzOSAyIDI5WiIgZmlsbD0iIzE3NGZlMCIvPgogIDxwYXRoIGQ9Im0yIDE2IDE4IDEwIDE4LTEwdjVMMjAgMzEgMiAyMVoiIGZpbGw9IiM1YzkwZmYiLz4KICA8cGF0aCBkPSJNMiAxMSAyMCAxbDE4IDEwLTE4IDEwWiIgZmlsbD0iIzIzNjJmNSIvPgogIDxwYXRoIGQ9Im0yMCAyMSAxOC0xMHYzTDIwIDI0WiIgZmlsbD0iIzE2NDZjMyIvPgogIDxwYXRoIGQ9Ik0yIDExIDIwIDIxdjNMMiAxNFoiIGZpbGw9IiM0MzdjZmYiLz4KPC9zdmc+Cg=="
+    />
+    <script type="module" crossorigin src="./assets/world-DUk_tLQV.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="./assets/three-core-CtvhYQLH.js">
     <link rel="modulepreload" crossorigin href="./assets/three-renderer-uJ4oFW0S.js">
-    <link rel="modulepreload" crossorigin href="./assets/steps-BJe5yrrs.js">
-    <link rel="stylesheet" crossorigin href="./assets/world-CNG23Gdv.css">
+    <link rel="modulepreload" crossorigin href="./assets/steps-Csg1Qeuv.js">
+    <link rel="stylesheet" crossorigin href="./assets/world-kaXH7skn.css">
   </head>
   <body>
     <canvas id="view" aria-label="Campus simulation in metres"></canvas>
@@ -49,6 +52,7 @@
             <button id="layers" hidden class="latch">Explore floors in 3D ↗</button>
             <button class="latch accent" id="startRoom" hidden>Route to a room ↗</button>
             <button class="latch" id="startRoad" hidden>Outdoor route ↗</button>
+            <button id="openTerrain" class="latch">Terrain lab ↗</button>
             <div id="entryPanel" hidden>
               <div class="entryTitle">Path ⇄ Ground floor</div>
               <div class="entry-options">
@@ -342,6 +346,78 @@
           ><button id="peakRun">Peak grade</button><button id="doorRun">Door</button>
         </div>
         <small id="evidence"></small>
+      </div>
+    </dialog>
+    <dialog id="terrainLab" aria-label="Terrain lab">
+      <div id="terrainDrag" aria-label="Drag to orbit and scroll to zoom"></div>
+      <div id="terrainBar">
+        <div id="terrainBrand">
+          <img alt="" id="terrainLogo" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%20fill='none'%3e%3cpath%20d='m2%2024%2018%2010%2018-10v5L20%2039%202%2029Z'%20fill='%23174fe0'/%3e%3cpath%20d='m2%2016%2018%2010%2018-10v5L20%2031%202%2021Z'%20fill='%235c90ff'/%3e%3cpath%20d='M2%2011%2020%201l18%2010-18%2010Z'%20fill='%232362f5'/%3e%3cpath%20d='m20%2021%2018-10v3L20%2024Z'%20fill='%231646c3'/%3e%3cpath%20d='M2%2011%2020%2021v3L2%2014Z'%20fill='%23437cff'/%3e%3c/svg%3e" />
+          <div><b>Terrain lab</b><small id="terrainSource"></small></div>
+        </div>
+        <div id="terrainViews">
+          <button>Orbit</button><button>Section</button><button>Robot</button>
+        </div>
+        <button id="terrainClose" aria-label="Close terrain lab">Close ×</button>
+      </div>
+      <div id="terrainChoose">
+        <select aria-label="Stair profile" id="terrainSelect"></select>
+        <button id="terrainLoad">Local file</button>
+        <input type="file" id="terrainFile" hidden accept=".json,application/json" />
+        <button id="terrainSettings" aria-controls="terrainPanel" aria-expanded="false">
+          Details
+        </button>
+      </div>
+      <div id="terrainPanel" hidden>
+        <div class="terrainRow"><b>Profile details</b><button id="terrainBack">Done</button></div>
+        <p id="terrainInfo"></p>
+        <canvas
+          id="terrainProfile"
+          width="660"
+          height="220"
+          aria-label="Step heights against an illustrative smooth slope"
+        ></canvas>
+        <p id="terrainGeometry"></p>
+        <label hidden id="terrainLayer"
+          ><input type="checkbox" id="terrainPoints" /> Show historical returns</label
+        >
+        <p>
+          Open a compatible terrain.1 JSON under 600 kB. Files stay in this tab until you close the
+          lab. Simulated motion has no bearing on site access.
+        </p>
+        <button id="terrainSave">Save preview JSON ↓</button>
+        <a id="terrainWalk" target="_blank" rel="noopener">See on campus ↗</a>
+      </div>
+      <div id="terrainError" hidden role="alert"></div>
+      <div id="terrainDock">
+        <div id="terrainSummary">
+          <div><small id="terrainMode"></small><strong id="terrainStatus"></strong></div>
+          <select id="terrainRobot" aria-label="Terrain robot">
+            <option value="differential">Differential</option>
+            <option value="ackermann">Ackermann</option>
+            <option value="custom" id="terrainCustom" hidden>Local URDF</option>
+          </select>
+        </div>
+        <div id="terrainStats">
+          <span><b id="terrainSteps"></b> steps</span><span><b id="terrainRise"></b> rise</span
+          ><span><b id="terrainLength"></b> run</span><span><b id="terrainAngle"></b> slope</span>
+        </div>
+        <div id="terrainToggle">
+          <button value="stair">Steps</button><button value="ramp">Smooth slope</button
+          ><button value="side">Alongside</button>
+        </div>
+        <div id="terrainPlayer">
+          <button id="terrainPlay">Play</button
+          ><input
+            type="range"
+            id="terrainTime"
+            aria-label="Preview time"
+            min="0"
+            value="0"
+            step="1"
+          /><output id="terrainClock"></output>
+        </div>
+        <div id="terrainNote"></div>
       </div>
     </dialog>
     <dialog id="liftLab" aria-labelledby="liftName">
