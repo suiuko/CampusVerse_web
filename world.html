@@ -9,12 +9,12 @@
     <meta name="referrer" content="no-referrer" />
     <title>CampusVerse · Robot studio</title>
     <link rel="icon" href="./assets/public-mark-DuikoLV6.svg" />
-    <script type="module" crossorigin src="./assets/world-CQMIYZQX.js"></script>
+    <script type="module" crossorigin src="./assets/world-BczYdbsS.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="./assets/three-core-CtvhYQLH.js">
     <link rel="modulepreload" crossorigin href="./assets/three-renderer-uJ4oFW0S.js">
     <link rel="modulepreload" crossorigin href="./assets/steps-BJe5yrrs.js">
-    <link rel="stylesheet" crossorigin href="./assets/world-Dh-tJt9u.css">
+    <link rel="stylesheet" crossorigin href="./assets/world-CNG23Gdv.css">
   </head>
   <body>
     <canvas id="view" aria-label="Campus simulation in metres"></canvas>
@@ -45,6 +45,7 @@
             /></label>
             <select id="building" class="latch" aria-label="Building"></select>
             <div id="floors" aria-label="Floor"></div>
+            <button id="openLift" hidden class="latch">Simulate a lift transfer ↗</button>
             <button id="layers" hidden class="latch">Explore floors in 3D ↗</button>
             <button class="latch accent" id="startRoom" hidden>Route to a room ↗</button>
             <button class="latch" id="startRoad" hidden>Outdoor route ↗</button>
@@ -342,6 +343,119 @@
         </div>
         <small id="evidence"></small>
       </div>
+    </dialog>
+    <dialog id="liftLab" aria-labelledby="liftName">
+      <div id="liftDrag" aria-label="Drag to orbit. Scroll to zoom."></div>
+      <div id="liftTop">
+        <div class="liftBrand">
+          <img id="liftMark" alt="" />
+          <div>
+            <strong id="liftName">Fulton <span> / </span> Lift lab</strong
+            ><small>Sussex · Simulation only</small>
+          </div>
+        </div>
+        <div id="liftViews" aria-label="Camera">
+          <button data-lens="follow">Follow</button><button data-lens="front">Robot</button
+          ><button data-lens="plan">Plan</button>
+        </div>
+        <button id="liftClose" aria-label="Close lift lab">Close ×</button>
+      </div>
+      <div id="liftMap">
+        <canvas
+          width="340"
+          height="248"
+          id="liftPlan"
+          aria-label="Robot position relative to the lift"
+        ></canvas>
+        <div><b id="liftFloor"></b><span id="liftHeight"></span></div>
+      </div>
+      <div id="liftDock">
+        <div class="liftStatus">
+          <div><small id="liftTitle"></small><strong id="liftNow"></strong></div>
+          <button id="liftSettings" aria-expanded="false" aria-controls="liftPanel">
+            Scenario
+          </button>
+          <button id="liftData" aria-expanded="false" aria-controls="liftExport">Capture</button>
+        </div>
+        <div id="liftStops" aria-label="Jump to event"></div>
+        <div class="liftRun">
+          <button id="liftPlay">Play</button>
+          <input id="liftTime" type="range" min="0" step="1" aria-label="Simulation tick" />
+          <output id="liftClock"></output>
+          <select id="liftRate" aria-label="Playback rate">
+            <option value="1">1×</option>
+            <option value="2" selected>2×</option>
+            <option value="4">4×</option>
+            <option value="8">8×</option>
+          </select>
+        </div>
+        <div id="liftNote"></div>
+      </div>
+      <div id="liftPanel" class="liftCard" hidden>
+        <div class="liftCap">
+          <strong>Transfer scenario</strong><button id="liftDone">Done</button>
+        </div>
+        <div class="liftFields">
+          <label
+            >Drive<select id="liftDrive">
+              <option value="diff">Differential</option>
+              <option value="rear">Ackermann ↔</option>
+              <option value="forward">Ackermann →</option>
+            </select></label
+          >
+          <label>Target<select id="liftTo"></select></label>
+          <label>Opening<select id="liftGap"></select></label>
+          <label>Alignment<select id="liftError"></select></label>
+        </div>
+        <label style="margin-top: 10px"
+          >Lift layout<select id="liftSide">
+            <option value="through">Separate doors · forward exit</option>
+            <option value="same">Same door · reverse exit</option>
+          </select></label
+        >
+        <label class="liftCheck"
+          ><input id="liftClosed" type="checkbox" />Lift out of service</label
+        >
+        <label class="liftCheck"
+          ><input type="checkbox" id="liftGuide" />Pause for lift actions during playback</label
+        >
+        <label class="liftCheck" id="liftImportRow" hidden
+          ><input type="checkbox" id="liftImported" />Use local URDF envelope</label
+        >
+        <p id="liftSize"></p>
+        <p id="liftRule"></p>
+        <p>
+          Partial OSM floors. The
+          <a
+            href="https://www.accessable.co.uk/university-of-sussex/access-guides/fulton-building"
+            target="_blank"
+            rel="noopener noreferrer"
+            >access guide ↗</a
+          >
+          gives a 90 cm opening, 112 × 224 cm cabin and a separate exit. Door locations, 1.6 m
+          entrance and 3.6 m floor spacing are assumed. Same-door mode tests a hypothetical
+          alternative. LG is unmapped.
+        </p>
+        <button id="liftShare">Copy scenario link</button>
+      </div>
+      <div id="liftExport" class="liftCard" hidden>
+        <div class="liftCap">
+          <strong>Episode capture</strong><button id="liftBack">Done</button>
+        </div>
+        <p id="liftStats"></p>
+        <p>
+          Simulated commands, poses, lift states and 72 planar rays at 10 Hz. The ZIP adds selected
+          RGB, depth and 16-beam lidar views. Files stay on this device. Playback pauses do not
+          change the simulated clock.
+        </p>
+        <button id="liftSave">Save episode JSON</button>
+        <button id="liftZip" class="accent"></button>
+        <input type="file" id="liftFile" accept=".json,application/json" hidden />
+        <button id="liftRead">Verify &amp; replay JSON</button>
+        <p>Load with the same scenario, map and robot. Every tick is recomputed before replay.</p>
+      </div>
+      <div id="liftMessage" role="status" hidden></div>
+      <div id="liftCredit">© OpenStreetMap contributors · EA DTM · Assumed lift</div>
     </dialog>
     <dialog id="deck" aria-labelledby="deckName">
       <div id="deckHit" aria-label="Drag to rotate. Select a coloured room."></div>

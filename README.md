@@ -36,6 +36,14 @@ Use **Capture** to replay the commands or download the simulated episode and sen
 
 Room routes are available at five entrances across four Sussex buildings. They use partial OpenStreetMap geometry, assumed openings and simulated steering. A failed search does not establish a real obstruction. This demo cannot confirm real access. Brighton Falmer remains exterior-only.
 
+## Ride a simulated lift
+
+[Guide a differential robot to room 112](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&lift=1&to=112&guide=1) · [Take an Ackermann robot to level 2](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&lift=1&to=L2&drive=rear-axle) · [See a narrow opening stop the robot](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&lift=1&to=L1&drive=rear-axle&gate=0.7)
+
+Choose **Play**. In the guided example, press **Call**, **Board**, **Up** and **Exit** at the pauses. Drag the timeline to revisit a moment. **Robot** shows the onboard view. **Follow** shows a cutaway during the ride. **Scenario** changes the clear opening, alignment, exit layout and service availability. **Capture** saves a simulated episode or an RGB-D and lidar ZIP locally. Reopen the same scenario to verify a saved episode. A local URDF supplies a static visual envelope. Scenario sharing is disabled while that envelope is active.
+
+Fulton has three partially mapped levels here. The [access guide](https://www.accessable.co.uk/university-of-sussex/access-guides/fulton-building) reports a 90 cm lift opening, a 112 × 224 cm cabin and a separate exit. Door positions and directions, 3.6 m floor spacing, a 1.6 m building entrance and flush landings are assumptions. The lower ground floor is absent. The level 2 example ends at the landing because an onward doorway is missing from the map. The same-door option tests a hypothetical layout. Only the reversible Ackermann setting allows backing out. These examples do not establish access or safe robot operation.
+
 ## Explore by floor
 
 [Separate the three mapped levels of Fulton](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&layers=1). Drag to orbit. Select an area or a level, choose **Isolate floor** to look inside and use **Jump** to switch views. **Close** returns to the previous robot pose. The spacing is illustrative. The available Sussex layouts are partial OpenStreetMap geometry. A lift or stair shape does not establish a route between levels.
@@ -70,7 +78,7 @@ These previews use approximate walls and ground. A clear arc does not establish 
 4. Use **Capture** to record simulated poses, controls, blocked motion and a horizontal range scan. Save the JSON before leaving. Replay runs the commands again and compares the frames. **RGB** saves the current render.
 5. Stop recording and open **Export RGB-D dataset**. Choose 1, 2 or 10 Hz, then **Save RGB-D ZIP**. Continue from the automatically selected tick for a longer episode. Each download contains the episode, calibration, simulated 320 × 240 colour PNGs and axial depth in millimetres as unsigned 16-bit NumPy arrays. Zero means no depth. Images use an assumed level forward camera. The scene, including indoor ceilings, is approximate. Keep exports containing any private overlays local.
 
-This kinematic sandbox has no hardware connection. Mapped interiors cover parts of five Sussex buildings on eight floors. Door openings, wall heights, vegetation and building appearance include visual assumptions. Moving between numbered floors uses a scene switch. Brighton currently offers an exterior scene. Check the [Sussex floor directory](https://www.sussex.ac.uk/studentsystems/plans/roomplan.php) and [Brighton campus guide](https://www.brighton.ac.uk/about-us/contact-us/maps/falmer-campus.aspx) for university information. CampusVerse is an independent research project.
+This kinematic sandbox has no hardware connection. Mapped interiors cover parts of five Sussex buildings on eight floors. Door openings, wall heights, vegetation and building appearance include visual assumptions. The ordinary floor tabs switch scenes. Lift lab runs a separate continuous simulation. Brighton currently offers an exterior scene. Check the [Sussex floor directory](https://www.sussex.ac.uk/studentsystems/plans/roomplan.php) and [Brighton campus guide](https://www.brighton.ac.uk/about-us/contact-us/maps/falmer-campus.aspx) for university information. CampusVerse is an independent research project.
 
 ## Shared survey budget
 
@@ -147,6 +155,12 @@ The [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 
 **[从室外驶入 Fulton G15](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&entry=n9469334108&drive=rear-axle&goal=G15)**。先选房间和底盘，检查蓝色路线后按 **Drive & record**。途中可以切换跟随、车载或俯视视角。到达后在 **Capture** 里回放或下载仿真数据。分享链接只保存场景设置，录制文件和本地机器人模型不会随链接发送。
 
 目前 Sussex 四栋楼的五处入口可选室内目标。房间轮廓来自局部开放地图，开口尺寸和门牌仅作示意，导出的传感器画面不含示意房间标签。搜索结果不能证明现场是否通行。Brighton Falmer 暂时只提供室外场景。
+
+**[带差速机器人乘梯去一层 112 室](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&lift=1&to=112&guide=1)** · [Ackermann 前进出梯到二层](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&lift=1&to=L2&drive=rear-axle) · [查看窄门受阻](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&lift=1&to=L1&drive=rear-axle&gate=0.7)
+
+点 **Play** 开始。分步模式会依次等你按 **Call** 呼梯、**Board** 进梯、**Up** 上楼、**Exit** 出梯。用 **Robot** 看车载视角，切到 **Follow** 看升降剖面。**Scenario** 可调整门宽、对中偏差、开门方向和停运状态。**Capture** 在本机保存仿真记录或 RGB-D 与激光数据包。相同场景可重新计算并核对记录。载入本地 URDF 后只使用当前姿态的可视外包尺寸，启用该外形时关闭链接分享。
+
+Fulton 仅有 G、1、2 三层的局部轮廓。[无障碍指南](https://www.accessable.co.uk/university-of-sussex/access-guides/fulton-building)给出 90 厘米的开口、112 × 224 厘米的轿厢和独立出口。具体门位、方向、3.6 米层高、1.6 米楼门和齐平地面都是假设。LG 未建模。二层电梯厅缺少通往走廊的门点，路线在此结束。同门进出是对照情景，Ackermann 需允许倒车才能驶出。以上均为仿真，不能据此判断现场通行条件。
 
 [分层查看 Fulton](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&layers=1)。拖动旋转，点选楼层或房间，点 **Isolate floor** 单独看一层。**Jump** 切换查看位置，**Close** 返回原位。楼层间距仅作示意，楼梯和电梯的实际连通性尚未核实。
 
