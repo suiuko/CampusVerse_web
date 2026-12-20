@@ -9,12 +9,12 @@
     <meta name="referrer" content="no-referrer" />
     <title>CampusVerse · Robot studio</title>
     <link rel="icon" href="./assets/public-mark-DuikoLV6.svg" />
-    <script type="module" crossorigin src="./assets/world-DtnEq9dt.js"></script>
+    <script type="module" crossorigin src="./assets/world-CQMIYZQX.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="./assets/three-core-CtvhYQLH.js">
     <link rel="modulepreload" crossorigin href="./assets/three-renderer-uJ4oFW0S.js">
     <link rel="modulepreload" crossorigin href="./assets/steps-BJe5yrrs.js">
-    <link rel="stylesheet" crossorigin href="./assets/world-BKSHRDYC.css">
+    <link rel="stylesheet" crossorigin href="./assets/world-Dh-tJt9u.css">
   </head>
   <body>
     <canvas id="view" aria-label="Campus simulation in metres"></canvas>
@@ -31,13 +31,17 @@
         </button>
         <div id="tools">
           <div class="tabs">
-            <button id="sceneTab" aria-pressed="true">Scene</button><button id="robotTab">Robot</button
-            ><button id="dataTab">Capture</button>
+            <button id="sceneTab" aria-pressed="true">Scene</button
+            ><button id="robotTab">Robot</button><button id="dataTab">Capture</button>
           </div>
           <section id="scene">
             <label>Campus<select id="campus" class="latch"></select></label>
             <label
-              >Find a building<input id="query" class="latch" type="search" placeholder="Search by name"
+              >Find a building<input
+                id="query"
+                class="latch"
+                type="search"
+                placeholder="Search by name"
             /></label>
             <select id="building" class="latch" aria-label="Building"></select>
             <div id="floors" aria-label="Floor"></div>
@@ -80,7 +84,8 @@
             </div>
             <p id="source"></p>
             <div class="links">
-              <a id="visit">Walk outside ↗</a><a href="./splat.html" id="window" hidden>3DGS detail ↗</a>
+              <a id="visit">Walk outside ↗</a
+              ><a href="./splat.html" id="window" hidden>3DGS detail ↗</a>
             </div>
             <div class="links">
               <a id="official" rel="noopener" target="_blank">University guide ↗</a
@@ -89,8 +94,8 @@
             <details>
               <summary>Local floor overlay</summary>
               <p>
-                Only use plans you can access and adapt. Import a registered local floor in metres. This
-                tab keeps it in memory. Switching buildings discards it.
+                Only use plans you can access and adapt. Import a registered local floor in metres.
+                This tab keeps it in memory. Switching buildings discards it.
               </p>
               <button id="template">Example format ↓</button>
               <label class="load"
@@ -128,16 +133,16 @@
             <button id="stock" class="latch">Reset to standard robot</button>
             <div id="joints"></div>
             <p>
-              Primitives or binary STL selected with the URDF. No remote assets. Imported robots use a
-              circular clearance proxy at their initial joint positions. Wheels, joints and heights are
-              illustrative. No physics or hardware control.
+              Primitives or binary STL selected with the URDF. No remote assets. Imported robots use
+              a circular clearance proxy at their initial joint positions. Wheels, joints and
+              heights are illustrative. No physics or hardware control.
             </p>
           </section>
           <section id="data" hidden>
             <h2>Simulated episodes</h2>
             <p>
-              Record pose, commands, blocked motion and a 72-beam horizontal scan of wall and hedge lines
-              at 10 Hz of simulation time. No real sensors or ground truth.
+              Record pose, commands, blocked motion and a 72-beam horizontal scan of wall and hedge
+              lines at 10 Hz of simulation time. No real sensors or ground truth.
             </p>
             <button id="record" class="accent">Start recording</button>
             <p id="duration">0 frames · 0.0 s</p>
@@ -147,8 +152,8 @@
             <details id="exports">
               <summary>Export RGB-D dataset</summary>
               <p>
-                Onboard pinhole camera · 320 × 240. Save paired colour PNG, depth in mm, calibration and
-                the full simulation JSON in a local ZIP. Each tick follows a 0.1 s step.
+                Onboard pinhole camera · 320 × 240. Save paired colour PNG, depth in mm, calibration
+                and the full simulation JSON in a local ZIP. Each tick follows a 0.1 s step.
               </p>
               <div class="links">
                 <label
@@ -185,8 +190,8 @@
               >Open episode<input type="file" class="latch" accept=".json" id="episode"
             /></label>
             <p>
-              Files stay in this tab until saved. Open an episode on the same campus, layer and robot to
-              re-run the commands. Save before leaving. Maximum 5 simulated minutes.
+              Files stay in this tab until saved. Open an episode on the same campus, layer and
+              robot to re-run the commands. Save before leaving. Maximum 5 simulated minutes.
             </p>
           </section>
         </div>
@@ -244,6 +249,7 @@
       <div class="startChoice">
         <label>Outdoor start<select id="startNode"></select></label>
         <button id="overview" aria-pressed="false">All starts</button>
+        <button id="bypass" hidden>Detour</button>
       </div>
       <canvas
         id="routePreview"
@@ -251,9 +257,15 @@
         height="466"
         aria-label="Simulated route, north up. Select a path start using the list or map."
       ></canvas>
+      <div class="compareKey"><span>Original path</span><span>Detour</span></div>
       <div class="journeyKey">
         <span>Start</span><span id="keyDoor">Entrance</span><span id="keyGoal">Room</span
         ><small>© OpenStreetMap</small>
+      </div>
+      <div id="bypassBar" hidden>
+        <select id="avoidLink" aria-label="Skip an outdoor link"></select>
+        <button id="original">Original route</button>
+        <span id="delta" hidden></span>
       </div>
       <div id="journeyInfo" role="status"></div>
       <button id="alternative" hidden>Find a different outdoor start</button>
@@ -272,8 +284,8 @@
         >Explore terrain in 3D <span>↗</span>
       </button>
       <p id="journeyNote">
-        The robot starts outside. Only mapped halls and shared doors are used. Widths are assumed. Real
-        access is unverified.
+        The robot starts outside. Only mapped halls and shared doors are used. Widths are assumed.
+        Real access is unverified.
       </p>
       <div class="journeyForm routeActions">
         <button id="copyRoute">Copy link</button>
@@ -314,12 +326,19 @@
             height="130"
             aria-label="Relative elevation in metres over simulated time"
           ></canvas>
-          <input type="range" id="reviewTick" min="0" value="0" step="1" aria-label="Simulation time" />
+          <input
+            type="range"
+            id="reviewTick"
+            min="0"
+            value="0"
+            step="1"
+            aria-label="Simulation time"
+          />
         </div>
         <div id="playbar">
-          <button id="playRun">Play</button><button id="rateRun" aria-label="Review speed">1×</button>
-          <span id="reviewTime"></span><button id="peakRun">Peak grade</button
-          ><button id="doorRun">Door</button>
+          <button id="playRun">Play</button
+          ><button id="rateRun" aria-label="Review speed">1×</button> <span id="reviewTime"></span
+          ><button id="peakRun">Peak grade</button><button id="doorRun">Door</button>
         </div>
         <small id="evidence"></small>
       </div>
