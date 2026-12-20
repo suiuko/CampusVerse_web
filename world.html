@@ -12,12 +12,12 @@
       rel="icon"
       href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0ibTIgMjQgMTggMTAgMTgtMTB2NUwyMCAzOSAyIDI5WiIgZmlsbD0iIzE3NGZlMCIvPgogIDxwYXRoIGQ9Im0yIDE2IDE4IDEwIDE4LTEwdjVMMjAgMzEgMiAyMVoiIGZpbGw9IiM1YzkwZmYiLz4KICA8cGF0aCBkPSJNMiAxMSAyMCAxbDE4IDEwLTE4IDEwWiIgZmlsbD0iIzIzNjJmNSIvPgogIDxwYXRoIGQ9Im0yMCAyMSAxOC0xMHYzTDIwIDI0WiIgZmlsbD0iIzE2NDZjMyIvPgogIDxwYXRoIGQ9Ik0yIDExIDIwIDIxdjNMMiAxNFoiIGZpbGw9IiM0MzdjZmYiLz4KPC9zdmc+Cg=="
     />
-    <script type="module" crossorigin src="./assets/world-Z4rPilhd.js"></script>
+    <script type="module" crossorigin src="./assets/world-CmG9Rtpe.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="modulepreload" crossorigin href="./assets/three-core-C1rFPMbo.js">
-    <link rel="modulepreload" crossorigin href="./assets/three-renderer-3H02rD8C.js">
-    <link rel="modulepreload" crossorigin href="./assets/steps-DdfBBGdo.js">
-    <link rel="stylesheet" crossorigin href="./assets/world-CkjWcTmC.css">
+    <link rel="modulepreload" crossorigin href="./assets/three-core-Bxt1jdLf.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-renderer-CmyLdZeX.js">
+    <link rel="modulepreload" crossorigin href="./assets/steps-COVzdWVN.js">
+    <link rel="stylesheet" crossorigin href="./assets/world-CteBiw7t.css">
   </head>
   <body>
     <canvas id="view" aria-label="Campus simulation in metres"></canvas>
@@ -55,6 +55,7 @@
             <button id="layers" hidden class="latch">Explore floors in 3D ↗</button>
             <button class="latch accent" id="startRoom" hidden>Route to a room ↗</button>
             <button class="latch" id="startRoad" hidden>Outdoor route ↗</button>
+            <button id="openStrip" class="latch">Road lab ↗</button>
             <button id="openTerrain" class="latch">Terrain lab ↗</button>
             <button id="openRamp" class="latch">Compare ramp clearance ↗</button>
             <div id="entryPanel" hidden>
@@ -542,6 +543,90 @@
             value="0"
             aria-label="Move robot"
           /><output id="rampDistance"></output><button id="rampExport">Save run</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="stripLab" aria-label="Road lab">
+      <div id="stripOrbit" aria-hidden="true"></div>
+      <div id="stripTop">
+        <div class="stripBadge"><span>Road lab</span><small id="stripSite"></small></div>
+        <div id="stripViews">
+          <button id="stripStreet">Street</button><button id="stripRelief">Surface</button>
+        </div>
+        <button id="stripClose" aria-label="Leave road lab">✕</button>
+      </div>
+      <div id="stripFind">
+        <button id="stripLocation" aria-expanded="false" aria-label="Choose a road">
+          <canvas id="stripInset" width="400" height="214"></canvas>
+          <span><b id="stripPlace"></b><small id="stripKind"></small></span><strong>⌄</strong>
+        </button>
+        <div id="stripPicker" hidden>
+          <div id="stripSearch">
+            <input
+              type="search"
+              id="stripFilter"
+              placeholder="Find a landmark, path or ID"
+              aria-label="Filter road sections"
+            /><button id="stripDone">Done</button>
+          </div>
+          <canvas
+            id="stripAtlas"
+            width="710"
+            height="432"
+            aria-label="Campus roads, click to select"
+          ></canvas>
+          <div id="stripTools">
+            <button id="stripOut" aria-label="Zoom out">−</button><small id="stripCount"></small
+            ><button id="stripIn" aria-label="Zoom in">+</button>
+          </div>
+          <div id="stripResults"></div>
+        </div>
+      </div>
+      <div id="stripKey" hidden></div>
+      <div id="stripDock">
+        <div id="stripChoices">
+          <select id="stripLayer" aria-label="Terrain source">
+            <option value="map">Campus map</option>
+          </select>
+          <button id="stripLoad" title="Load a road simulation from this device">Open local</button>
+          <input type="file" accept=".json" hidden id="stripFile" />
+          <button id="stripForget" hidden>Clear</button>
+          <button id="stripSave">Save JSON</button>
+        </div>
+        <div id="stripError" role="alert" hidden></div>
+        <div id="stripPanel">
+          <div id="stripReadout">
+            <div><small id="stripLabel">BODY PITCH</small><strong id="stripPitch"></strong></div>
+            <canvas
+              width="950"
+              height="108"
+              id="stripPlot"
+              aria-label="Pitch in degrees over time, tap to seek"
+            ></canvas>
+            <div><small id="stripMetric"></small><strong id="stripValue"></strong></div>
+          </div>
+          <div id="stripRun">
+            <button id="stripPlay">Play</button
+            ><input id="stripSeek" type="range" aria-label="Playback time" value="0" min="0" /><span
+              id="stripTime"
+            ></span>
+          </div>
+          <div id="stripSettings">
+            <select id="stripMode" aria-label="Robot">
+              <option value="diff">Differential</option>
+              <option id="stripSpring" value="spring">Diff · springs</option>
+              <option value="ack">Ackermann</option>
+            </select>
+            <select id="stripOffset" aria-label="Lateral offset">
+              <option value="3">60 cm left</option>
+              <option value="1">30 cm left</option>
+              <option value="0" selected>Centre</option>
+              <option value="2">30 cm right</option>
+              <option value="4">60 cm right</option>
+            </select>
+            <button id="stripReverse">A → B</button>
+          </div>
+          <div id="stripNote" aria-live="polite"></div>
         </div>
       </div>
     </dialog>

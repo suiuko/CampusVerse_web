@@ -12,6 +12,7 @@ The **mini map** in the upper left shows your position in Walk mode and the came
 
 | Open Robot Studio | What to try |
 | --- | --- |
+| [Sussex · Falmer House](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&strip=w1331417265:1) · [Brighton · Dallington House](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&strip=w1049106537:12) | Follow a robot across a short road section or inspect its surface. |
 | [Sussex · wheel lab](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&visit=1&wheels=1) | Compare wheel heights on the modelled campus path. |
 | [Sussex · from the path to room 112 and back](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&visit=1&to=112&works=narrow) | Follow the robot through Fulton. Jump to **Goal** or ride the lift **Down**. |
 | [Sussex · campus path to Fulton G15](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&entry=n9469334108&drive=rear-axle&goal=G15&start=3899942079) | Follow an Ackermann robot along a path, through the entrance and into a classroom. |
@@ -37,6 +38,19 @@ These are browser simulations using mapped paths and display terrain. Path width
 Use **Capture** to replay the commands or download the simulated episode and sensor frames. **Copy link** shares the setup. No recording or local robot file travels with it. Room signs are illustrative and omitted from sensor exports.
 
 Room routes are available at five entrances across four Sussex buildings. They use partial OpenStreetMap geometry, assumed openings and simulated steering. A failed search does not establish a real obstruction. This demo cannot confirm real access. Brighton Falmer room routing ends outside. A standalone library simulation is available below.
+
+## Compare lines along the same path
+
+[Open Road lab at Sussex](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&strip=w1331417265:1) · [Open Road lab at Brighton Falmer](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&strip=w1049106537:12)
+
+From **Robot Studio → Scene**, choose **Road lab**. Tap the map card to pick a road, search by a nearby landmark or type a segment ID. The arrow points in the direction of travel. Drag the scene to orbit, then pinch or use the scroll wheel to zoom.
+
+- **Street** follows a robot for three metres. **Surface** shows a patch of the terrain with a half-metre grid. Lighter cells are higher in the map preview.
+- Switch chassis or side offset and compare **A → B** with **B → A**. Left and right always refer to the mapped A → B direction. Dashed lines include the model’s 10 cm margin on either side.
+- **Play** or scrub the pitch graph. **Relief** gives the difference between the highest and lowest sampled ground points under the wheels and supports. **Save JSON** exports the geometric preview locally.
+- **Open local** optionally reads a compatible two-date file in your browser. It distinguishes estimated historical surfaces from simulated contact. Grey means unknown. Orange marks obstacle evidence. A blank run can indicate insufficient support. The site includes no local recordings.
+
+The default preview runs at an illustrative 0.5 m/s. It does not check real clearance, wheel contact, traffic, permission or accessibility. Paths and terrain are approximate. Millimetres are display units.
 
 ## How does a robot sit on uneven ground?
 
@@ -209,6 +223,12 @@ The [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 
 点 **Play** 从室外步道出发，经过两道自动门和闸口，乘电梯到自习区。**Levels** 显示三层剖面，**Robot** 切换车载视角。点 **Experiment** 调节入口退进深度、闸口净宽和跟踪偏差，对比两种底盘。**Capture** 可保存本机仿真轨迹或模拟 RGB-D 与激光数据包。
 
 楼层功能参考[学校导览](https://university-of-brighton.foleon.com/digital/self-guided-campus-tour-falmer/falmer-library)，部分门和电梯尺寸参考 [AccessAble](https://www.accessable.co.uk/university-of-brighton/falmer-campus-brighton/access-guides/falmer-library)。入口位置、所在楼层、室内布局、层高和动作都按假设生成，未导入楼层图纸。校园地图路线仍在室外结束。实际到访请遵循校方指引。
+
+**[Sussex 道路实验室](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&strip=w1331417265:1)** · [Brighton Falmer 道路实验室](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&strip=w1049106537:12)
+
+在 **Robot Studio → Scene → Road lab** 中点左上角小地图，按地标或路段编号选路。拖动画面旋转视角，双指缩放。**Street** 跟随机器人，**Surface** 显示地形和半米网格。选择底盘、横向位置与方向，拖动曲线查看俯仰角和四点地面高差。左右以 A 指向 B 为准。
+
+默认演示为三米路段的地图几何模拟，不能据此判断真实通行条件。**Save JSON** 保存几何采样。**Open local** 可在浏览器内打开兼容的双日期文件，分别显示历史地形估计和仿真轮载。灰色代表未知，橙色代表障碍证据。网站不附带本地记录，打开文件不会上传。
 
 **[轮地分析](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&visit=1&wheels=1)** · [直接查看 Ackermann](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&visit=1&wheels=1&drive=rear-axle)
 
