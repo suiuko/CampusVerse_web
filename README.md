@@ -34,7 +34,15 @@ These are browser simulations using mapped paths and display terrain. Path width
 
 Use **Capture** to replay the commands or download the simulated episode and sensor frames. **Copy link** shares the setup. No recording or local robot file travels with it. Room signs are illustrative and omitted from sensor exports.
 
-Room routes are available at five entrances across four Sussex buildings. They use partial OpenStreetMap geometry, assumed openings and simulated steering. A failed search does not establish a real obstruction. This demo cannot confirm real access. Brighton Falmer remains exterior-only.
+Room routes are available at five entrances across four Sussex buildings. They use partial OpenStreetMap geometry, assumed openings and simulated steering. A failed search does not establish a real obstruction. This demo cannot confirm real access. Brighton Falmer room routing ends outside. A standalone library simulation is available below.
+
+## Visit Falmer Library in simulation
+
+[Play a three-level visit](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&building=w154044783&library=1) · [Try a robot that stops at the lift](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&building=w154044783&library=1&libDrive=ackermann&libFloor=3&libBias=0.075)
+
+Choose **Play** to approach from the footway, cross two automatic doors, pass the gate and ride to a study area. Select **Levels** to follow the lift or **Robot** for the on-board camera. Use **Experiment** to compare clearance, tracking offset and both drives. **Capture** saves a local episode or a simulated RGB-D and LiDAR archive.
+
+The [university tour](https://university-of-brighton.foleon.com/digital/self-guided-campus-tour-falmer/falmer-library) describes the three floors. [AccessAble](https://www.accessable.co.uk/university-of-brighton/falmer-campus-brighton/access-guides/falmer-library) reports door and lift dimensions. The doorway location, entry floor, internal layout, levels and controls are illustrative. No floor drawings were imported. Campus routes still stop outdoors. Please use the university’s own guidance for a visit.
 
 ## Inspect steps and slopes
 
@@ -86,7 +94,7 @@ These previews use approximate walls and ground. A clear arc does not establish 
 4. Use **Capture** to record simulated poses, controls, blocked motion and a horizontal range scan. Save the JSON before leaving. Replay runs the commands again and compares the frames. **RGB** saves the current render.
 5. Stop recording and open **Export RGB-D dataset**. Choose 1, 2 or 10 Hz, then **Save RGB-D ZIP**. Continue from the automatically selected tick for a longer episode. Each download contains the episode, calibration, simulated 320 × 240 colour PNGs and axial depth in millimetres as unsigned 16-bit NumPy arrays. Zero means no depth. Images use an assumed level forward camera. The scene, including indoor ceilings, is approximate. Keep exports containing any private overlays local.
 
-This kinematic sandbox has no hardware connection. Mapped interiors cover parts of five Sussex buildings on eight floors. Door openings, wall heights, vegetation and building appearance include visual assumptions. The ordinary floor tabs switch scenes. Lift lab runs a separate continuous simulation. Brighton currently offers an exterior scene. Check the [Sussex floor directory](https://www.sussex.ac.uk/studentsystems/plans/roomplan.php) and [Brighton campus guide](https://www.brighton.ac.uk/about-us/contact-us/maps/falmer-campus.aspx) for university information. CampusVerse is an independent research project.
+This kinematic sandbox has no hardware connection. Mapped interiors cover parts of five Sussex buildings on eight floors. Door openings, wall heights, vegetation and building appearance include visual assumptions. The ordinary floor tabs switch scenes. Lift lab runs a separate continuous simulation. Brighton also has a separate library design study. Check the [Sussex floor directory](https://www.sussex.ac.uk/studentsystems/plans/roomplan.php) and [Brighton campus guide](https://www.brighton.ac.uk/about-us/contact-us/maps/falmer-campus.aspx) for university information. CampusVerse is an independent research project.
 
 ## Shared survey budget
 
@@ -162,7 +170,13 @@ The [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 
 
 **[从室外驶入 Fulton G15](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&entry=n9469334108&drive=rear-axle&goal=G15)**。先选房间和底盘，检查蓝色路线后按 **Drive & record**。途中可以切换跟随、车载或俯视视角。到达后在 **Capture** 里回放或下载仿真数据。分享链接只保存场景设置，录制文件和本地机器人模型不会随链接发送。
 
-目前 Sussex 四栋楼的五处入口可选室内目标。房间轮廓来自局部开放地图，开口尺寸和门牌仅作示意，导出的传感器画面不含示意房间标签。搜索结果不能证明现场是否通行。Brighton Falmer 暂时只提供室外场景。
+目前 Sussex 四栋楼的五处入口可选室内目标。房间轮廓来自局部开放地图，开口尺寸和门牌仅作示意，导出的传感器画面不含示意房间标签。搜索结果不能证明现场是否通行。Brighton Falmer 的地图路线在室外结束，另设图书馆三层仿真。
+
+**[Brighton 图书馆三层仿真](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&building=w154044783&library=1)** · [体验到达电梯口后停车的场景](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&building=w154044783&library=1&libDrive=ackermann&libFloor=3&libBias=0.075)
+
+点 **Play** 从室外步道出发，经过两道自动门和闸口，乘电梯到自习区。**Levels** 显示三层剖面，**Robot** 切换车载视角。点 **Experiment** 调节入口退进深度、闸口净宽和跟踪偏差，对比两种底盘。**Capture** 可保存本机仿真轨迹或模拟 RGB-D 与激光数据包。
+
+楼层功能参考[学校导览](https://university-of-brighton.foleon.com/digital/self-guided-campus-tour-falmer/falmer-library)，部分门和电梯尺寸参考 [AccessAble](https://www.accessable.co.uk/university-of-brighton/falmer-campus-brighton/access-guides/falmer-library)。入口位置、所在楼层、室内布局、层高和动作都按假设生成，未导入楼层图纸。校园地图路线仍在室外结束。实际到访请遵循校方指引。
 
 **[Sussex 地形实验室](https://suiuko.github.io/CampusVerse_web/world.html?terrain=1&campus=sussex&flight=w537418702)** · [Brighton Falmer 地形实验室](https://suiuko.github.io/CampusVerse_web/world.html?terrain=1&campus=brighton_falmer&flight=w1043287299)
 
@@ -188,7 +202,7 @@ Fulton 仅有 G、1、2 三层的局部轮廓。[无障碍指南](https://www.ac
 
 停止录制后展开 **Export RGB-D dataset**，选采样频率再点 **Save RGB-D ZIP**。压缩包内含合成彩色图、毫米深度图、相机参数和全部运动记录。每张图用帧号匹配时间、位姿和测距。长记录可按自动更新的起始帧分批下载。数据只保存在你的设备。
 
-室内几何来自公开地图，目前覆盖 Sussex 5 栋楼的部分区域，共 8 层。门宽、墙高为示意值，切层采用跳转。Brighton 暂时只提供室外场景。网页运动学体验、物理仿真、历史激光估计和真机记录分开处理。
+室内几何来自公开地图，目前覆盖 Sussex 5 栋楼的部分区域，共 8 层。门宽、墙高为示意值，切层采用跳转。Brighton 的图书馆实验另用假设布局。网页运动学体验、物理仿真、历史激光估计和真机记录分开处理。
 
 在两种底盘共用 12 个补测区的仿真中，参考情景净新增到达由 25 提升到 30。另测 8 档净宽时由 39 提升到 48，差额来自 Ackermann。不同排序选择了不同路线。历史激光仅有一处跨日期稳定间隙，仍需核实。[手机空表](https://suiuko.github.io/CampusVerse_web/collect.html) 只接收另行提供的本机计划。
 
