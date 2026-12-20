@@ -9,12 +9,12 @@
     <meta name="referrer" content="no-referrer" />
     <title>CampusVerse · Robot studio</title>
     <link rel="icon" href="./assets/public-mark-DuikoLV6.svg" />
-    <script type="module" crossorigin src="./assets/world-DsdCNf8g.js"></script>
+    <script type="module" crossorigin src="./assets/world-B91tCoRE.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="./assets/three-core-CtvhYQLH.js">
     <link rel="modulepreload" crossorigin href="./assets/three-renderer-uJ4oFW0S.js">
     <link rel="modulepreload" crossorigin href="./assets/steps-BJe5yrrs.js">
-    <link rel="stylesheet" crossorigin href="./assets/world-2SmZruHL.css">
+    <link rel="stylesheet" crossorigin href="./assets/world-m2dw8tEJ.css">
   </head>
   <body>
     <canvas id="view" aria-label="Campus simulation in metres"></canvas>
@@ -43,6 +43,7 @@
             <div id="floors" aria-label="Floor"></div>
             <button id="layers" hidden class="latch">Explore floors in 3D ↗</button>
             <button class="latch accent" id="startRoom" hidden>Route to a room ↗</button>
+            <button class="latch" id="startRoad" hidden>Outdoor route ↗</button>
             <div id="entryPanel" hidden>
               <div class="entryTitle">Path ⇄ Ground floor</div>
               <div class="entry-options">
@@ -165,6 +166,7 @@
                     <option value="5">2 Hz</option>
                     <option value="1">10 Hz</option>
                     <option value="10">1 Hz</option>
+                    <option value="0">Route samples</option>
                   </select></label
                 >
               </div>
@@ -202,6 +204,7 @@
         <div class="journeyButtons">
           <button id="trial" hidden>Run &amp; record approach</button>
           <button id="rooms" hidden>Room route ↗</button>
+          <button id="pace" hidden aria-label="Change simulation speed">1×</button>
         </div>
         <div id="outcome" role="status" hidden></div>
         <div id="telemetry"></div>
@@ -238,22 +241,30 @@
         <label>Destination<select id="destination"></select></label>
         <label>Drive<select id="journeyDrive"></select></label>
       </div>
+      <div class="startChoice">
+        <label>Outdoor start<select id="startNode"></select></label>
+        <button id="overview" aria-pressed="false">All starts</button>
+      </div>
       <canvas
         id="routePreview"
         width="880"
         height="466"
-        aria-label="Plan from the outdoor start to the selected room, north up"
+        aria-label="Simulated route, north up. Select a path start using the list or map."
       ></canvas>
       <div class="journeyKey">
-        <span>Start</span><span>Entrance</span><span>Room</span><small>© OpenStreetMap</small>
+        <span>Start</span><span id="keyDoor">Entrance</span><span id="keyGoal">Room</span
+        ><small>© OpenStreetMap</small>
       </div>
       <div id="journeyInfo" role="status"></div>
+      <button id="alternative" hidden>Find a different outdoor start</button>
+      <div id="profile" hidden></div>
       <p id="journeyNote">
         The robot starts outside. Only mapped halls and shared doors are used. Widths are assumed. Real
         access is unverified.
       </p>
-      <div class="journeyForm">
+      <div class="journeyForm routeActions">
         <button id="copyRoute">Copy link</button>
+        <button id="prepare" disabled>Prepare data</button>
         <button id="journeyRun" class="accent" disabled>Drive &amp; record</button>
       </div>
     </dialog>

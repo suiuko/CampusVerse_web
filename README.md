@@ -8,6 +8,22 @@ CampusVerse is a browser-based research demonstrator for outdoor robot navigatio
 
 The **mini map** in the upper left shows your position in Walk mode and the camera focus in Explore. North stays up. The arrow tracks heading and the blue line follows the planned route. Tap the map for a campus overview or press the minus button to fold it.
 
+## Try a campus route
+
+| Open Robot Studio | What to try |
+| --- | --- |
+| [Sussex · campus path to Fulton G15](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&entry=n9469334108&drive=rear-axle&goal=G15&start=3899942079) | Follow an Ackermann robot along a path, through the entrance and into a classroom. |
+| [Brighton · Falmer Library approach](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&building=w154044783&drive=rear-axle&stop=9641380999&start=1276271627) | Compare the turn in **Follow** and **Onboard**. The route ends on the path outside. |
+| [Brighton · a route interrupted by steps](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&building=w154044783&drive=rear-axle&stop=9641380999&start=1666470533) | Check the red cross, then choose **Find a different outdoor start**. |
+
+Choose **Outdoor route** outside a building or open a room route with an **Outdoor start**. Use **All starts** to see the available area. Tap a blue-grey dot, pick the drive and inspect the route. The north-up map shows a blue line for a simulated path and dashed orange for an unchecked or rejected option.
+
+- **Drive & record** runs the route on screen. Tap the speed button to cycle between 1×, 3× and 6×. Each recorded command still takes 100 ms of simulated time.
+- **Prepare data** computes the same episode locally while leaving the robot in place. Open **Capture** to download commands or export a ZIP. **Route samples** keeps the first and last requested poses, then prioritises the first indoor transition and fills the longest gaps. Sensor times are listed individually in the manifest.
+- **Copy link** shares the selected route settings. A robot imported from your device stays local.
+
+These are browser simulations using mapped paths and display terrain. Path widths may be unknown. A successful preview does not verify access, surface conditions or clearance for a real robot.
+
 ## Drive to a room
 
 [Preview the route to Fulton G15](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&entry=n9469334108&drive=rear-axle&goal=G15) or [choose a computer room in Chichester I](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=r9969122&entry=n5169457411&goal=CHI-014). Choose the drive model, inspect the route and select **Drive & record**. Switch between Follow, Onboard and Plan as the robot moves. The map shows the remaining route in blue and the recorded path in green.
@@ -107,6 +123,16 @@ The [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 
 - **Simulation** — Budget comparisons and MuJoCo runs are computational experiments. The route checks and proposed visits do not establish real-world accessibility or robot performance. No real robot outcomes are claimed.
 
 ## 中文介绍
+
+| 打开机器人仿真 | 可以体验的内容 |
+| --- | --- |
+| [Sussex 校园道路到 Fulton G15 教室](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&entry=n9469334108&drive=rear-axle&goal=G15&start=3899942079) | 从室外道路转弯、穿过入口并进入教室 |
+| [Brighton Falmer 图书馆外](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&building=w154044783&drive=rear-axle&stop=9641380999&start=1276271627) | 在跟随和车载视角之间切换，终点位于室外道路上 |
+| [Brighton 台阶受阻示例](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&building=w154044783&drive=rear-axle&stop=9641380999&start=1666470533) | 查看红叉标记，点 **Find a different outdoor start** 另选起点 |
+
+在室外打开 **Outdoor route**，或在教室路线里选择 **Outdoor start**。用 **All starts** 展开地图，点蓝灰色圆点换起点。蓝线表示通过当前仿真检查的路线，橙色虚线表示尚未通过检查。点击 **Drive & record** 启动录制，可切换 1、3、6 倍播放速度。每帧仿真时间仍为 0.1 秒。
+
+点 **Prepare data** 可以直接在本机生成仿真记录，再从 **Capture** 下载。选择 **Route samples** 会保留起止帧，优先记录首次进门，再补选间隔较大的画面。每张图的实际仿真时刻写在 ZIP 的清单里。地图缺失的净宽、现场通行许可和地面状态都需要另行核实。
 
 **[从室外驶入 Fulton G15](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&entry=n9469334108&drive=rear-axle&goal=G15)**。先选房间和底盘，检查蓝色路线后按 **Drive & record**。途中可以切换跟随、车载或俯视视角。到达后在 **Capture** 里回放或下载仿真数据。分享链接只保存场景设置，录制文件和本地机器人模型不会随链接发送。
 
