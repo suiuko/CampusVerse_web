@@ -18,6 +18,8 @@ The **mini map** in the upper left shows your position in Walk mode and the came
 
 Choose **Outdoor route** outside a building or open a room route with an **Outdoor start**. Use **All starts** to see the available area. Tap a blue-grey dot, pick the drive and inspect the route. The north-up map shows a blue line for a simulated path and dashed orange for an unchecked or rejected option.
 
+- **Explore terrain in 3D** opens a time slider and elevation profile. Drag through the route, jump to **Peak grade** or **Door** when available, and switch between **Follow**, **Onboard** and **Plan**. The arrows trace the planned path. Elevation is relative to the start and grade is estimated across roughly 1.5 m. The planner also reports the peak over individual steps, so the two values can differ. **‹ Route** returns without replacing your recording.
+- **Local replay** opens a compatible wheel simulation file for the same route and drive on your device. Compare it with **Plan trace**. The orange trail shows the simulated track. In this mode elevation follows the body, and the wheel count refers to simulated loads. No file is required for the planned preview. No physical access has been verified.
 - **Drive & record** runs the route on screen. Tap the speed button to cycle between 1×, 3× and 6×. Each recorded command still takes 100 ms of simulated time.
 - **Prepare data** computes the same episode locally while leaving the robot in place. Open **Capture** to download commands or export a ZIP. **Route samples** keeps the first and last requested poses, then prioritises the first indoor transition and fills the longest gaps. Sensor times are listed individually in the manifest.
 - **Copy link** shares the selected route settings. A robot imported from your device stays local.
@@ -129,6 +131,10 @@ The [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 
 | [Sussex 校园道路到 Fulton G15 教室](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&entry=n9469334108&drive=rear-axle&goal=G15&start=3899942079) | 从室外道路转弯、穿过入口并进入教室 |
 | [Brighton Falmer 图书馆外](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&building=w154044783&drive=rear-axle&stop=9641380999&start=1276271627) | 在跟随和车载视角之间切换，终点位于室外道路上 |
 | [Brighton 台阶受阻示例](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&building=w154044783&drive=rear-axle&stop=9641380999&start=1666470533) | 查看红叉标记，点 **Find a different outdoor start** 另选起点 |
+
+点 **Explore terrain in 3D**，拖动剖面看沿途相对高差和坡度。点 **Peak grade** 跳到坡度绝对值最大处，进楼路线还可以用 **Door** 定位门口。箭头表示规划方向。剖面按约 1.5 米范围估算坡度，和规划器逐步检查的峰值可能不同。点 **‹ Route** 返回，原有录像保持不变。
+
+普通预览无需下载文件。有配套仿真文件时，可在同一路线和底盘下用 **Local replay** 在本机打开，再用 **Plan trace** 切回规划路线。橙线表示仿真轨迹。回放中的高差跟随车身，受力轮数来自仿真的轮地接触。以上均未经过真机通行验证。
 
 在室外打开 **Outdoor route**，或在教室路线里选择 **Outdoor start**。用 **All starts** 展开地图，点蓝灰色圆点换起点。蓝线表示通过当前仿真检查的路线，橙色虚线表示尚未通过检查。点击 **Drive & record** 启动录制，可切换 1、3、6 倍播放速度。每帧仿真时间仍为 0.1 秒。
 

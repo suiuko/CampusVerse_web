@@ -9,12 +9,12 @@
     <meta name="referrer" content="no-referrer" />
     <title>CampusVerse · Robot studio</title>
     <link rel="icon" href="./assets/public-mark-DuikoLV6.svg" />
-    <script type="module" crossorigin src="./assets/world-B91tCoRE.js"></script>
+    <script type="module" crossorigin src="./assets/world-DtnEq9dt.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="./assets/three-core-CtvhYQLH.js">
     <link rel="modulepreload" crossorigin href="./assets/three-renderer-uJ4oFW0S.js">
     <link rel="modulepreload" crossorigin href="./assets/steps-BJe5yrrs.js">
-    <link rel="stylesheet" crossorigin href="./assets/world-m2dw8tEJ.css">
+    <link rel="stylesheet" crossorigin href="./assets/world-BKSHRDYC.css">
   </head>
   <body>
     <canvas id="view" aria-label="Campus simulation in metres"></canvas>
@@ -258,6 +258,19 @@
       <div id="journeyInfo" role="status"></div>
       <button id="alternative" hidden>Find a different outdoor start</button>
       <div id="profile" hidden></div>
+      <button id="review" hidden>
+        <svg
+          width="24"
+          height="18"
+          viewBox="0 0 24 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path d="M1 15 8 5 12 10 17 3 23 15Z" /></svg
+        >Explore terrain in 3D <span>↗</span>
+      </button>
       <p id="journeyNote">
         The robot starts outside. Only mapped halls and shared doors are used. Widths are assumed. Real
         access is unverified.
@@ -266,6 +279,49 @@
         <button id="copyRoute">Copy link</button>
         <button id="prepare" disabled>Prepare data</button>
         <button id="journeyRun" class="accent" disabled>Drive &amp; record</button>
+      </div>
+    </dialog>
+    <dialog id="crossSection" aria-label="3D route inspector">
+      <div id="reviewHead">
+        <button id="backPlan">‹ Route</button>
+        <div id="reviewCams">
+          <button id="chase">Follow</button><button id="cab">Onboard</button
+          ><button id="atlas">Plan</button>
+        </div>
+      </div>
+      <div id="plot">
+        <div class="reviewRow">
+          <div><span id="reviewKind"></span><strong id="reviewPlace"></strong></div>
+          <button id="swapRun" hidden></button>
+          <label
+            class="load"
+            id="contactLabel"
+            title="Open a matching wheel simulation. The file stays on this device."
+            >Local replay<input type="file" id="contactFile" accept=".json"
+          /></label>
+        </div>
+        <div id="runWarning" role="status" hidden></div>
+        <div id="readings">
+          <div>Distance<b id="station"></b></div>
+          <div>Elevation Δ<b id="rise"></b></div>
+          <div id="slopeRead">Grade<b id="slope"></b></div>
+          <div id="speedRead">Speed<b id="paceRead"></b></div>
+        </div>
+        <div id="graphTrack">
+          <canvas
+            id="gradeChart"
+            width="1080"
+            height="130"
+            aria-label="Relative elevation in metres over simulated time"
+          ></canvas>
+          <input type="range" id="reviewTick" min="0" value="0" step="1" aria-label="Simulation time" />
+        </div>
+        <div id="playbar">
+          <button id="playRun">Play</button><button id="rateRun" aria-label="Review speed">1×</button>
+          <span id="reviewTime"></span><button id="peakRun">Peak grade</button
+          ><button id="doorRun">Door</button>
+        </div>
+        <small id="evidence"></small>
       </div>
     </dialog>
     <dialog id="deck" aria-labelledby="deckName">
