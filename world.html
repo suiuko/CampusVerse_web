@@ -12,12 +12,12 @@
       rel="icon"
       href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0ibTIgMjQgMTggMTAgMTgtMTB2NUwyMCAzOSAyIDI5WiIgZmlsbD0iIzE3NGZlMCIvPgogIDxwYXRoIGQ9Im0yIDE2IDE4IDEwIDE4LTEwdjVMMjAgMzEgMiAyMVoiIGZpbGw9IiM1YzkwZmYiLz4KICA8cGF0aCBkPSJNMiAxMSAyMCAxbDE4IDEwLTE4IDEwWiIgZmlsbD0iIzIzNjJmNSIvPgogIDxwYXRoIGQ9Im0yMCAyMSAxOC0xMHYzTDIwIDI0WiIgZmlsbD0iIzE2NDZjMyIvPgogIDxwYXRoIGQ9Ik0yIDExIDIwIDIxdjNMMiAxNFoiIGZpbGw9IiM0MzdjZmYiLz4KPC9zdmc+Cg=="
     />
-    <script type="module" crossorigin src="./assets/world-DkrBUckp.js"></script>
+    <script type="module" crossorigin src="./assets/world-DhZMjz2O.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="modulepreload" crossorigin href="./assets/three-core-BSXrwLzd.js">
-    <link rel="modulepreload" crossorigin href="./assets/three-renderer-BQDc2BAG.js">
-    <link rel="modulepreload" crossorigin href="./assets/steps-CmzRGUb0.js">
-    <link rel="stylesheet" crossorigin href="./assets/world-PSIHt651.css">
+    <link rel="modulepreload" crossorigin href="./assets/three-core-DOZruaPm.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-renderer-DehwJesw.js">
+    <link rel="modulepreload" crossorigin href="./assets/steps-B9I3IRAM.js">
+    <link rel="stylesheet" crossorigin href="./assets/world-il1Ju7v6.css">
   </head>
   <body>
     <canvas id="view" aria-label="Campus simulation in metres"></canvas>
@@ -54,6 +54,7 @@
             <button class="latch accent" id="startRoom" hidden>Route to a room ↗</button>
             <button class="latch" id="startRoad" hidden>Outdoor route ↗</button>
             <button id="openTerrain" class="latch">Terrain lab ↗</button>
+            <button id="openRamp" class="latch">Compare ramp clearance ↗</button>
             <div id="entryPanel" hidden>
               <div class="entryTitle">Path ⇄ Ground floor</div>
               <div class="entry-options">
@@ -475,6 +476,72 @@
         </div>
       </div>
       <div id="libNotice" role="status" hidden></div>
+    </dialog>
+    <dialog id="rampLab" aria-labelledby="rampName">
+      <div id="rampDrag"></div>
+      <div id="rampHead">
+        <div id="rampBrand">
+          <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+            <rect width="40" height="40" rx="12" fill="#075b54" />
+            <path fill="#adf5ce" d="M7 14v12h26v-3z" />
+            <path fill="none" stroke="white" stroke-width="2" d="m8 9 24 9M10 11v4m11 0v4m9-1v4" />
+          </svg>
+          <div><b id="rampName">Ramp clearance</b><small id="rampSource"></small></div>
+        </div>
+        <div id="rampViews"><button>Orbit</button><button>Follow</button><button>Cab</button></div>
+        <button id="rampTune" aria-controls="rampPanel">Settings</button
+        ><button id="rampClose" aria-label="Close ramp lab">×</button>
+      </div>
+      <div id="rampPanel" hidden>
+        <div class="rrow"><b>Experiment</b><button id="rampDone">Done</button></div>
+        <p>
+          Straight run with a 10 cm buffer on each side. At least three of five passes must show
+          both limits. The narrowest return sets the limit.
+        </p>
+        <label
+          >Side offset <output id="rampOffsetValue"></output>
+          <input id="rampOffset" type="range" min="-35" max="35" step="1" value="0"
+        /></label>
+        <label id="rampWidthLabel"
+          >Test opening <output id="rampWidthValue"></output>
+          <input id="rampWidth" type="range" min="55" max="180" step="1" value="78"
+        /></label>
+        <label class="rrow"><input type="checkbox" id="rampRays" />Show simulated rays</label>
+        <div class="rrow">
+          <button id="rampLoad">Open profile</button><button id="rampReset">Reset demo</button>
+        </div>
+        <input id="rampFile" type="file" accept=".json" hidden />
+        <p>
+          Local profiles stay in this tab. Each station is recentered. Scenery is illustrative. No
+          map edits or real robot controls.
+        </p>
+        <div id="rampError" role="alert"></div>
+      </div>
+      <div id="rampDock">
+        <div id="rampTop">
+          <select id="rampVehicle" aria-label="Robot for ramp">
+            <option value="differential">Differential</option>
+            <option value="ackermann">Ackermann</option>
+          </select>
+          <div id="rampOutcome" role="status"></div>
+          <button id="rampInspect" class="accent">Rescan</button>
+        </div>
+        <div id="rampBands" aria-label="Inspect each metre"></div>
+        <div id="rampReadout">
+          <span id="rampStation"></span><span id="rampGrade"></span><span id="rampWidthNow"></span>
+        </div>
+        <div id="rampControl">
+          <button id="rampPlay">Play</button
+          ><input
+            id="rampSeek"
+            type="range"
+            min="0"
+            max="200"
+            value="0"
+            aria-label="Move robot"
+          /><output id="rampDistance"></output><button id="rampExport">Save run</button>
+        </div>
+      </div>
     </dialog>
     <dialog id="terrainLab" aria-label="Terrain lab">
       <div id="terrainDrag" aria-label="Drag to orbit and scroll to zoom"></div>

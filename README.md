@@ -36,6 +36,14 @@ Use **Capture** to replay the commands or download the simulated episode and sen
 
 Room routes are available at five entrances across four Sussex buildings. They use partial OpenStreetMap geometry, assumed openings and simulated steering. A failed search does not establish a real obstruction. This demo cannot confirm real access. Brighton Falmer room routing ends outside. A standalone library simulation is available below.
 
+## Compare two robots on a ramp
+
+[Open the synthetic ramp](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&ramp=1&rBot=differential) · [Inspect the narrow opening with Ackermann](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&ramp=1&rBot=ackermann&rGap=78&rScan=1)
+
+Press **Play** to see where the robot stops with an unknown width. Choose **Rescan** to reveal a simulated reading at 6 m. Switch between Differential and Ackermann to see how body width and the side buffer affect the result. Choose **Settings** to change the offset or opening and **Cab** for the on-board view.
+
+**Save run** downloads a straight-line simulation with height, pitch and horizontal ranges. A missing range may mean no observation or no return within the simulated range. The scenery and readings in the demo are illustrative. Optional local profiles stay in your browser tab. This experiment does not change campus routes or provide access guidance.
+
 ## Visit Falmer Library in simulation
 
 [Play a three-level visit](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&building=w154044783&library=1) · [Try a robot that stops at the lift](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&building=w154044783&library=1&libDrive=ackermann&libFloor=3&libBias=0.075)
@@ -177,6 +185,10 @@ The [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 
 点 **Play** 从室外步道出发，经过两道自动门和闸口，乘电梯到自习区。**Levels** 显示三层剖面，**Robot** 切换车载视角。点 **Experiment** 调节入口退进深度、闸口净宽和跟踪偏差，对比两种底盘。**Capture** 可保存本机仿真轨迹或模拟 RGB-D 与激光数据包。
 
 楼层功能参考[学校导览](https://university-of-brighton.foleon.com/digital/self-guided-campus-tour-falmer/falmer-library)，部分门和电梯尺寸参考 [AccessAble](https://www.accessable.co.uk/university-of-brighton/falmer-campus-brighton/access-guides/falmer-library)。入口位置、所在楼层、室内布局、层高和动作都按假设生成，未导入楼层图纸。校园地图路线仍在室外结束。实际到访请遵循校方指引。
+
+**[坡道补测仿真](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&ramp=1&rBot=differential)** · [查看 Ackermann 在窄口前停车](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&ramp=1&rBot=ackermann&rGap=78&rScan=1)
+
+先点 **Play** 看净宽未知时的停车位置，再点 **Rescan** 模拟补测第 6 米。切换差速与 Ackermann，对比同一处开口能否容下车身和两侧余量。**Settings** 可调横向偏差、开口宽度和模拟射线，**Cab** 切换车载视角。**Save run** 保存本机直线仿真轨迹和模拟测距。示例读数和景物均为合成，导入的本地断面只在当前标签页使用。实验不修改校园路线，不能作为现场通行依据。
 
 **[Sussex 地形实验室](https://suiuko.github.io/CampusVerse_web/world.html?terrain=1&campus=sussex&flight=w537418702)** · [Brighton Falmer 地形实验室](https://suiuko.github.io/CampusVerse_web/world.html?terrain=1&campus=brighton_falmer&flight=w1043287299)
 
