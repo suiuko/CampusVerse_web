@@ -12,12 +12,12 @@
       rel="icon"
       href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0ibTIgMjQgMTggMTAgMTgtMTB2NUwyMCAzOSAyIDI5WiIgZmlsbD0iIzE3NGZlMCIvPgogIDxwYXRoIGQ9Im0yIDE2IDE4IDEwIDE4LTEwdjVMMjAgMzEgMiAyMVoiIGZpbGw9IiM1YzkwZmYiLz4KICA8cGF0aCBkPSJNMiAxMSAyMCAxbDE4IDEwLTE4IDEwWiIgZmlsbD0iIzIzNjJmNSIvPgogIDxwYXRoIGQ9Im0yMCAyMSAxOC0xMHYzTDIwIDI0WiIgZmlsbD0iIzE2NDZjMyIvPgogIDxwYXRoIGQ9Ik0yIDExIDIwIDIxdjNMMiAxNFoiIGZpbGw9IiM0MzdjZmYiLz4KPC9zdmc+Cg=="
     />
-    <script type="module" crossorigin src="./assets/world-DhZMjz2O.js"></script>
+    <script type="module" crossorigin src="./assets/world-BZRGhOcx.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="./assets/three-core-DOZruaPm.js">
     <link rel="modulepreload" crossorigin href="./assets/three-renderer-DehwJesw.js">
     <link rel="modulepreload" crossorigin href="./assets/steps-B9I3IRAM.js">
-    <link rel="stylesheet" crossorigin href="./assets/world-il1Ju7v6.css">
+    <link rel="stylesheet" crossorigin href="./assets/world-DUNxB0UP.css">
   </head>
   <body>
     <canvas id="view" aria-label="Campus simulation in metres"></canvas>
@@ -49,6 +49,7 @@
             <select id="building" class="latch" aria-label="Building"></select>
             <div id="floors" aria-label="Floor"></div>
             <button id="openLibrary" class="latch accent" hidden>Simulate library visit ↗</button>
+            <button id="openVisit" class="latch accent" hidden>Campus round trip ↗</button>
             <button id="openLift" hidden class="latch">Simulate a lift transfer ↗</button>
             <button id="layers" hidden class="latch">Explore floors in 3D ↗</button>
             <button class="latch accent" id="startRoom" hidden>Route to a room ↗</button>
@@ -621,12 +622,13 @@
         <div class="liftBrand">
           <img id="liftMark" alt="" />
           <div>
-            <strong id="liftName">Fulton <span> / </span> Lift lab</strong
+            <strong id="liftName">Fulton <span> / </span> <b id="liftBrandName">Lift lab</b></strong
             ><small>Sussex · Simulation only</small>
           </div>
         </div>
         <div id="liftViews" aria-label="Camera">
           <button data-lens="follow">Follow</button><button data-lens="front">Robot</button
+          ><button data-lens="walk" id="liftWalk" hidden>Walk</button
           ><button data-lens="plan">Plan</button>
         </div>
         <button id="liftClose" aria-label="Close lift lab">Close ×</button>
@@ -639,6 +641,16 @@
           aria-label="Robot position relative to the lift"
         ></canvas>
         <div><b id="liftFloor"></b><span id="liftHeight"></span></div>
+      </div>
+      <div id="liftTrip" hidden>
+        <div><b id="liftLeg"></b><span id="liftRange"></span></div>
+        <canvas
+          id="liftProfile"
+          width="360"
+          height="68"
+          aria-label="Path elevation from campus terrain"
+        ></canvas>
+        <small id="liftGrade"></small>
       </div>
       <div id="liftDock">
         <div class="liftStatus">
@@ -684,6 +696,19 @@
             <option value="same">Same door · reverse exit</option>
           </select></label
         >
+        <div id="liftRoad" hidden>
+          <label>Simulated path works<select id="liftWorks"></select></label>
+          <button id="liftCompare" aria-expanded="false" aria-controls="liftCases">
+            Test all four path conditions
+          </button>
+          <div id="liftCases" hidden></div>
+          <p>
+            Follow the mapped path from the south junction. Barriers, desks and classroom displays
+            are simulated. The Walk camera follows at 1.58 m. Drag to look around. Press P to play
+            or pause and the arrow keys to step through time. The surface follows the terrain model
+            up to an assumed flat landing. The map has no measured path width. No access guidance.
+          </p>
+        </div>
         <label class="liftCheck"
           ><input id="liftClosed" type="checkbox" />Lift out of service</label
         >

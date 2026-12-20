@@ -12,6 +12,7 @@ The **mini map** in the upper left shows your position in Walk mode and the came
 
 | Open Robot Studio | What to try |
 | --- | --- |
+| [Sussex · from the path to room 112 and back](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&visit=1&to=112&works=narrow) | Follow the robot through Fulton. Jump to **Goal** or ride the lift **Down**. |
 | [Sussex · campus path to Fulton G15](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&entry=n9469334108&drive=rear-axle&goal=G15&start=3899942079) | Follow an Ackermann robot along a path, through the entrance and into a classroom. |
 | [Brighton · Falmer Library approach](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&building=w154044783&drive=rear-axle&stop=9641380999&start=1276271627) | Compare the turn in **Follow** and **Onboard**. The route ends on the path outside. |
 | [Brighton · a route interrupted by steps](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&building=w154044783&drive=rear-axle&stop=9641380999&start=1666470533) | Check the red cross, then choose **Find a different outdoor start**. |
@@ -35,6 +36,16 @@ These are browser simulations using mapped paths and display terrain. Path width
 Use **Capture** to replay the commands or download the simulated episode and sensor frames. **Copy link** shares the setup. No recording or local robot file travels with it. Room signs are illustrative and omitted from sensor exports.
 
 Room routes are available at five entrances across four Sussex buildings. They use partial OpenStreetMap geometry, assumed openings and simulated steering. A failed search does not establish a real obstruction. This demo cannot confirm real access. Brighton Falmer room routing ends outside. A standalone library simulation is available below.
+
+## Can the robot get back?
+
+[Try the round trip to room 112](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&visit=1&to=112&works=narrow) · [Guide the journey at eye level](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&visit=1&to=111&lens=walk&guide=1) · [Inspect a blocked Ackermann return](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&visit=1&drive=rear-axle&to=L2&works=late)
+
+Press **Play** to follow a robot from a campus junction through the ground-floor entrance and lift. Jump to **Goal** to see the destination. **Home** indicates a completed return. **Stop** takes you to the first failed clearance check. The north-up inset follows the robot. Drag to look around in **Walk** and choose **Robot** for the lower on-board view.
+
+In **Scenario**, choose **Test all four path conditions** to compare the same robot with and without temporary barriers. Select a row to inspect the final position. **Capture** saves a simulated episode or selected colour, depth and laser views on your device. Load the JSON with the same settings to verify every tick. Local URDFs stay in the tab.
+
+This is a guided kinematic simulation. It uses partial mapped floors and modelled terrain. Portals, floor spacing, classroom furniture and work barriers are illustrative. There is no traffic model, surveyed clearance or permission to operate a robot here. Do not use these routes for directions.
 
 ## Compare two robots on a ramp
 
@@ -185,6 +196,12 @@ The [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 
 点 **Play** 从室外步道出发，经过两道自动门和闸口，乘电梯到自习区。**Levels** 显示三层剖面，**Robot** 切换车载视角。点 **Experiment** 调节入口退进深度、闸口净宽和跟踪偏差，对比两种底盘。**Capture** 可保存本机仿真轨迹或模拟 RGB-D 与激光数据包。
 
 楼层功能参考[学校导览](https://university-of-brighton.foleon.com/digital/self-guided-campus-tour-falmer/falmer-library)，部分门和电梯尺寸参考 [AccessAble](https://www.accessable.co.uk/university-of-brighton/falmer-campus-brighton/access-guides/falmer-library)。入口位置、所在楼层、室内布局、层高和动作都按假设生成，未导入楼层图纸。校园地图路线仍在室外结束。实际到访请遵循校方指引。
+
+**[Sussex 校园往返任务](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&visit=1&to=112&works=narrow)** · [第一人称分步乘梯](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&visit=1&to=111&lens=walk&guide=1) · [查看 Ackermann 返程受阻](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&visit=1&drive=rear-axle&to=L2&works=late)
+
+点 **Play** 从室外路口驶入 Fulton，乘梯到楼上。**Goal** 跳到送达地点，**Down** 查看下行，**Home** 表示回到起点，**Stop** 查看受阻位置。**Walk** 使用人眼高度，**Robot** 切换车载视角。可拖动画面查看周围。
+
+在 **Scenario** 中点 **Test all four path conditions**，固定底盘和电梯条件，对比四种模拟路况。点一行查看终点。**Capture** 可在本机保存仿真指令、轨迹、彩色图、深度图及激光数据，导回同一设置可逐帧核对。地图只有部分楼层，门洞、层高、教室陈设和围挡均含假设。没有模拟交通，不可据此现场通行。
 
 **[坡道补测仿真](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&ramp=1&rBot=differential)** · [查看 Ackermann 在窄口前停车](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&ramp=1&rBot=ackermann&rGap=78&rScan=1)
 
