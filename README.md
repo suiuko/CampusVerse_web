@@ -14,6 +14,14 @@ Select **中文** or **EN** in the header. An open experiment has its own langua
 
 Ground materials, canopy shapes and sky colours are generated for the viewer. Road grain and lawn shading have no effect on collision geometry or navigation estimates.
 
+## Watch a mission unfold
+
+[Autonomous navigation · Sussex](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&mission=navigate&lang=en) · [Blocked road · Brighton](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&mission=blocked&lang=en) · [Active reconstruction · Sussex](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&mission=survey&lang=en)
+
+Press **Run mission**. Follow the robot, pause at a decision and select an agent to inspect its messages. Try both robot types. Replay the drive or save the event history as JSON on your device.
+
+These short exercises run locally in your browser. Rule-based agents handle simulated scans and steering on campus terrain. The barriers, road changes and sensor readings are synthetic. They cannot establish access or safety on a real path.
+
 ## Try a campus route
 
 | Open Robot Studio | What to try |
@@ -228,6 +236,14 @@ The [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 
 - **Simulation** — Budget comparisons and MuJoCo runs are computational experiments. The route checks and proposed visits do not establish real-world accessibility or robot performance. No real robot outcomes are claimed.
 
 ## 中文介绍
+
+### 多智能体任务控制台
+
+[自主导航 · Sussex](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&mission=navigate&lang=zh) · [道路受阻与重规划 · Brighton](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&mission=blocked&lang=zh) · [主动补测 · Sussex](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&mission=survey&lang=zh)
+
+点击**开始任务**，跟随机器人，暂停并点选智能体查看消息和决策依据。可以切换两种底盘、回放过程，或把本次事件记录保存到自己的设备。
+
+短路段演示在浏览器内运行，智能体按规则调度扫描、规划与运动。路障、道路变化和传感器读数均为合成仿真，不能据此判断真实道路的通行条件或安全性。
 
 路面纹理、树冠和天空为程序化显示效果。草色、铺装颗粒和树冠形状不代表实测材质，不参与导航判定。
 

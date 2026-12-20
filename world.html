@@ -12,13 +12,13 @@
       rel="icon"
       href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0ibTIgMjQgMTggMTAgMTgtMTB2NUwyMCAzOSAyIDI5WiIgZmlsbD0iIzE3NGZlMCIvPgogIDxwYXRoIGQ9Im0yIDE2IDE4IDEwIDE4LTEwdjVMMjAgMzEgMiAyMVoiIGZpbGw9IiM1YzkwZmYiLz4KICA8cGF0aCBkPSJNMiAxMSAyMCAxbDE4IDEwLTE4IDEwWiIgZmlsbD0iIzIzNjJmNSIvPgogIDxwYXRoIGQ9Im0yMCAyMSAxOC0xMHYzTDIwIDI0WiIgZmlsbD0iIzE2NDZjMyIvPgogIDxwYXRoIGQ9Ik0yIDExIDIwIDIxdjNMMiAxNFoiIGZpbGw9IiM0MzdjZmYiLz4KPC9zdmc+Cg=="
     />
-    <script type="module" crossorigin src="./assets/world-D25GnsMR.js"></script>
+    <script type="module" crossorigin src="./assets/world-fuIyYy7U.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="./assets/language-Da1KOFMQ.js">
-    <link rel="modulepreload" crossorigin href="./assets/three-core-Cxfam87C.js">
-    <link rel="modulepreload" crossorigin href="./assets/three-renderer-DCPe_A0T.js">
-    <link rel="modulepreload" crossorigin href="./assets/steps-DQkLqN0z.js">
-    <link rel="stylesheet" crossorigin href="./assets/world-pQpYtgmj.css">
+    <link rel="modulepreload" crossorigin href="./assets/three-core-DjCdn16J.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-renderer-jj-EKaIe.js">
+    <link rel="modulepreload" crossorigin href="./assets/steps-CQT8Sq68.js">
+    <link rel="stylesheet" crossorigin href="./assets/world-Dpr4jAmx.css">
   </head>
   <body>
     <canvas id="view" aria-label="Campus simulation in metres"></canvas>
@@ -56,7 +56,9 @@
             <button id="layers" hidden class="latch">Explore floors in 3D ↗</button>
             <button class="latch accent" id="startRoom" hidden>Route to a room ↗</button>
             <button class="latch" id="startRoad" hidden>Outdoor route ↗</button>
+            <button id="openMission" class="latch accent">Agent Mission Control ↗</button>
             <button id="openTrail" class="latch accent">Drive a route ↗</button>
+            <button id="openGate" class="latch">Barrier drive ↗</button>
             <button id="openStrip" class="latch">Road lab ↗</button>
             <button id="openTerrain" class="latch">Terrain lab ↗</button>
             <button id="openRamp" class="latch">Compare ramp clearance ↗</button>
@@ -561,6 +563,229 @@
           /><output id="rampDistance"></output><button id="rampExport">Save run</button>
         </div>
       </div>
+    </dialog>
+    <dialog id="mcLab" aria-label="Agent Mission Control">
+      <div id="mcOrbit" tabindex="0" aria-label="Drag to orbit"></div>
+      <div id="mcTop" class="mcCard">
+        <div><b>Mission Control</b><small id="mcSite"></small></div>
+        <span id="mcMode">Live simulation</span>
+        <button id="mcShowAgents">Agents</button>
+        <button id="mcShowMission">Mission</button>
+        <button id="mcClose">Done</button>
+      </div>
+      <div id="mcMapBox" class="mcCard">
+        <canvas
+          id="mcMap"
+          width="360"
+          height="538"
+          aria-label="Approach and simulated rays"
+        ></canvas>
+        <div>
+          <b id="mcActor"></b><span id="mcHeadline"></span><small id="mcMetric"></small
+          ><b id="mcVersion"></b>
+        </div>
+      </div>
+      <section id="mcLeft" class="mcCard">
+        <div class="mcBar">
+          <b>Agents</b><small id="mcActive"></small
+          ><button class="mcMobile" id="mcHideAgents">Done</button>
+        </div>
+        <div id="mcAgents"></div>
+        <div id="mcGraph"></div>
+      </section>
+      <div id="mcCam">
+        <button id="mcFollow">Follow</button><button id="mcEye">Onboard</button
+        ><button id="mcTopView">Top view</button><button id="mcScan">Scan</button>
+      </div>
+      <section id="mcRight" class="mcCard">
+        <div class="mcBar">
+          <b>Mission</b><button id="mcConfig">Settings</button
+          ><button class="mcMobile" id="mcHideMission">Done</button>
+        </div>
+        <div id="mcForm">
+          <label
+            ><span>Task</span
+            ><select id="mcDemo">
+              <option value="navigate">Autonomous navigation</option>
+              <option value="blocked">Blocked road</option>
+              <option value="survey">Active reconstruction</option>
+            </select></label
+          >
+          <label
+            ><span>Map section</span
+            ><select id="mcRoad"></select
+          ></label>
+          <div class="mcDuo">
+            <label
+              ><span>Start → goal</span
+              ><select id="mcDirection">
+                <option value="f">A → B</option>
+                <option value="b">B → A</option>
+              </select></label
+            >
+            <label
+              ><span>Chassis</span
+              ><select id="mcRobot">
+                <option value="diff">Differential</option>
+                <option value="ack">Ackermann</option>
+              </select></label
+            >
+            <label
+              ><span>Scenario</span
+              ><select id="mcSeed">
+                <option value="1">1 · Standard</option>
+                <option value="2">2 · Mirrored</option>
+                <option value="3">3 · Narrow</option>
+              </select></label
+            >
+            <label
+              ><span>Survey ticks</span
+              ><select id="mcBudget">
+                <option value="16">16</option>
+                <option value="8">8</option>
+                <option value="0">0</option>
+              </select></label
+            >
+          </div>
+          <label
+            ><span>Optional instruction</span
+            ><input
+              id="mcInput"
+              type="text"
+              maxlength="140"
+              placeholder="Explore then navigate"
+              autocomplete="off"
+          /></label>
+          <small
+            >Local keywords select navigate, replan or survey. The selected section defines both
+            endpoints. No external model.</small
+          >
+          <button id="mcApply" class="accent">Load task</button
+          ><small id="mcError" role="alert"></small>
+        </div>
+        <div id="mcDetails">
+          <b id="mcTask"></b>
+          <small id="mcOrder" data-original></small>
+          <div id="mcFlow"></div>
+          <div id="mcResult"></div>
+          <div class="mcBar"><b>Predicted paths</b><span id="mcCount"></span></div>
+          <div id="mcPredictions"></div>
+          <div class="mcBar"><b>Agent inspector</b><button id="mcFocus">Follow active</button></div>
+          <div id="mcInspector"></div>
+          <div class="mcBar"><b>Messages</b></div>
+          <div id="mcLinks"></div>
+          <small>Synthetic barriers · Browser kinematics · No hardware or private service</small>
+        </div>
+      </section>
+      <section id="mcBottom" class="mcCard">
+        <div id="mcButtons">
+          <button id="mcRun" class="accent">Start</button><button id="mcStep">Step</button
+          ><button id="mcStop">Stop</button>
+          <button id="mcReset">Reset</button>
+          <button id="mcRate">1×</button>
+          <button id="mcIssue">First issue</button>
+          <button id="mcSave">JSON ↓</button>
+        </div>
+        <div id="mcSeekBox">
+          <b id="mcClock"></b
+          ><input
+            type="range"
+            id="mcSeek"
+            min="0"
+            max="1"
+            value="0"
+            step="1"
+            aria-label="Event position"
+          /><small id="mcNumber"></small>
+        </div>
+        <div id="mcStream">
+          <select id="mcFilter" aria-label="Filter by agent"></select>
+          <div id="mcTimeline"></div>
+        </div>
+      </section>
+    </dialog>
+    <dialog id="gateLab" aria-label="Barrier drive">
+      <div id="gateOrbit"></div>
+      <div id="gateHead" class="gPanel">
+        <div>
+          <b>Barrier drive</b><small><span id="gateSite"></span> · <span>Simulation</span></small>
+        </div>
+        <button id="gateCamera">Top view</button>
+        <button id="gateClose">Done</button>
+      </div>
+      <div id="gateMini" class="gPanel">
+        <canvas
+          id="gateMap"
+          width="360"
+          height="538"
+          aria-label="Approach and simulated rays"
+        ></canvas>
+      </div>
+      <div id="gateSignal" class="gPanel">
+        <b id="gateState" role="status">Ready</b>
+        <div><span>Gap · beams</span><b id="gateNominal"></b></div>
+        <div><span>Body + margin</span><b id="gateLimit"></b></div>
+        <div><span>Scan bounds</span><b id="gateRead"></b></div>
+        <div><span>To goal</span><b id="gateDistance"></b></div>
+      </div>
+      <div id="gatePad">
+        <button data-for="w" aria-label="Forward">↑</button>
+        <button data-for="a" aria-label="Turn left">←</button>
+        <button data-for="s" aria-label="Reverse">↓</button>
+        <button data-for="d" aria-label="Turn right">→</button>
+      </div>
+      <section id="gateDock" class="gPanel">
+        <div id="gateBar">
+          <button id="gateSetup" aria-expanded="false">Settings</button>
+          <button id="gateAuto" class="accent">Drive straight</button>
+          <button id="gateReset">Reset</button>
+          <button id="gateSave">JSON ↓</button>
+        </div>
+        <div id="gateOptions">
+          <label
+            ><span>Map section</span
+            ><select id="gateRoad"></select
+          ></label>
+          <label
+            ><span>Chassis</span
+            ><select id="gateBot">
+              <option value="diff">Differential</option>
+              <option value="ack">Ackermann</option>
+            </select></label
+          >
+          <label
+            ><span>Planar scan</span
+            ><select id="gateDensity">
+              <option value="72">72</option>
+              <option value="360">360</option>
+            </select></label
+          >
+          <label
+            ><span>Opening</span> <b id="gateW"></b
+            ><input type="range" id="gateGap" min="50" max="150" step="5" value="70"
+          /></label>
+          <label
+            ><span>Offset to left</span> <b id="gateY"></b
+            ><input type="range" id="gateShift" min="-30" max="30" step="5" value="0"
+          /></label>
+          <label class="gCheck"
+            ><input id="gateRays" type="checkbox" checked /><span>Show rays</span></label
+          >
+          <p>
+            Changing the course, robot or scan resets the log. Save first. Synthetic barriers on a
+            map. Width bounds use a known front plane. No return within 12 m counts as clear up to
+            that plane. No field measurements.
+          </p>
+        </div>
+        <div id="gateScore">
+          <span>Straight runs</span><span><span>Differential</span> <b id="gateD"></b></span
+          ><span>Ackermann <b id="gateA"></b></span>
+          <button id="gateReplay" disabled>Replay</button>
+        </div>
+        <small id="gateHint"
+          >WASD or arrows · Nine starts per chassis · 4 cm body margin · Drag to orbit</small
+        >
+      </section>
     </dialog>
     <dialog id="trailLab" aria-label="Drive a route">
       <div id="trailOrbit" aria-hidden="true"></div>
