@@ -12,6 +12,7 @@ The **mini map** in the upper left shows your position in Walk mode and the came
 
 | Open Robot Studio | What to try |
 | --- | --- |
+| [Sussex · wheel lab](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&visit=1&wheels=1) | Compare wheel heights on the modelled campus path. |
 | [Sussex · from the path to room 112 and back](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&visit=1&to=112&works=narrow) | Follow the robot through Fulton. Jump to **Goal** or ride the lift **Down**. |
 | [Sussex · campus path to Fulton G15](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&entry=n9469334108&drive=rear-axle&goal=G15&start=3899942079) | Follow an Ackermann robot along a path, through the entrance and into a classroom. |
 | [Brighton · Falmer Library approach](https://suiuko.github.io/CampusVerse_web/world.html?campus=brighton_falmer&building=w154044783&drive=rear-axle&stop=9641380999&start=1276271627) | Compare the turn in **Follow** and **Onboard**. The route ends on the path outside. |
@@ -36,6 +37,18 @@ These are browser simulations using mapped paths and display terrain. Path width
 Use **Capture** to replay the commands or download the simulated episode and sensor frames. **Copy link** shares the setup. No recording or local robot file travels with it. Room signs are illustrative and omitted from sensor exports.
 
 Room routes are available at five entrances across four Sussex buildings. They use partial OpenStreetMap geometry, assumed openings and simulated steering. A failed search does not establish a real obstruction. This demo cannot confirm real access. Brighton Falmer room routing ends outside. A standalone library simulation is available below.
+
+## How does a robot sit on uneven ground?
+
+[Open Wheel lab](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&visit=1&wheels=1) · [Start with Ackermann](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&visit=1&wheels=1&drive=rear-axle)
+
+Use **Wheels** for a close side view. Drag to orbit, press **Play** or scrub the graph. **Peak** jumps to the largest absolute difference in the selected profile. The inset points north. The wheel diagram faces forward.
+
+- **Differential** compares the average heights at the front and rear supports with the average under the driven wheels.
+- **Ackermann** compares the two diagonals. A flat or uniformly sloping plane gives zero for either chassis.
+- **Save profile** exports map samples to your device. **Open local run** can overlay a compatible simulated wheel recording. This optional viewer reads the file in your browser and never uploads it. No recording is included.
+
+These are heights interpolated from a terrain model. Millimetres are display units. The graph cannot establish real contact, clearance or safe travel. See **How to read this** for the assumptions.
 
 ## Can the robot get back?
 
@@ -196,6 +209,12 @@ The [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 
 点 **Play** 从室外步道出发，经过两道自动门和闸口，乘电梯到自习区。**Levels** 显示三层剖面，**Robot** 切换车载视角。点 **Experiment** 调节入口退进深度、闸口净宽和跟踪偏差，对比两种底盘。**Capture** 可保存本机仿真轨迹或模拟 RGB-D 与激光数据包。
 
 楼层功能参考[学校导览](https://university-of-brighton.foleon.com/digital/self-guided-campus-tour-falmer/falmer-library)，部分门和电梯尺寸参考 [AccessAble](https://www.accessable.co.uk/university-of-brighton/falmer-campus-brighton/access-guides/falmer-library)。入口位置、所在楼层、室内布局、层高和动作都按假设生成，未导入楼层图纸。校园地图路线仍在室外结束。实际到访请遵循校方指引。
+
+**[轮地分析](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&visit=1&wheels=1)** · [直接查看 Ackermann](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&visit=1&wheels=1&drive=rear-axle)
+
+点 **Wheels** 从侧面看车轮，拖动画面旋转视角，拖动下方曲线或点 **Peak** 查看绝对偏差最大的位置。左上地图朝北，右侧轮位图朝车头方向。差速底盘比较前后辅助支撑和驱动轮的平均地面高度，Ackermann 比较两条对角线的平均高度。均匀斜面上两种差值都为零。
+
+**Save profile** 将地形剖面保存到本机。**Open local run** 可在浏览器内读取兼容的仿真记录，文件不会上传，网站不附带这些记录。默认画面来自地形插值。毫米仅为显示单位，不能据此确认真实接触、净空或通行安全。
 
 **[Sussex 校园往返任务](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&visit=1&to=112&works=narrow)** · [第一人称分步乘梯](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&visit=1&to=111&lens=walk&guide=1) · [查看 Ackermann 返程受阻](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&building=w103649001&visit=1&drive=rear-axle&to=L2&works=late)
 
