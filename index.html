@@ -22,9 +22,9 @@
     />
     <link rel="icon" type="image/svg+xml" href="./assets/public-mark-DuikoLV6.svg" />
     <title>CampusVerse · 3D campus explorer</title>
-    <script type="module" crossorigin src="./assets/index-n3sZvvec.js"></script>
+    <script type="module" crossorigin src="./assets/index-Co9anw4a.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="modulepreload" crossorigin href="./assets/language-BgU-sucF.js">
+    <link rel="modulepreload" crossorigin href="./assets/language-D9nLXAol.js">
     <link rel="stylesheet" crossorigin href="./assets/index-I2T1Ycsr.css">
   </head>
   <body>
@@ -155,7 +155,10 @@
       </div>
       <div id="stair-buttons" hidden>
         <button data-stair="up">Walk upstairs</button><button data-stair="down">Walk downstairs</button>
+        <button id="ride-up" data-car="up">Lift ↑</button>
+        <button id="ride-down" data-car="down">Lift ↓</button>
       </div>
+      <select id="room-walk" aria-label="Walk to a room on this floor" hidden></select>
       <div id="route-buttons" hidden>
         <button data-via="stairs">112 · Stairs</button><button data-via="lift">112 · Lift</button>
       </div>
@@ -200,15 +203,17 @@
     <div id="rooms"></div>
     <section id="road-hud" class="card quick" hidden aria-label="Drive a robot">
       <div class="selector" role="group" aria-label="Robot type">
-        <button data-drive="differential">Differential</button>
-        <button data-drive="ackermann">Ackermann</button>
-        <button data-drive="biped">Biped</button>
+        <button data-drive="differential" title="ROBOTIS TurtleBot3 Burger">Burger</button>
+        <button data-drive="ackermann" title="AgileX LIMO · Ackermann">LIMO</button>
+        <button data-drive="biped" title="Unitree G1">G1</button>
+        <button data-drive="quadruped" title="Unitree Go2">Go2</button>
         <button id="respawn" aria-label="Reset on the road" title="Reset on the road">
           <i data-lucide="rotate-ccw"></i>
         </button>
       </div>
       <div class="readings">
-        <span>Simulation</span><b id="trip"></b><strong id="blocked" role="status" hidden></strong>
+        <span id="drive-model"></span><span>Simulation</span><b id="trip"></b
+        ><strong id="blocked" role="status" hidden></strong>
         <button id="go112" hidden>Auto → Fulton 112</button>
       </div>
       <small class="key-guide"

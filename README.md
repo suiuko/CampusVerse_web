@@ -20,9 +20,22 @@ The walk uses partial OpenStreetMap interiors. The [Sussex floor index](https://
 
 Select a building to see a cutaway in its campus setting. Use **G**, **1** or **2** where available, select a room number to highlight it or choose **Show exterior**. A green entrance pin starts a guided walk from the path. Use **WASD** or the touch stick to take over. The mini map changes at the doorway. Follow the green exit or press **Walk out**.
 
-Six mapped path connections serve four Sussex buildings with partial interiors. Fulton and [Ashdown house](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=en&mode=walk&building=w123202014&entry=n9464268720) have simulated stairs. Chichester I and Asa Briggs Lecture Theatres have ground-floor visits.
+Six mapped path connections serve Fulton, Ashdown House, Chichester I and Asa Briggs Lecture Theatres. The following four visits let you walk to a lift or a staircase and travel between levels. Choose **Walk to a room…** when a destination is available. Your position and mini map follow the walk. A label with **≈** marks an inferred room match. An amber **SIM** room sign marks an inferred doorway.
 
-For the remaining 270 enclosed map entries, the amber button opens an **illustrative interior**. Try [Falmer Library](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&lang=en&mode=walk&building=w154044783&entry=sketch) and choose **Walk upstairs**. These sample spaces use the exterior footprint. Their entrances, storeys and rooms are invented for exploration. They supply no evidence of real public access or robot routes. Some entries share a shell. Four open structures are excluded.
+| Walk in | Evidence and limits |
+| --- | --- |
+| [Fulton](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=w103649001&entry=n9469334108&lang=en) | Partial OSM geometry on G, 1 and 2, checked against [Sussex teaching plans](https://www.sussex.ac.uk/studentsystems/plans/Ful1.php). Two modelled stair cores. The basement and remaining stair are absent. The two extra classroom openings on level 2 and hall connections are simulated. B lecture theatre is a point only. [Access guide](https://www.accessable.co.uk/university-of-sussex/access-guides/fulton-building) |
+| [Ashdown House](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=w123202014&entry=n9464268720&lang=en) | G and 1, two stairs, simulated platform lift. The [shared plan](https://www.sussex.ac.uk/studentsystems/plans/Fre1.php) confirms AH 101, 102, 103 and 106. Their association with OSM classrooms is inferred. [Access guide](https://www.accessable.co.uk/university-of-sussex/university-of-sussex/access-guides/ashdown-house) |
+| [Chichester I](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=r9969122&entry=n5169457411&lang=en) | Three mapped door links and a partial ground floor. [The joint drawing](https://www.sussex.ac.uk/studentsystems/plans/Pev1.php) includes Pevensey. Simulated upper lobbies, stairs from G to 1, lift to 2. [Access guide](https://www.accessable.co.uk/university-of-sussex/university-of-sussex/access-guides/chichester-i) |
+| [Falmer Library](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=walk&building=w154044783&entry=sketch&lang=en) | [Brighton’s tour](https://university-of-brighton.foleon.com/digital/self-guided-campus-tour-falmer/falmer-library) describes group work and computers below, and silent study at the top. The three-level layout, middle entrance level, partitions and furnishings are simulated. [Access guide](https://www.accessable.co.uk/university-of-brighton/falmer-campus-brighton/access-guides/falmer-library) |
+
+Across 278 map entries, 274 have a walking preview. Of these, 270 use illustrative layouts, including the library above. Some share a shell. Four open structures have no interior. A school link on a cutaway opens the original source where available. A dashed OSM label is a point, with no room boundary inferred from it. Lift and opening sizes use the linked guides. The visitor simulation uses one boarding side and a common floor spacing. It omits real access restrictions. Follow university instructions on site.
+
+## Four commercial robot models
+
+[Unitree G1](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=drive&driver=biped&lang=en) · [Go2](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=drive&driver=quadruped&lang=en) · [AgileX LIMO](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=drive&driver=ackermann&lang=en) · [TurtleBot3 Burger](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=drive&driver=differential&lang=en)
+
+Use the model buttons, WASD or the touch stick. For joint inspection, open [Robot Studio](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&lang=en) and choose **Robot → Manufacturer URDF**. The viewer uses simplified display meshes and joint transforms from [Unitree](https://github.com/unitreerobotics/unitree_ros), [AgileX](https://github.com/agilexrobotics/limo_ros) and [ROBOTIS](https://github.com/ROBOTIS-GIT/turtlebot3). [Credits and modifications](./licenses.txt) list the revisions. Leg motion is illustrative. Studio poses use the selected lab controller. The autonomous demo shows a Burger with the existing reference planner and clearance assumptions. These are simulation previews only.
 
 ## Robot simulation to Fulton 112
 
@@ -43,7 +56,7 @@ This is a browser simulation with a fixed starting point. Door positions, doorwa
 2. **[Visit Fulton](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=w103649001&mode=inside&floor=1&lang=en)**. Choose **112**, then **Walk inside**. The mini map follows you. Green dots mark mapped doors. Five Sussex buildings have partial indoor maps over eight levels in total. Seven additional buildings offer a floor directory in the footprint preview.
 3. **[Replay a simulated drive](https://suiuko.github.io/CampusVerse_web/lab.html?tab=drives&lang=en)**. A and B mark the endpoints. The dashed blue line is the plan. The green line is the simulated drive. Orange marks a stop short of the goal. Open the top-right menu for experiments, the Field Atlas and the robot studio.
 
-Differential drive can turn in place. Ackermann steering needs motion. The biped illustrates walking. Road driving uses browser kinematics. Obstacles, door widths and grades are incomplete or approximate. Do not rely on this demo for physical access, accessibility decisions or robot operation. Measurements, imagery, simulated outcomes and proposed field checks have different sources.
+Differential drive can turn in place. Ackermann steering needs motion. The legged models illustrate walking. Road driving uses browser kinematics. Obstacles, door widths and grades are incomplete or approximate. Do not rely on this demo for physical access, accessibility decisions or robot operation. Measurements, imagery, simulated outcomes and proposed field checks have different sources.
 
 ## 中文快速上手
 
@@ -57,9 +70,22 @@ Fulton 漫游复用 OpenStreetMap 的局部室内几何。[校方楼层索引](h
 
 主地图上点建筑可透视楼层，点房号会高亮对应房间。点绿色入口，镜头会从室外走进首层。按 **WASD** 或推手机摇杆可随时接管。进门后左上角换成室内小地图，跟随绿色出口或点「走出去」可返回步道。
 
-Sussex 的 Fulton、[Ashdown house](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&mode=walk&building=w123202014&entry=n9464268720)、Chichester I 和 Asa Briggs Lecture Theatres 共接入 6 处步道门点。前两栋可走模拟楼梯，后两栋开放首层漫游。
+## 逐楼漫游与商用机器人
 
-两校另有 270 个封闭条目可从琥珀色按钮「进入模拟室内」。例如[打开 Brighton Falmer 图书馆](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&lang=zh&mode=walk&building=w154044783&entry=sketch)，进门后点「上楼」。这些入口、房间和楼层根据外轮廓生成，不代表实际布局，也不参与机器人规划。部分条目共用轮廓，另有 4 个开放构筑物。现场通行请以校方指引为准。
+[进入 Ashdown](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&mode=walk&building=w123202014&entry=n9464268720) · [进入 Chichester I](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&mode=walk&building=r9969122&entry=n5169457411) · [进入 Brighton 图书馆](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&lang=zh&mode=walk&building=w154044783&entry=sketch)
+
+进门后点「上楼」「下楼」或「电梯上行」「电梯下行」，也可以自己走进轿厢。到达后选择「前往本层房间」。在建筑剖视卡片上点「校方资料」可核对原始资料。虚线 OSM 标签只提供讲堂点位。带 ≈ 的房号对应位置为推断，琥珀色 SIM 门牌代表模拟开口。
+
+- Fulton 开放 G、1、2 层和两处楼梯。二层 213、214 门洞及部分走廊连接为模拟，B 讲堂只标点位。地下层和另一处楼梯未建模。
+- Ashdown 有两处楼梯和模拟平台电梯。校方确认一层四个教室编号，房号与各房间的对应仍需核实。
+- Chichester I 首层有三处步道门点。上层仅有模拟前厅，楼梯到一层，电梯到二层。
+- Brighton 图书馆采用校方描述的分层用途。入口位于中间层是建模假设，布局和陈设均为模拟。下层为小组学习与电脑区，顶层为安静学习区。
+
+两校 278 个条目中有 274 个可进入。其中 4 个接入局部室内图，另 270 个使用模拟布局，包括 Brighton 图书馆。部分条目共用轮廓。228 个条目有模拟楼梯，4 个可乘模拟电梯。轿厢和门宽参考上表的无障碍指南，统一采用单侧进出。现场通行以校方指引为准。
+
+**直接驾驶**　[宇树 G1](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=drive&driver=biped&lang=zh) · [宇树 Go2](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=drive&driver=quadruped&lang=zh) · [LIMO 阿克曼车](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=drive&driver=ackermann&lang=zh) · [Burger 差速车](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=drive&driver=differential&lang=zh)
+
+四款显示模型由厂商 URDF 或 Xacro 生成，网页网格经过简化。在[机器人工作室](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&lang=zh)选择「机器人 → 厂商 URDF」查看关节。工作室沿用所选控制器，足式步态为动画，112 演示沿用参考规划参数。没有真机导航验证。
 
 **[从校园主路自主导航到 Fulton 112 室](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=delivery&lang=zh)**，也可以在 Sussex 点「机器人 → 自动前往 112 室」。这段差速车仿真从指定主路出发，沿校园道路寻路，经步道、大堂和电梯抵达一楼教室。可以暂停、调速、切换跟随、车载和俯视。点「电梯正常」可切换到停梯情景并重新出发，机器人会停在首层。门洞、电梯对位、层高和家具含建模假设，请勿用作实地通行依据。
 
@@ -76,7 +102,7 @@ Sussex 的 Fulton、[Ashdown house](https://suiuko.github.io/CampusVerse_web/?ca
 - **[进 Fulton 找 112 室](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=w103649001&mode=inside&floor=1&lang=zh)**。选房间后点「进入室内」。小图跟随位置，绿点表示地图中标注的门。Sussex 5 栋楼合计 8 层有局部室内资料，另外 7 栋提供带校方楼层信息的轮廓示意。方括号是列表索引。
 - **[看一次仿真行驶](https://suiuko.github.io/CampusVerse_web/lab.html?tab=drives&lang=zh)**。选任务，按播放。A、B 是起终点，蓝色虚线是规划，绿色实线是模拟行驶，橙色标记表示未到终点。右上角菜单集中放置实验、补测地图和机器人工作室。
 
-差速车可原地转向，Ackermann 需行进中转弯，双足只作步态示意。驾驶属于浏览器运动学仿真。障碍、门宽和坡度可能缺失或取近似值。请勿直接用作实地通行、无障碍判定或真机控制依据。历史影像、仿真结果和待采集点分别标注。
+差速车可原地转向，Ackermann 需行进中转弯，双足与四足只作步态示意。驾驶属于浏览器运动学仿真。障碍、门宽和坡度可能缺失或取近似值。请勿直接用作实地通行、无障碍判定或真机控制依据。历史影像、仿真结果和待采集点分别标注。
 
 ## Floor directories · 楼层索引
 
