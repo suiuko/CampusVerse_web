@@ -22,9 +22,9 @@
     />
     <link rel="icon" type="image/svg+xml" href="./assets/public-mark-DuikoLV6.svg" />
     <title>CampusVerse · 3D campus explorer</title>
-    <script type="module" crossorigin src="./assets/index-C2UKciLV.js"></script>
+    <script type="module" crossorigin src="./assets/index-CGLdlJ2Y.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="modulepreload" crossorigin href="./assets/language-D9nLXAol.js">
+    <link rel="modulepreload" crossorigin href="./assets/language-BfT04JEl.js">
     <link rel="stylesheet" crossorigin href="./assets/index-I2T1Ycsr.css">
   </head>
   <body>
@@ -151,7 +151,8 @@
       </div>
       <div id="lift-buttons" hidden>
         <small>Ride to</small><button data-to="0">G</button><button data-to="1">1</button
-        ><button data-to="2">2</button>
+        ><button data-to="2">2</button><button data-to="3" hidden>3</button
+        ><button data-to="4" hidden>4</button>
       </div>
       <div id="stair-buttons" hidden>
         <button data-stair="up">Walk upstairs</button><button data-stair="down">Walk downstairs</button>
@@ -212,8 +213,10 @@
         </button>
       </div>
       <div class="readings">
-        <span id="drive-model"></span><span>Simulation</span><b id="trip"></b
-        ><strong id="blocked" role="status" hidden></strong>
+        <span id="drive-model"></span
+        ><button id="slope" aria-pressed="false" title="Start on a simulated slope">
+          <span>Slope</span> <output id="grade" aria-label="Pitch / roll"></output></button
+        ><span>Simulation</span><b id="trip"></b><strong id="blocked" role="status" hidden></strong>
         <button id="go112" hidden>Auto → Fulton 112</button>
       </div>
       <small class="key-guide"
@@ -225,20 +228,30 @@
       <div class="spread">
         <strong>Fulton · G → 112</strong><button id="exit112" aria-label="Exit mission">×</button>
       </div>
+      <div class="spread fleet112">
+        <select id="driver112" aria-label="Mission robot">
+          <option value="biped">Unitree G1</option>
+          <option value="quadruped">Unitree Go2</option>
+          <option value="ackermann">AgileX LIMO</option>
+          <option value="differential">TurtleBot3 Burger</option>
+        </select>
+        <b id="path112"></b>
+      </div>
       <div class="spread"><b id="leg112" role="status"></b><output id="dist112"></output></div>
-      <progress id="progress112" aria-label="Mission progress"></progress>
+      <input type="range" id="progress112" aria-label="Mission progress" min="0" value="0" step="any" />
       <div class="spread">
         <button id="autoplay">Pause</button>
         <select id="speed112" aria-label="Playback speed">
           <option value="1">1×</option>
-          <option value="4" selected>4×</option>
-          <option value="12">12×</option>
+          <option value="4">4×</option>
+          <option value="12" selected>12×</option>
           <option value="24">24×</option>
+          <option value="48">48×</option>
         </select>
         <button id="camera112" aria-label="Change camera">Follow</button>
         <button id="lift112" title="Toggle lift service and restart">Lift on</button>
       </div>
-      <small>Differential simulation · Assumed lift and door clearances</small>
+      <small id="why112"></small>
     </section>
     <section id="floor-hud" class="card quick" hidden aria-label="Building interior">
       <div class="floor-line">
