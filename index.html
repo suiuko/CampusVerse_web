@@ -22,9 +22,9 @@
     />
     <link rel="icon" type="image/svg+xml" href="./assets/public-mark-DuikoLV6.svg" />
     <title>CampusVerse · 3D campus explorer</title>
-    <script type="module" crossorigin src="./assets/index-DhTgvTz7.js"></script>
+    <script type="module" crossorigin src="./assets/index-FxeispHb.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="modulepreload" crossorigin href="./assets/language-shb4Zqa8.js">
+    <link rel="modulepreload" crossorigin href="./assets/language-Jk3F1O0J.js">
     <link rel="stylesheet" crossorigin href="./assets/index-I2T1Ycsr.css">
   </head>
   <body>
@@ -187,11 +187,31 @@
       </div>
       <div class="readings">
         <span>Simulation</span><b id="trip"></b><strong id="blocked" role="status" hidden></strong>
+        <button id="go112" hidden>Auto → Fulton 112</button>
       </div>
       <small class="key-guide"
         >W / S move · A / D turn · V switch · Space brake · R reset · Esc exit</small
       >
       <small class="touch-guide">Use the stick to drive. Drag to look.</small>
+    </section>
+    <section id="delivery" class="card" hidden aria-label="Fulton delivery">
+      <div class="spread">
+        <strong>Fulton · G → 112</strong><button id="exit112" aria-label="Exit mission">×</button>
+      </div>
+      <div class="spread"><b id="leg112" role="status"></b><output id="dist112"></output></div>
+      <progress id="progress112" aria-label="Mission progress"></progress>
+      <div class="spread">
+        <button id="autoplay">Pause</button>
+        <select id="speed112" aria-label="Playback speed">
+          <option value="1">1×</option>
+          <option value="4" selected>4×</option>
+          <option value="12">12×</option>
+          <option value="24">24×</option>
+        </select>
+        <button id="camera112" aria-label="Change camera">Follow</button>
+        <button id="lift112" title="Toggle lift service and restart">Lift on</button>
+      </div>
+      <small>Differential simulation · Assumed lift and door clearances</small>
     </section>
     <section id="floor-hud" class="card quick" hidden aria-label="Building interior">
       <div class="floor-line">
@@ -206,6 +226,10 @@
         <button id="enter-room"><span>Walk inside</span><span>Floor plan</span></button>
       </div>
       <small id="room-note"></small>
+      <div id="directory" hidden>
+        <b></b> · <a rel="noreferrer" target="_blank">University guide ↗</a
+        ><small>Listed floors only · Schematic spacing · Room layout unknown</small>
+      </div>
     </section>
     <section id="street" hidden class="card quick">
       <div id="places" class="selector"></div>

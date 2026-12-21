@@ -6,6 +6,12 @@ Explore two neighbouring campuses in Falmer, England. Drive along the main road,
 
 [![Aerial view of CampusVerse. Open the interactive map.](./preview.jpg)](https://suiuko.github.io/CampusVerse_web/)
 
+## Main road to Fulton 112
+
+**[Start the autonomous simulation](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=delivery&lang=en)** or choose **Robot → Auto → Fulton 112** at Sussex. The differential robot plans a route on the campus roads, turns onto the entrance footway, crosses the lobby and takes the lift to the first floor. It stops inside room 112. Pause, change speed or switch between follow, onboard and plan views. Set **Lift off** to restart with an outage. The robot must then stop downstairs.
+
+This is a browser simulation with a fixed starting point. Door positions, doorway clearance, cabin alignment, floor heights and furniture include assumptions. This route is unsuitable for real access or robot control. The public detailed map uses selected rendered views. It remembers the last selected frame when you switch back within a campus. The recorded corridor volume and collision model stay offline.
+
 ## Two maps
 
 | View | Try it |
@@ -16,12 +22,16 @@ Explore two neighbouring campuses in Falmer, England. Drive along the main road,
 ### Try a 60-second visit
 
 1. **[Drive under the Sussex arch](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=drive&driver=ackermann&lang=en)** or [start in Brighton](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=drive&lang=en). Hold **W / S** to move, **A / D** to steer, or use the arrow keys. Press **V** to switch, **Space** to brake, **R** to reset and **Esc** to exit. On a phone use the stick and drag to look around.
-2. **[Visit Fulton](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=w103649001&mode=inside&floor=1&lang=en)**. Choose **112**, then **Walk inside**. The mini map follows you. Green dots mark mapped doors. Five Sussex buildings have partial indoor maps over eight levels in total. Other enclosed buildings offer footprint previews only.
+2. **[Visit Fulton](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=w103649001&mode=inside&floor=1&lang=en)**. Choose **112**, then **Walk inside**. The mini map follows you. Green dots mark mapped doors. Five Sussex buildings have partial indoor maps over eight levels in total. Seven additional buildings offer a floor directory in the footprint preview.
 3. **[Replay a simulated drive](https://suiuko.github.io/CampusVerse_web/lab.html?tab=drives&lang=en)**. A and B mark the endpoints. The dashed blue line is the plan. The green line is the simulated drive. Orange marks a stop short of the goal. Open the top-right menu for experiments, the Field Atlas and the robot studio.
 
 Differential drive can turn in place. Ackermann steering needs motion. The biped illustrates walking. Road driving uses browser kinematics. Obstacles, door widths and grades are incomplete or approximate. Do not rely on this demo for physical access, accessibility decisions or robot operation. Measurements, imagery, simulated outcomes and proposed field checks have different sources.
 
 ## 中文快速上手
+
+**[从校园主路自主导航到 Fulton 112 室](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=delivery&lang=zh)**，也可以在 Sussex 点「机器人 → 自动前往 112 室」。这段差速车仿真从指定主路出发，沿校园道路寻路，经步道、大堂和电梯抵达一楼教室。可以暂停、调速、切换跟随、车载和俯视。点「电梯正常」可切换到停梯情景并重新出发，机器人会停在首层。门洞、电梯对位、层高和家具含建模假设，请勿用作实地通行依据。
+
+精细地图记住同一校园上次查看的机位。公网仅展示已审核的预渲染视图和可选街景，原始采集、局部高斯体和激光碰撞模型均保留在本地。
 
 两校共用一套界面。左上角切换校区，顶部只分两种地图。我们希望用有限的现场时间，找出最值得再测、最可能改变机器人路线的地点。
 
@@ -31,10 +41,18 @@ Differential drive can turn in place. Ackermann steering needs motion. The biped
 | [精细地图](https://suiuko.github.io/CampusVerse_web/?mode=detail&spot=r5650417&lang=zh) | 查看 Falmer House、Chichester II、Pevensey I 三处局部 3DGS 预渲染机位，或按需打开 A27 道路街景。公网暂未覆盖全校园实景。 |
 
 - **[开车穿过 Sussex 拱门](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=drive&driver=ackermann&lang=zh)** 或 [从 Brighton 出发](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=drive&lang=zh)。点「机器人」选车，用 **W/S** 前后、**A/D** 转向，也可以用方向键。**V** 换车，**空格**刹车，**R** 复位，**Esc** 退出。手机用摇杆，拖动画面转动镜头。
-- **[进 Fulton 找 112 室](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=w103649001&mode=inside&floor=1&lang=zh)**。选房间后点「进入室内」。小图跟随位置，绿点表示地图中标注的门。Sussex 5 栋楼合计 8 层有局部室内资料，其余封闭建筑仅能按外轮廓预览。方括号是列表索引。
+- **[进 Fulton 找 112 室](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=w103649001&mode=inside&floor=1&lang=zh)**。选房间后点「进入室内」。小图跟随位置，绿点表示地图中标注的门。Sussex 5 栋楼合计 8 层有局部室内资料，另外 7 栋提供带校方楼层信息的轮廓示意。方括号是列表索引。
 - **[看一次仿真行驶](https://suiuko.github.io/CampusVerse_web/lab.html?tab=drives&lang=zh)**。选任务，按播放。A、B 是起终点，蓝色虚线是规划，绿色实线是模拟行驶，橙色标记表示未到终点。右上角菜单集中放置实验、补测地图和机器人工作室。
 
 差速车可原地转向，Ackermann 需行进中转弯，双足只作步态示意。驾驶属于浏览器运动学仿真。障碍、门宽和坡度可能缺失或取近似值。请勿直接用作实地通行、无障碍判定或真机控制依据。历史影像、仿真结果和待采集点分别标注。
+
+## Floor directories · 楼层索引
+
+[Sussex library](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=inside&building=r9969123&floor=1&lang=en) · [Jubilee](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=inside&building=w248257650&floor=1&lang=zh) · [Brighton Falmer Library](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=inside&building=w154044783&floor=LG&lang=zh)
+
+The level selector separates published floor information from mapped room geometry. Floor spacing is illustrative. Switch floors to see selected room numbers or uses from the [Sussex floor index](https://www.sussex.ac.uk/studentsystems/plans/roomplan.php), [Sussex Library directory](https://www.sussex.ac.uk/library/using-the-library/floorplans/), [Sussex Library access guide](https://www.sussex.ac.uk/library/using-the-library/accessibility) and [Brighton tour](https://university-of-brighton.foleon.com/digital/self-guided-campus-tour-falmer/falmer-library). The website reproduces no plan artwork.
+
+在「室内 → 查看校方资料中的楼层」中可切换楼层查看选录的房号或用途。分层图采用建筑外轮廓，层间距为显示示意。资料未确认房间位置时，不添加房间边界、门或导航连接。
 
 ## Street imagery · 街景来源
 
