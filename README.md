@@ -1,12 +1,49 @@
 # CampusVerse
 
-**[Explore in 3D](https://suiuko.github.io/CampusVerse_web/)** · [University of Sussex](https://suiuko.github.io/CampusVerse_web/?campus=sussex) · [Brighton Falmer](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer) · [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) · [中文版](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh) · [中文介绍](#中文介绍)
+**[Open the map](https://suiuko.github.io/CampusVerse_web/?lang=en)** · [中文版](https://suiuko.github.io/CampusVerse_web/?lang=zh) · [University of Sussex](https://suiuko.github.io/CampusVerse_web/?campus=sussex) · [Brighton Falmer](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer)
 
-[![The University of Sussex in the interactive CampusVerse explorer. Open the live map.](./preview.jpg)](https://suiuko.github.io/CampusVerse_web/)
+Explore two neighbouring campuses in Falmer, England. Drive along the main road, look inside mapped buildings and see where a robot might get stuck. The research question is simple. **With limited time on site, which places are worth measuring again?**
 
-CampusVerse is a browser-based research demonstrator for outdoor robot navigation and selective 3D reconstruction. Explore two neighbouring campuses in Falmer, England, see where a route may fail, and inspect which missing measurements would help test it.
+[![Aerial view of CampusVerse. Open the interactive map.](./preview.jpg)](https://suiuko.github.io/CampusVerse_web/)
 
-The **mini map** in the upper left shows your position in Walk mode and the camera focus in Explore. North stays up. The arrow tracks heading and the blue line follows the planned route. Tap the map for a campus overview or press the minus button to fold it.
+## Two maps
+
+| View | Try it |
+| --- | --- |
+| **[Main map](https://suiuko.github.io/CampusVerse_web/?lang=en)** | Search for a building, walk, drive a robot, open a floor plan or compare outdoor routes. The mini map shows the camera focus or your simulated position. |
+| **[Detailed map](https://suiuko.github.io/CampusVerse_web/?lang=en&mode=detail&spot=r5650417)** | Drag through selected pre-rendered 3D Gaussian Splatting views at Falmer House, Chichester II and Pevensey I. Select A27 for opt-in street imagery near either campus. The public view covers individual sites. |
+
+### Try a 60-second visit
+
+1. **[Drive under the Sussex arch](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=drive&driver=ackermann&lang=en)** or [start in Brighton](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=drive&lang=en). Hold **W / S** to move, **A / D** to steer, or use the arrow keys. Press **V** to switch, **Space** to brake, **R** to reset and **Esc** to exit. On a phone use the stick and drag to look around.
+2. **[Visit Fulton](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=w103649001&mode=inside&floor=1&lang=en)**. Choose **112**, then **Walk inside**. The mini map follows you. Green dots mark mapped doors. Five Sussex buildings have partial indoor maps over eight levels in total. Other enclosed buildings offer footprint previews only.
+3. **[Replay a simulated drive](https://suiuko.github.io/CampusVerse_web/lab.html?tab=drives&lang=en)**. A and B mark the endpoints. The dashed blue line is the plan. The green line is the simulated drive. Orange marks a stop short of the goal. Open the top-right menu for experiments, the Field Atlas and the robot studio.
+
+Differential drive can turn in place. Ackermann steering needs motion. The biped illustrates walking. Road driving uses browser kinematics. Obstacles, door widths and grades are incomplete or approximate. Do not rely on this demo for physical access, accessibility decisions or robot operation. Measurements, imagery, simulated outcomes and proposed field checks have different sources.
+
+## 中文快速上手
+
+两校共用一套界面。左上角切换校区，顶部只分两种地图。我们希望用有限的现场时间，找出最值得再测、最可能改变机器人路线的地点。
+
+| 地图 | 可以做什么 |
+| --- | --- |
+| [主地图](https://suiuko.github.io/CampusVerse_web/?lang=zh) | 用风格化校园找楼、步行、驾驶、看室内和规划路线。小地图跟随当前位置或镜头焦点。 |
+| [精细地图](https://suiuko.github.io/CampusVerse_web/?mode=detail&spot=r5650417&lang=zh) | 查看 Falmer House、Chichester II、Pevensey I 三处局部 3DGS 预渲染机位，或按需打开 A27 道路街景。公网暂未覆盖全校园实景。 |
+
+- **[开车穿过 Sussex 拱门](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=drive&driver=ackermann&lang=zh)** 或 [从 Brighton 出发](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=drive&lang=zh)。点「机器人」选车，用 **W/S** 前后、**A/D** 转向，也可以用方向键。**V** 换车，**空格**刹车，**R** 复位，**Esc** 退出。手机用摇杆，拖动画面转动镜头。
+- **[进 Fulton 找 112 室](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=w103649001&mode=inside&floor=1&lang=zh)**。选房间后点「进入室内」。小图跟随位置，绿点表示地图中标注的门。Sussex 5 栋楼合计 8 层有局部室内资料，其余封闭建筑仅能按外轮廓预览。方括号是列表索引。
+- **[看一次仿真行驶](https://suiuko.github.io/CampusVerse_web/lab.html?tab=drives&lang=zh)**。选任务，按播放。A、B 是起终点，蓝色虚线是规划，绿色实线是模拟行驶，橙色标记表示未到终点。右上角菜单集中放置实验、补测地图和机器人工作室。
+
+差速车可原地转向，Ackermann 需行进中转弯，双足只作步态示意。驾驶属于浏览器运动学仿真。障碍、门宽和坡度可能缺失或取近似值。请勿直接用作实地通行、无障碍判定或真机控制依据。历史影像、仿真结果和待采集点分别标注。
+
+## Street imagery · 街景来源
+
+[A27 sequence](https://api.panoramax.xyz/api/collections/e3e96a97-bcdc-4922-b789-c585c6d3d56a) by PanierAvide, 20 December 2024, via [Panoramax](https://panoramax.openstreetmap.fr/), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Public positions are projected into the campus map. The browser requests photographs directly from Panoramax only after you choose to load them. The sequence follows the road and GPS positions are approximate.
+
+街景由 PanierAvide 于 2024 年 12 月 20 日拍摄。网站把公开机位坐标投影到校园底图。点击加载才会从 Panoramax 请求照片。机位沿 A27 分布，定位存在误差，无法据此确认建筑内部或道路净宽。
+
+<details>
+<summary>More ways to explore · Missions, sensors and field work</summary>
 
 ## Choose a language
 
@@ -247,7 +284,10 @@ The [Research Lab](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 
 - **Recorded observations** — The Falmer House pilot compares renders with withheld images from 24 and 21 April 2026. Only derived crops and summary scores are shown. Distances to mapped walls include coverage effects. A candidate calibration reduced the median image gap at the gate but increased it at a second location on both days. The original mount was retained. Surveyed control accuracy remains unverified.
 - **Simulation** — Budget comparisons and MuJoCo runs are computational experiments. The route checks and proposed visits do not establish real-world accessibility or robot performance. No real robot outcomes are claimed.
 
-## 中文介绍
+</details>
+
+<details>
+<summary>中文详细指南 · 仿真任务、传感器与现场采集</summary>
 
 ### 多智能体任务控制台
 
@@ -396,6 +436,8 @@ Fulton 仅有 G、1、2 三层的局部轮廓。[无障碍指南](https://www.ac
 打开 [Pevensey I 连廊预览](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=r7700982&reverse=1&detail=1)，在「Original」和「3DGS preview」之间切换。预览只替换连廊北侧上方的局部窗带外观。跨日逐视角渲染有小幅提升，压缩成单张网页贴图后收益消失，所以默认场景保留原样。咖啡馆跨日效果退步，没有替换。网页仅提供离线渲染结果。
 
 [立面研究页](https://suiuko.github.io/CampusVerse_web/lab.html?tab=pilot) 可按日期和视角对比照片贴图与 3D 高斯泼溅渲染，查看三种无标定板方法的复核结果。历史传感器记录用于离线分析。建筑细节和拱门轮廓含示意建模，导航实验为仿真，独立控制点测量和真实机器人对照验证仍待开展。现场记录由浏览器本地保存，请自行导出备份。
+
+</details>
 
 ## Credits and distribution
 

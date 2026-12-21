@@ -22,9 +22,9 @@
     />
     <link rel="icon" type="image/svg+xml" href="./assets/public-mark-DuikoLV6.svg" />
     <title>CampusVerse · 3D campus explorer</title>
-    <script type="module" crossorigin src="./assets/index-B_gthfn4.js"></script>
+    <script type="module" crossorigin src="./assets/index-BO_Lk5Qc.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="modulepreload" crossorigin href="./assets/language-Da1KOFMQ.js">
+    <link rel="modulepreload" crossorigin href="./assets/language-shb4Zqa8.js">
     <link rel="stylesheet" crossorigin href="./assets/index-I2T1Ycsr.css">
   </head>
   <body>
@@ -44,7 +44,11 @@
         <div id="campuses" class="card menu" hidden></div>
       </div>
       <div class="spacer"></div>
-      <a class="card atlas" id="atlas" hidden><i data-lucide="map"></i>Field Atlas</a>
+      <div class="map-switch card" role="group" aria-label="Map style">
+        <button id="main-map" aria-pressed="true"><i data-lucide="map"></i>Main map</button>
+        <button id="fine-map" aria-pressed="false"><i data-lucide="scan"></i>Detailed map</button>
+      </div>
+      <div class="spacer"></div>
       <div id="searchbox" class="card">
         <i data-lucide="search"></i>
         <input
@@ -68,8 +72,14 @@
       >
         <i data-lucide="moon"></i>
       </button>
-      <button class="card square" id="help" aria-label="Map help" title="Map help">
-        <i data-lucide="circle-help"></i>
+      <button
+        class="card square"
+        id="help"
+        aria-label="Tools and help"
+        title="Tools and help"
+        aria-haspopup="dialog"
+      >
+        <i data-lucide="menu"></i>
       </button>
       <button class="card" id="share" aria-label="Copy share link" title="Copy share link" disabled>
         <i data-lucide="share-2"></i><span>Share</span>
@@ -77,7 +87,8 @@
       <div class="card menu" id="options" hidden>
         <h3>Map layers</h3>
         <div class="walk-links" role="group" aria-label="Street views">
-          <a data-look="steps">Steps ↗</a><a data-look="path">Path ↗</a><a data-look="road">Road ↗</a>
+          <a data-look="steps">Steps ↗</a><a data-look="path">Path ↗</a><a data-look="road">Road ↗</a
+          ><button id="open-street">A27</button>
         </div>
         <label
           ><i data-lucide="tags"></i>Building labels<input type="checkbox" checked value="labels"
@@ -159,14 +170,126 @@
     <nav class="card" aria-label="Map mode">
       <button data-mode="explore" aria-pressed="true"><i data-lucide="compass"></i>Explore</button>
       <button data-mode="walk"><i data-lucide="person-standing"></i>Walk</button>
+      <button data-mode="drive"><i data-lucide="bot"></i>Robot</button>
+      <button data-mode="inside"><i data-lucide="door-open"></i>Indoors</button>
       <button data-mode="route"><i data-lucide="waypoints"></i>Route</button>
       <button data-mode="survey"><i data-lucide="scan-line"></i>Survey</button>
-      <a id="mobile-atlas" aria-label="Field Atlas" hidden><i data-lucide="map"></i>Atlas</a>
-      <a id="studio" href="./world.html" aria-label="Robot studio"
-        ><i data-lucide="door-open"></i>Studio</a
-      >
-      <a id="lab" href="./lab.html" aria-label="Research Lab"><i data-lucide="flask-conical"></i>Lab</a>
     </nav>
+    <div id="rooms"></div>
+    <section id="road-hud" class="card quick" hidden aria-label="Drive a robot">
+      <div class="selector" role="group" aria-label="Robot type">
+        <button data-drive="differential">Differential</button>
+        <button data-drive="ackermann">Ackermann</button>
+        <button data-drive="biped">Biped</button>
+        <button id="respawn" aria-label="Reset on the road" title="Reset on the road">
+          <i data-lucide="rotate-ccw"></i>
+        </button>
+      </div>
+      <div class="readings">
+        <span>Simulation</span><b id="trip"></b><strong id="blocked" role="status" hidden></strong>
+      </div>
+      <small class="key-guide"
+        >W / S move · A / D turn · V switch · Space brake · R reset · Esc exit</small
+      >
+      <small class="touch-guide">Use the stick to drive. Drag to look.</small>
+    </section>
+    <section id="floor-hud" class="card quick" hidden aria-label="Building interior">
+      <div class="floor-line">
+        <b id="floor-title"></b
+        ><button id="leave-room" title="Return outside" aria-label="Return outside">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="floor-line">
+        <select id="floor-name" aria-label="Floor"></select>
+        <select id="room-name" aria-label="Room"></select>
+        <button id="enter-room"><span>Walk inside</span><span>Floor plan</span></button>
+      </div>
+      <small id="room-note"></small>
+    </section>
+    <section id="street" hidden class="card quick">
+      <div id="places" class="selector"></div>
+      <div id="facade-view">
+        <div id="street-frame"></div>
+        <span>Rendered view</span>
+      </div>
+      <div id="photo-view" hidden>
+        <img alt="Street-level view" referrerpolicy="no-referrer" hidden />
+        <button id="photo-load">Load street imagery from Panoramax</button>
+        <a id="photo-source" target="_blank" rel="noreferrer">PanierAvide · Panoramax ↗</a> ·
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer"
+          >CC BY-SA 4.0</a
+        >
+      </div>
+      <div id="street-range">
+        <button id="prev" aria-label="Previous view">‹</button
+        ><input type="range" min="0" value="0" id="street-index" aria-label="Viewpoint" /><button
+          id="next"
+          aria-label="Next view"
+        >
+          ›</button
+        ><output id="street-count"></output>
+      </div>
+      <small id="street-desc"></small>
+      <a id="street-open" class="primary"></a>
+    </section>
+    <dialog id="workbench" class="card">
+      <div class="floor-line">
+        <h2>Tools and help</h2>
+        <button id="close-tools" aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <p>Main map shows the campuses. Detailed map opens reconstructed views and street imagery.</p>
+      <section id="tool-cards">
+        <a id="studio" href="./world.html"
+          ><i data-lucide="bot"></i
+          ><span
+            ><b>Robot studio</b
+            ><small>Import a URDF, set sensors and record simulated motion.</small></span
+          ></a
+        >
+        <a id="atlas" hidden
+          ><i data-lucide="map"></i
+          ><span
+            ><b>Field Atlas</b><small>Which measurements could change a planned route?</small></span
+          ></a
+        >
+        <a id="mobile-atlas" hidden
+          ><i data-lucide="map"></i
+          ><span
+            ><b>Field Atlas</b><small>Which measurements could change a planned route?</small></span
+          ></a
+        >
+        <a id="lab" href="./lab.html"
+          ><i data-lucide="flask-conical"></i
+          ><span
+            ><b>Compare experiments</b
+            ><small>Change the budget and compare simulated navigation outcomes.</small></span
+          ></a
+        >
+        <a id="replay-link" href="./lab.html?tab=drives"
+          ><i data-lucide="route"></i
+          ><span
+            ><b>Replay a simulated drive</b
+            ><small>Follow a robot from start to stop and see what blocked it.</small></span
+          ></a
+        >
+      </section>
+      <details>
+        <summary>Controls</summary>
+        <p>
+          Drag to orbit. Right-drag to pan. Scroll to zoom. On touchscreens, drag to pan and pinch or
+          twist with two fingers.
+        </p>
+        <p>
+          Walk with WASD or the touch stick. Drag to look. Use Shift to move faster. Esc returns to
+          Explore.
+        </p>
+        <p>
+          Robot mode uses keyboard kinematics. Ackermann turns while moving. Differential drive can turn
+          on the spot. The biped is a visual avatar.
+        </p>
+      </details>
+    </dialog>
     <div id="toast" role="status" hidden></div>
     <footer>
       <div id="scale"><span></span></div>
