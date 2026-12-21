@@ -6,15 +6,25 @@ Explore two neighbouring campuses in Falmer, England. Drive along the main road,
 
 [![Aerial view of CampusVerse. Open the interactive map.](./preview.jpg)](https://suiuko.github.io/CampusVerse_web/)
 
-## Walk from the path into a building
+## Walk from the main road to Fulton 112
+
+**[Take the stairs](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=en&mode=walk&building=w103649001&entry=stairs)** · **[Ride the lift](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=en&mode=walk&building=w103649001&entry=lift)**
+
+These links start a first-person walk on the same campus road. Follow the footway into the lobby, climb the two flights or ride the moving cabin and walk through the door of room 112. The floor indicator and mini map follow you. No level selection is needed. Use the speed control, pause and resume, or take over with WASD or the touch stick. At the classroom, **Walk out** takes you back to the entrance path.
+
+The walk uses partial OpenStreetMap interiors. The [Sussex floor index](https://www.sussex.ac.uk/studentsystems/plans/roomplan.php) lists G, 1 and 2 for Fulton. Doorways, stair geometry, cabin motion, 3.05 m spacing and furniture are simulated. The separate robot demonstration below retains its own assumptions. Please use official campus guidance for an actual visit.
+
+## Look inside other buildings
 
 [Open Fulton on the main map](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=en&building=w103649001) · [Walk straight in](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=en&mode=walk&building=w103649001&entry=n9469334108) · [Choose a Chichester I entrance](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=en&building=r9969122)
 
 Select a building to see a cutaway in its campus setting. Use **G**, **1** or **2** where available, select a room number to highlight it or choose **Show exterior**. A green entrance pin starts a guided walk from the path. Use **WASD** or the touch stick to take over. The mini map changes at the doorway. Follow the green exit or press **Walk out**.
 
-Six outdoor paths connect to partial ground floor plans at Sussex across Fulton Building, Chichester I, Ashdown house and Asa Briggs Lecture Theatres. Door sizes and landings are simulated. Floor plans may be incomplete. At Brighton Falmer and other sites without a linked entrance, you can inspect the available outline or plan. Upper floors are separate views. Please use official campus directions for an actual visit.
+Six mapped path connections serve four Sussex buildings with partial interiors. Fulton and [Ashdown house](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=en&mode=walk&building=w123202014&entry=n9464268720) have simulated stairs. Chichester I and Asa Briggs Lecture Theatres have ground-floor visits.
 
-## Main road to Fulton 112
+For the remaining 270 enclosed map entries, the amber button opens an **illustrative interior**. Try [Falmer Library](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&lang=en&mode=walk&building=w154044783&entry=sketch) and choose **Walk upstairs**. These sample spaces use the exterior footprint. Their entrances, storeys and rooms are invented for exploration. They supply no evidence of real public access or robot routes. Some entries share a shell. Four open structures are excluded.
+
+## Robot simulation to Fulton 112
 
 **[Start the autonomous simulation](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=delivery&lang=en)** or choose **Robot → Auto → Fulton 112** at Sussex. The differential robot plans a route on the campus roads, turns onto the entrance footway, crosses the lobby and takes the lift to the first floor. It stops inside room 112. Pause, change speed or switch between follow, onboard and plan views. Set **Lift off** to restart with an outage. The robot must then stop downstairs.
 
@@ -37,11 +47,19 @@ Differential drive can turn in place. Ackermann steering needs motion. The biped
 
 ## 中文快速上手
 
+**[从主路走楼梯到 112 室](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&mode=walk&building=w103649001&entry=stairs)** · **[从主路乘电梯到 112 室](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&mode=walk&building=w103649001&entry=lift)**
+
+两条路线从同一位置出发。沿步道进 Fulton 门厅，经过两段楼梯和转角平台，或进入电梯轿厢。到一层后沿走廊进入 112 室。左上角的小地图和楼层标记自动跟随，全程无需手动切层。可调速、暂停、继续或接管。到教室后点「走出去」返回入口外。
+
+Fulton 漫游复用 OpenStreetMap 的局部室内几何。[校方楼层索引](https://www.sussex.ac.uk/studentsystems/plans/roomplan.php)列出 G、1、2 层，图示不按比例绘制。门洞、楼梯、电梯运动、3.05 米层高和家具均为模拟。下方的机器人演示保留其独立参数。
+
 [点开 Fulton 透视](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&building=w103649001) · [从步道走进门厅](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&mode=walk&building=w103649001&entry=n9469334108) · [试试 Chichester I 的三个入口](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&building=r9969122)
 
 主地图上点建筑可透视楼层，点房号会高亮对应房间。点绿色入口，镜头会从室外走进首层。按 **WASD** 或推手机摇杆可随时接管。进门后左上角换成室内小地图，跟随绿色出口或点「走出去」可返回步道。
 
-Sussex 的 Fulton Building、Chichester I、Ashdown house 和 Asa Briggs Lecture Theatres 共开放 6 个模拟入口。室内图仍有缺失，门宽、门高和门前地形为模拟值，楼上需切换楼层查看。Brighton Falmer 等缺少步道与门厅连接的位置仅展示有依据的轮廓、楼层索引或局部平面。现场通行请以校方指引为准。
+Sussex 的 Fulton、[Ashdown house](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&mode=walk&building=w123202014&entry=n9464268720)、Chichester I 和 Asa Briggs Lecture Theatres 共接入 6 处步道门点。前两栋可走模拟楼梯，后两栋开放首层漫游。
+
+两校另有 270 个封闭条目可从琥珀色按钮「进入模拟室内」。例如[打开 Brighton Falmer 图书馆](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&lang=zh&mode=walk&building=w154044783&entry=sketch)，进门后点「上楼」。这些入口、房间和楼层根据外轮廓生成，不代表实际布局，也不参与机器人规划。部分条目共用轮廓，另有 4 个开放构筑物。现场通行请以校方指引为准。
 
 **[从校园主路自主导航到 Fulton 112 室](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=delivery&lang=zh)**，也可以在 Sussex 点「机器人 → 自动前往 112 室」。这段差速车仿真从指定主路出发，沿校园道路寻路，经步道、大堂和电梯抵达一楼教室。可以暂停、调速、切换跟随、车载和俯视。点「电梯正常」可切换到停梯情景并重新出发，机器人会停在首层。门洞、电梯对位、层高和家具含建模假设，请勿用作实地通行依据。
 

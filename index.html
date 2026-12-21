@@ -22,9 +22,9 @@
     />
     <link rel="icon" type="image/svg+xml" href="./assets/public-mark-DuikoLV6.svg" />
     <title>CampusVerse · 3D campus explorer</title>
-    <script type="module" crossorigin src="./assets/index-BajDXkXF.js"></script>
+    <script type="module" crossorigin src="./assets/index-n3sZvvec.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="modulepreload" crossorigin href="./assets/language-DFUqDmQZ.js">
+    <link rel="modulepreload" crossorigin href="./assets/language-BgU-sucF.js">
     <link rel="stylesheet" crossorigin href="./assets/index-I2T1Ycsr.css">
   </head>
   <body>
@@ -145,7 +145,20 @@
         <span id="passage-zone" role="status"></span>
         <small id="passage-hint"></small>
       </div>
-      <button id="through"></button>
+      <div class="walk-ops">
+        <output id="walk-progress" hidden></output>
+        <div><button id="pace" hidden></button><button id="through"></button></div>
+      </div>
+      <div id="lift-buttons" hidden>
+        <small>Ride to</small><button data-to="0">G</button><button data-to="1">1</button
+        ><button data-to="2">2</button>
+      </div>
+      <div id="stair-buttons" hidden>
+        <button data-stair="up">Walk upstairs</button><button data-stair="down">Walk downstairs</button>
+      </div>
+      <div id="route-buttons" hidden>
+        <button data-via="stairs">112 · Stairs</button><button data-via="lift">112 · Lift</button>
+      </div>
     </section>
     <div id="walkinfo" class="card" hidden>
       <i data-lucide="move"></i><span>WASD to move · Drag to look · Esc to exit</span>
