@@ -22,9 +22,9 @@
     />
     <link rel="icon" type="image/svg+xml" href="./assets/public-mark-DuikoLV6.svg" />
     <title>CampusVerse · 3D campus explorer</title>
-    <script type="module" crossorigin src="./assets/index-FxeispHb.js"></script>
+    <script type="module" crossorigin src="./assets/index-BajDXkXF.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="modulepreload" crossorigin href="./assets/language-Jk3F1O0J.js">
+    <link rel="modulepreload" crossorigin href="./assets/language-DFUqDmQZ.js">
     <link rel="stylesheet" crossorigin href="./assets/index-I2T1Ycsr.css">
   </head>
   <body>
@@ -56,6 +56,7 @@
           aria-label="Search buildings"
           autocomplete="off"
           id="search"
+          disabled
         />
         <kbd>/</kbd>
         <div class="card menu" id="matches" hidden></div>
@@ -138,6 +139,14 @@
       <button id="hide-map"><i data-lucide="minus"></i><i data-lucide="map"></i></button>
     </section>
     <aside id="panel" class="card" hidden></aside>
+    <section id="passage-hud" class="card" hidden>
+      <div>
+        <strong id="passage-name"></strong>
+        <span id="passage-zone" role="status"></span>
+        <small id="passage-hint"></small>
+      </div>
+      <button id="through"></button>
+    </section>
     <div id="walkinfo" class="card" hidden>
       <i data-lucide="move"></i><span>WASD to move · Drag to look · Esc to exit</span>
     </div>
@@ -307,6 +316,10 @@
         <p>
           Walk with WASD or the touch stick. Drag to look. Use Shift to move faster. Esc returns to
           Explore.
+        </p>
+        <p>
+          Select a building for a cutaway. At a green door, choose Walk in or use the stick. The green
+          exit on the floor map points to the way out.
         </p>
         <p>
           Robot mode uses keyboard kinematics. Ackermann turns while moving. Differential drive can turn
