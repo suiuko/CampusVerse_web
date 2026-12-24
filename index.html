@@ -22,9 +22,9 @@
     />
     <link rel="icon" type="image/svg+xml" href="./assets/public-mark-DuikoLV6.svg" />
     <title>CampusVerse · 3D campus explorer</title>
-    <script type="module" crossorigin src="./assets/index-Tzgob6Wv.js"></script>
+    <script type="module" crossorigin src="./assets/index-CeB_aTac.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="modulepreload" crossorigin href="./assets/language-BQM1xV8O.js">
+    <link rel="modulepreload" crossorigin href="./assets/language-Ckfn9euV.js">
     <link rel="stylesheet" crossorigin href="./assets/index-C2kU2GBp.css">
   </head>
   <body>
@@ -222,12 +222,27 @@
           <span>Slope</span> <output id="grade" aria-label="Pitch / roll"></output></button
         ><span>Simulation</span><b id="trip"></b><strong id="blocked" role="status" hidden></strong>
         <button id="go-cross"><i data-lucide="person-standing"></i>Traffic</button>
+        <button id="go-link" hidden>Campus convoy</button>
         <button id="go112" hidden>Auto → Fulton 112</button>
       </div>
       <small class="key-guide"
         >W / S move · A / D turn · V switch · Space brake · R reset · Esc exit</small
       >
       <small class="touch-guide">Use the stick to drive. Drag to look.</small>
+    </section>
+    <section class="card" id="link-panel" hidden aria-label="Campus convoy">
+      <div class="link-heading"><strong>Fulton → Chichester</strong>
+        <button id="link-exit" aria-label="Exit convoy">×</button></div>
+      <div class="link-note">Four robots · Kinematic simulation</div>
+      <div class="link-stops" role="group" aria-label="Jump to a landmark">
+        <button data-link="fulton">Fulton</button><button data-link="road">Main road</button><button data-link="gate">Chichester</button>
+      </div>
+      <div class="link-info"><strong id="link-state"></strong><output id="link-metres"></output></div>
+      <input type="range" id="link-track" aria-label="Route progress" step="0.01" />
+      <div class="link-actions"><button id="link-play">Pause</button>
+        <select id="link-driver" aria-label="Follow robot"><option value="quadruped">Go2</option><option value="biped">G1</option><option value="ackermann">LIMO</option><option value="differential">Burger</option></select>
+        <button id="link-view">Wide view</button><button id="link-speed">16×</button>
+      </div>
     </section>
     <section class="card" id="encounter" hidden aria-label="Crosswalk simulation">
      <div class="cr-title">

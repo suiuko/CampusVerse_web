@@ -6,6 +6,14 @@ Explore two neighbouring campuses in Falmer, England. Drive along the main road,
 
 [![Aerial view of CampusVerse. Open the interactive map.](./preview.jpg)](https://suiuko.github.io/CampusVerse_web/)
 
+## Follow four robots across Sussex
+
+[Start at Fulton](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=convoy&driver=differential&stop=fulton&lang=en) · [Watch G1 enter Chichester](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=convoy&driver=biped&stop=gate&lang=en) · [中文版 · 四机编队](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=convoy&driver=biped&stop=gate&lang=zh)
+
+Open **Robot → Campus convoy**. Switch between Go2, G1, AgileX LIMO and TurtleBot3 Burger as the group follows North–South Road and passes under Chichester. Pause at a crossing, drag the timeline or jump to a landmark. The browser animates a scripted formation on the public map. Its timing and pedestrians are illustrative. The separate Isaac Sim runs stay offline. This demo gives no field measurements or clearance guarantees.
+
+选择 Sussex 校区的「机器人 → 校园编队」，沿主路从 Fulton 前往 Chichester。可随时切换跟随对象、拖动进度、在三个地标之间跳转。网页按公开路网演示编队与行人让行，动作和速度均为示意。Isaac Sim 物理实验仅在本地运行，网页不代表实测通行能力。
+
 ## Ground and buildings
 
 [Sussex steps](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&ground=steps&flight=w977065828&lang=en) · [Brighton path](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=walk&ground=path&lang=en) · [Classic map](https://suiuko.github.io/CampusVerse_web/?campus=sussex&style=classic&lang=en)
