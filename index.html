@@ -22,9 +22,9 @@
     />
     <link rel="icon" type="image/svg+xml" href="./assets/public-mark-DuikoLV6.svg" />
     <title>CampusVerse · 3D campus explorer</title>
-    <script type="module" crossorigin src="./assets/index-Dfg25GM7.js"></script>
+    <script type="module" crossorigin src="./assets/index-DjyAhZYW.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="modulepreload" crossorigin href="./assets/language-C1pztEV1.js">
+    <link rel="modulepreload" crossorigin href="./assets/language-Mp9gwTVq.js">
     <link rel="stylesheet" crossorigin href="./assets/index-I2T1Ycsr.css">
   </head>
   <body>
@@ -217,7 +217,7 @@
         ><button id="slope" aria-pressed="false" title="Start on a simulated slope">
           <span>Slope</span> <output id="grade" aria-label="Pitch / roll"></output></button
         ><span>Simulation</span><b id="trip"></b><strong id="blocked" role="status" hidden></strong>
-        <button id="go-cross"><i data-lucide="person-standing"></i>Crosswalk</button>
+        <button id="go-cross"><i data-lucide="person-standing"></i>Traffic</button>
         <button id="go112" hidden>Auto → Fulton 112</button>
       </div>
       <small class="key-guide"
@@ -227,7 +227,8 @@
     </section>
     <section class="card" id="encounter" hidden aria-label="Crosswalk simulation">
      <div class="cr-title">
-      <strong>Crosswalk</strong><span>SIM</span>
+      <strong id="cr-title">Crosswalk</strong><span>SIM</span>
+      <button id="cr-route"></button>
       <button id="cr-log" title="Export a local simulation log">JSON ↓</button>
       <button id="cr-exit" aria-label="Exit crossing">×</button>
      </div>
@@ -239,6 +240,7 @@
        <option value="quadruped">Unitree Go2</option>
       </select>
       <select id="cr-scene" aria-label="Crossing scenario">
+       <option value="traffic">Traffic · 18 m</option>
        <option value="blind">Blind corner</option>
        <option value="open">Open view</option>
        <option value="stay">Pedestrian stops</option>

@@ -43,11 +43,19 @@ Across 278 map entries, 274 have a walking preview. Of these, 270 use illustrati
 
 Use the model buttons, WASD or the touch stick. For joint inspection, open [Robot Studio](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&lang=en) and choose **Robot → Manufacturer URDF**. The viewer uses simplified display meshes and joint transforms from [Unitree](https://github.com/unitreerobotics/unitree_ros), [AgileX](https://github.com/agilexrobotics/limo_ros) and [ROBOTIS](https://github.com/ROBOTIS-GIT/turtlebot3). [Credits and modifications](./licenses.txt) list the revisions. Leg motion is illustrative. Studio poses use the selected lab controller. The main map uses directional collision envelopes derived from the manufacturer descriptions. Its grade and grip limits are simulation settings. These are simulation previews only.
 
+## Three crossings in one run
+
+[Sussex · LIMO](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=crossing&driver=ackermann&scene=traffic&assist=1&lang=en) · [Brighton · G1](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=crossing&driver=biped&scene=traffic&assist=1&lang=en)
+
+Follow a robot for 18 m. Watch pedestrians step out from behind signs as cars approach in the next lane. Change the camera to **Onboard** to see what is hidden, or **Top view** to compare it with the delayed scan. You can pause, add a walker, replay and save the run with **JSON ↓**. The export keeps delayed observations separate from simulated actor positions. Choose **One crossing** for a shorter scenario.
+
+This is a browser kinematics demo on mapped streets. Traffic, signs, crossings and sensors are simulated. The cars stay in the adjacent lane. The scene does not contain recorded imagery or LiDAR. Do not use it to plan a real crossing.
+
 ## Crossing a campus road
 
 [Sussex · LIMO](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=crossing&driver=ackermann&scene=blind&assist=1&lang=en) · [Brighton · Go2](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=crossing&driver=quadruped&scene=blind&assist=1&lang=en)
 
-Choose **Robot → Crosswalk** and try the same crossing with and without a roadside sensor. Switch between four robots or change the view. The scan shows delayed synthetic rays. The two controls change together when you switch on roadside sensing. The robot requests a short occupancy check and waits for the result.
+Choose **Robot → Traffic** and try the same crossing with and without a roadside sensor. Switch between four robots or change the view. The scan shows delayed synthetic rays. The two controls change together when you switch on roadside sensing. The robot requests a short occupancy check and waits for the result.
 
 - Pause near the start and add a pedestrian. Replay or switch the roadside sensor to keep the same event time. Reset clears the extra pedestrian.
 - Switch between follow, onboard and overhead views. Use **JSON ↓** to save the session locally. The share link restores the campus, robot, scene and sensor setting. It leaves out your manual intervention.
@@ -118,9 +126,13 @@ Fulton 漫游复用 OpenStreetMap 的局部室内几何。[校方楼层索引](h
 
 在 Sussex 选择「机器人 → 自动前往 112 室」，可选车型、拖动进度条、暂停、调速或切换视角。模拟台阶每级约 16.9 厘米。G1 假设可跨 18 厘米，Go2 采用 15 厘米，后者和两款车选择电梯。LIMO 倒车出梯。点「电梯正常」模拟停梯，无法使用楼梯的机器人将停在首层。
 
+**连续通行**　[Sussex · LIMO](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=crossing&driver=ackermann&scene=traffic&assist=1&lang=zh) · [Brighton · G1](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=crossing&driver=biped&scene=traffic&assist=1&lang=zh)
+
+18 米内有三个模拟路口，邻车道有来车。切换第一人称和俯视，观察标牌后的行人何时出现在延迟扫描中。可以添加行人、暂停、回放，用「JSON ↓」在设备上保存观测、控制和分开标记的仿真真值。选择「单路口」返回短场景。网页使用运动学仿真，车辆不驶入机器人车道。现场影像和激光点云仅作本地研究，网页不提供真实道路通行指引。
+
 **行人横穿仿真**　[Sussex · LIMO](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=crossing&driver=ackermann&scene=blind&assist=1&lang=zh) · [Brighton · Go2](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=crossing&driver=quadruped&scene=blind&assist=1&lang=zh)
 
-选择「机器人 → 行人横穿」，可切换四种机器人和三种视角。起步时暂停并添加行人，再切换路侧感知或回放，行人会在相同仿真时刻加入。重置可清除额外行人。扫描线表示有延迟的模拟观测。开启路侧感知也会触发短暂停车。用「JSON ↓」把本次记录保存到设备。分享链接保留场景和感知设置，手动添加的行人仅留在本次会话中。
+选择「机器人 → 混合交通」，可切换四种机器人和三种视角。起步时暂停并添加行人，再切换路侧感知或回放，行人会在相同仿真时刻加入。重置可清除额外行人。扫描线表示有延迟的模拟观测。开启路侧感知也会触发短暂停车。用「JSON ↓」把本次记录保存到设备。分享链接保留场景和感知设置，手动添加的行人仅留在本次会话中。
 
 道路位置来自地图。斑马线、花箱、传感器和行人均为模拟。浏览器运行简化运动学，不能据此判断现场设施或真机安全性。
 
