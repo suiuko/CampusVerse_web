@@ -22,9 +22,9 @@
     />
     <link rel="icon" type="image/svg+xml" href="./assets/public-mark-DuikoLV6.svg" />
     <title>CampusVerse · 3D campus explorer</title>
-    <script type="module" crossorigin src="./assets/index-CGLdlJ2Y.js"></script>
+    <script type="module" crossorigin src="./assets/index-Dfg25GM7.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="modulepreload" crossorigin href="./assets/language-BfT04JEl.js">
+    <link rel="modulepreload" crossorigin href="./assets/language-C1pztEV1.js">
     <link rel="stylesheet" crossorigin href="./assets/index-I2T1Ycsr.css">
   </head>
   <body>
@@ -217,12 +217,49 @@
         ><button id="slope" aria-pressed="false" title="Start on a simulated slope">
           <span>Slope</span> <output id="grade" aria-label="Pitch / roll"></output></button
         ><span>Simulation</span><b id="trip"></b><strong id="blocked" role="status" hidden></strong>
+        <button id="go-cross"><i data-lucide="person-standing"></i>Crosswalk</button>
         <button id="go112" hidden>Auto → Fulton 112</button>
       </div>
       <small class="key-guide"
         >W / S move · A / D turn · V switch · Space brake · R reset · Esc exit</small
       >
       <small class="touch-guide">Use the stick to drive. Drag to look.</small>
+    </section>
+    <section class="card" id="encounter" hidden aria-label="Crosswalk simulation">
+     <div class="cr-title">
+      <strong>Crosswalk</strong><span>SIM</span>
+      <button id="cr-log" title="Export a local simulation log">JSON ↓</button>
+      <button id="cr-exit" aria-label="Exit crossing">×</button>
+     </div>
+     <div class="cr-pair">
+      <select id="cr-driver" aria-label="Robot type">
+       <option value="ackermann">AgileX LIMO</option>
+       <option value="differential">TurtleBot3 Burger</option>
+       <option value="biped">Unitree G1</option>
+       <option value="quadruped">Unitree Go2</option>
+      </select>
+      <select id="cr-scene" aria-label="Crossing scenario">
+       <option value="blind">Blind corner</option>
+       <option value="open">Open view</option>
+       <option value="stay">Pedestrian stops</option>
+       <option value="quiet">Empty street</option>
+      </select>
+     </div>
+     <div class="cr-read"><b id="cr-phase" role="status"></b><output id="cr-speed"></output></div>
+     <div class="cr-road"><div></div></div>
+     <div class="cr-read cr-meta"><output id="cr-observe"></output><output id="cr-time"></output></div>
+     <div class="cr-pair">
+      <button aria-pressed="true" id="cr-assist" title="Switch roadside sensing and restart">Roadside sensor</button>
+      <button id="cr-person">+ Pedestrian</button>
+     </div>
+     <div class="cr-controls">
+      <button id="cr-play"></button>
+      <button id="cr-reset" aria-label="Restart crossing"><i data-lucide="rotate-ccw"></i></button>
+      <button id="cr-rate" aria-label="Playback speed">1×</button>
+      <button id="cr-rays" aria-pressed="true">Scan</button>
+      <button id="cr-camera" aria-label="Change camera">Follow</button>
+     </div>
+     <small>Simulated actors · Kinematics · 200 ms sensing delay</small>
     </section>
     <section id="delivery" class="card" hidden aria-label="Fulton delivery">
       <div class="spread">

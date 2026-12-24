@@ -43,6 +43,17 @@ Across 278 map entries, 274 have a walking preview. Of these, 270 use illustrati
 
 Use the model buttons, WASD or the touch stick. For joint inspection, open [Robot Studio](https://suiuko.github.io/CampusVerse_web/world.html?campus=sussex&lang=en) and choose **Robot → Manufacturer URDF**. The viewer uses simplified display meshes and joint transforms from [Unitree](https://github.com/unitreerobotics/unitree_ros), [AgileX](https://github.com/agilexrobotics/limo_ros) and [ROBOTIS](https://github.com/ROBOTIS-GIT/turtlebot3). [Credits and modifications](./licenses.txt) list the revisions. Leg motion is illustrative. Studio poses use the selected lab controller. The main map uses directional collision envelopes derived from the manufacturer descriptions. Its grade and grip limits are simulation settings. These are simulation previews only.
 
+## Crossing a campus road
+
+[Sussex · LIMO](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=crossing&driver=ackermann&scene=blind&assist=1&lang=en) · [Brighton · Go2](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=crossing&driver=quadruped&scene=blind&assist=1&lang=en)
+
+Choose **Robot → Crosswalk** and try the same crossing with and without a roadside sensor. Switch between four robots or change the view. The scan shows delayed synthetic rays. The two controls change together when you switch on roadside sensing. The robot requests a short occupancy check and waits for the result.
+
+- Pause near the start and add a pedestrian. Replay or switch the roadside sensor to keep the same event time. Reset clears the extra pedestrian.
+- Switch between follow, onboard and overhead views. Use **JSON ↓** to save the session locally. The share link restores the campus, robot, scene and sensor setting. It leaves out your manual intervention.
+
+The browser uses simplified kinematics on a mapped road. Markings, the planter, pedestrians and sensors are simulated. No real crossing, incident or hardware capability is established by this demo.
+
 ## Robot simulation to Fulton 112
 
 [Unitree G1](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=delivery&driver=biped&lang=en) · [Unitree Go2](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=delivery&driver=quadruped&lang=en) · [AgileX LIMO](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=delivery&driver=ackermann&lang=en) · [TurtleBot3 Burger](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=delivery&driver=differential&lang=en)
@@ -106,6 +117,12 @@ Fulton 漫游复用 OpenStreetMap 的局部室内几何。[校方楼层索引](h
 **从校园主路自主导航到 Fulton 112 室**　[Unitree G1](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=delivery&driver=biped&lang=zh) · [Unitree Go2](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=delivery&driver=quadruped&lang=zh) · [AgileX LIMO](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=delivery&driver=ackermann&lang=zh) · [TurtleBot3 Burger](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=delivery&driver=differential&lang=zh)
 
 在 Sussex 选择「机器人 → 自动前往 112 室」，可选车型、拖动进度条、暂停、调速或切换视角。模拟台阶每级约 16.9 厘米。G1 假设可跨 18 厘米，Go2 采用 15 厘米，后者和两款车选择电梯。LIMO 倒车出梯。点「电梯正常」模拟停梯，无法使用楼梯的机器人将停在首层。
+
+**行人横穿仿真**　[Sussex · LIMO](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=crossing&driver=ackermann&scene=blind&assist=1&lang=zh) · [Brighton · Go2](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=crossing&driver=quadruped&scene=blind&assist=1&lang=zh)
+
+选择「机器人 → 行人横穿」，可切换四种机器人和三种视角。起步时暂停并添加行人，再切换路侧感知或回放，行人会在相同仿真时刻加入。重置可清除额外行人。扫描线表示有延迟的模拟观测。开启路侧感知也会触发短暂停车。用「JSON ↓」把本次记录保存到设备。分享链接保留场景和感知设置，手动添加的行人仅留在本次会话中。
+
+道路位置来自地图。斑马线、花箱、传感器和行人均为模拟。浏览器运行简化运动学，不能据此判断现场设施或真机安全性。
 
 **坡道体验**　[Sussex](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=drive&driver=biped&slope=1&lang=zh) · [Brighton](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=drive&driver=ackermann&slope=1&lang=zh)。按住 W 或向上推摇杆。点「坡道」切换到主路，↗ 和 ↔ 分别显示模拟纵坡、横坡。陡坡、横坡和地面突变仍可能触发停车。所有结果仅供仿真演示。
 
