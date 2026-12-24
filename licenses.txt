@@ -465,3 +465,14 @@ ROBOTIS-GIT/turtlebot3
    See the License for the specific language governing permissions and
    limitations under the License.
    
+Roof estimates derived from Environment Agency LiDAR Composite DSM 1m
+https://dsp.environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178
+© Environment Agency copyright and/or database right 2022. All rights reserved.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Illustrative materials adapted from Poly Haven (CC0)
+https://polyhaven.com/a/leafy_grass
+https://polyhaven.com/a/asphalt_02
+https://polyhaven.com/a/precast_stone_paving
+https://polyhaven.com/a/brick_wall_001
+https://polyhaven.com/a/brushed_concrete
+https://polyhaven.com/a/concrete_panels

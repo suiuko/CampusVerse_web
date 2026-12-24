@@ -6,6 +6,16 @@ Explore two neighbouring campuses in Falmer, England. Drive along the main road,
 
 [![Aerial view of CampusVerse. Open the interactive map.](./preview.jpg)](https://suiuko.github.io/CampusVerse_web/)
 
+## Ground and buildings
+
+[Sussex steps](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&ground=steps&flight=w977065828&lang=en) · [Brighton path](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=walk&ground=path&lang=en) · [Classic map](https://suiuko.github.io/CampusVerse_web/?campus=sussex&style=classic&lang=en)
+
+Use **Layers → Natural / Classic** to change the main map. Natural adds terrain shading and surface textures. Classic skips those downloads. Select a building, then open **Building details and tools** to check its height source or open nearby Google Street View in a new tab where coverage exists. Street View is external. The viewer neither fetches nor processes Google imagery.
+
+[Environment Agency 1 m surface data](https://dsp.environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178) and ground elevations supply filtered height estimates for 54 Sussex and 36 Brighton footprints. Roof shape, windows, step dimensions and [Poly Haven materials](https://polyhaven.com/license) are illustrative. Dimensions, access and surface conditions need field checks. Routes and robot runs are simulated.
+
+从主地图的“图层”切换自然材质和轻量卡通。选择建筑可查看高度来源，按需在新标签页打开附近的 Google 街景。两校的屋顶估高、台阶尺寸与材质仍需现场核验。机器人演示均为仿真。
+
 ## Walk from the main road to Fulton 112
 
 **[Take the stairs](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=en&mode=walk&building=w103649001&entry=stairs)** · **[Ride the lift](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=en&mode=walk&building=w103649001&entry=lift)**
