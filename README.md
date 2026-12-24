@@ -6,6 +6,14 @@ Explore two neighbouring campuses in Falmer, England. Drive along the main road,
 
 [![Aerial view of CampusVerse. Open the interactive map.](./preview.jpg)](https://suiuko.github.io/CampusVerse_web/)
 
+## Terrain along the route
+
+[Follow G1 on the road](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=convoy&driver=biped&stop=road&lang=en) · [中文版 · 主路纵坡](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=convoy&driver=biped&stop=road&lang=zh)
+
+Move the timeline to see the selected robot on the elevation profile. The percentage estimates height change over four metres along the route. Choose **Fulton 112** to start a separate indoor demo with the same robot. The public map illustrates motion using scripted routes. Its slope estimates and indoor transitions do not establish real-world access.
+
+在编队演示中拖动时间轴，剖面图会标出所选机器人的位置。百分比表示沿路线每 4 米的估计纵坡。点击「Fulton 112」可保留所选机器人并开始独立的室内演示。网页采用运动学仿真，坡度和通行能力均需现场核验。物理仿真和研究数据仅保留在本地。
+
 ## Follow four robots across Sussex
 
 [Start at Fulton](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=convoy&driver=differential&stop=fulton&lang=en) · [Watch G1 enter Chichester](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=convoy&driver=biped&stop=gate&lang=en) · [中文版 · 四机编队](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=convoy&driver=biped&stop=gate&lang=zh)

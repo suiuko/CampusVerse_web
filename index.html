@@ -22,9 +22,9 @@
     />
     <link rel="icon" type="image/svg+xml" href="./assets/public-mark-DuikoLV6.svg" />
     <title>CampusVerse · 3D campus explorer</title>
-    <script type="module" crossorigin src="./assets/index-CeB_aTac.js"></script>
+    <script type="module" crossorigin src="./assets/index-COZMB-Cc.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="modulepreload" crossorigin href="./assets/language-Ckfn9euV.js">
+    <link rel="modulepreload" crossorigin href="./assets/language-C-ryuj9e.js">
     <link rel="stylesheet" crossorigin href="./assets/index-C2kU2GBp.css">
   </head>
   <body>
@@ -238,11 +238,19 @@
         <button data-link="fulton">Fulton</button><button data-link="road">Main road</button><button data-link="gate">Chichester</button>
       </div>
       <div class="link-info"><strong id="link-state"></strong><output id="link-metres"></output></div>
+      <div class="link-profile">
+        <div><span>Terrain estimate · 4 m grade</span><strong id="link-grade"></strong></div>
+        <svg id="link-elevation" viewBox="0 0 300 38" preserveAspectRatio="none" aria-hidden="true">
+          <path id="link-fill" fill="#d7eee9"/><path id="link-stroke" fill="none" stroke="#389783" stroke-width="1.8"/>
+          <g id="link-cursor"><path stroke="#124d6b" stroke-dasharray="2,2" d="M0 -38V38"/><circle fill="#1255d0" stroke="white" stroke-width="1.6" r="4"/></g>
+        </svg>
+      </div>
       <input type="range" id="link-track" aria-label="Route progress" step="0.01" />
       <div class="link-actions"><button id="link-play">Pause</button>
         <select id="link-driver" aria-label="Follow robot"><option value="quadruped">Go2</option><option value="biped">G1</option><option value="ackermann">LIMO</option><option value="differential">Burger</option></select>
         <button id="link-view">Wide view</button><button id="link-speed">16×</button>
       </div>
+      <button id="link-indoor">Start Fulton indoor route → 112</button>
     </section>
     <section class="card" id="encounter" hidden aria-label="Crosswalk simulation">
      <div class="cr-title">
