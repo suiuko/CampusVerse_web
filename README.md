@@ -18,6 +18,13 @@ The [Environment Agency first-return surface](https://environment.data.gov.uk/da
 
 打开「地图图层 → 环境」切换四季、太阳时和天气，分享链接会保留这些设置。室外漫游时可见雨雪。天气、植被种类、立面构件和室内陈设为模拟效果。树冠位置与高度包含公开激光雷达数据推算值，不能用来判断现场通行条件。
 
+## Walk into Chichester Lecture Theatre
+
+[Enter CHI-LT](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=w103304703&entry=sketch&lang=en) · [中文漫游](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=w103304703&entry=sketch&lang=zh)
+
+The hall follows an OpenStreetMap room outline. The [Sussex room directory](https://www.sussex.ac.uk/studentsystems/roompic.php?asset=328) and [campus floor index](https://www.sussex.ac.uk/studentsystems/plans/Pev1.php) identify the lecture theatre. The approach, seating and fittings are simulated. Use the university's own directions when visiting.
+
+
 ## Follow the route to Fulton 112
 
 [Watch the Isaac Sim tour](https://suiuko.github.io/CampusVerse_web/?campus=sussex&show=isaac&lang=en) · [中文导览](https://suiuko.github.io/CampusVerse_web/?campus=sussex&show=isaac&lang=zh) · [Walk through the entrance](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=w103649001&entry=lift&lang=en) · [Try G1 in the browser](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=delivery&driver=biped&lang=en)
