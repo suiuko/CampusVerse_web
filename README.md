@@ -6,6 +6,18 @@ Explore two neighbouring campuses in Falmer, England. Drive along the main road,
 
 [![Aerial view of CampusVerse. Open the interactive map.](./preview.jpg)](https://suiuko.github.io/CampusVerse_web/)
 
+## See the campuses through the seasons
+
+[Spring at Falmer House](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=r5650417&season=spring&hour=9&lang=en) · [Sussex in the rain](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&ground=road&season=autumn&weather=rain&hour=15.5&lang=en) · [Winter at Falmer Library](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=walk&building=w154044783&season=winter&weather=snow&hour=10&lang=en)
+
+Open **Map layers → Environment** to change the season, solar time and weather. Try the same spot at noon and after sunset. Share a link to keep the settings. In **Walk**, precipitation is visible outdoors. Light and shadows use approximate seasonal sun angles. The displayed conditions are simulated.
+
+The [Environment Agency first-return surface](https://environment.data.gov.uk/dataset/df4e3ec3-315e-48aa-aaaf-b5ae74d7b2bb) helps estimate canopy heights and locate possible crowns alongside mapped trees. These are estimates. Window bays, cladding, interiors, furnishings and planting styles are illustrative. A plausible entrance does not establish access.
+
+[中文 · 萨塞克斯秋雨](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&ground=road&season=autumn&weather=rain&hour=15.5&lang=zh) · [中文 · 布莱顿冬雪](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=walk&building=w154044783&season=winter&weather=snow&hour=10&lang=zh)
+
+打开「地图图层 → 环境」切换四季、太阳时和天气，分享链接会保留这些设置。室外漫游时可见雨雪。天气、植被种类、立面构件和室内陈设为模拟效果。树冠位置与高度包含公开激光雷达数据推算值，不能用来判断现场通行条件。
+
 ## Follow the route to Fulton 112
 
 [Watch the Isaac Sim tour](https://suiuko.github.io/CampusVerse_web/?campus=sussex&show=isaac&lang=en) · [中文导览](https://suiuko.github.io/CampusVerse_web/?campus=sussex&show=isaac&lang=zh) · [Walk through the entrance](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=w103649001&entry=lift&lang=en) · [Try G1 in the browser](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=delivery&driver=biped&lang=en)

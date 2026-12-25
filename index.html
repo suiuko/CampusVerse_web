@@ -22,9 +22,9 @@
     />
     <link rel="icon" type="image/svg+xml" href="./assets/public-mark-DuikoLV6.svg" />
     <title>CampusVerse · 3D campus explorer</title>
-    <script type="module" crossorigin src="./assets/index-BfR4vFSP.js"></script>
+    <script type="module" crossorigin src="./assets/index-B85obdcL.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="modulepreload" crossorigin href="./assets/language-BHXoAkMf.js">
+    <link rel="modulepreload" crossorigin href="./assets/language-om37mBUn.js">
     <link rel="stylesheet" crossorigin href="./assets/index-BN4fID22.css">
   </head>
   <body>
@@ -102,6 +102,36 @@
           <a id="natural" href="?style=natural">Natural</a
           ><a id="classic" href="?style=classic">Classic</a>
         </div>
+        <section id="environment" aria-label="Environment">
+          <div class="env-heading">
+            <i data-lucide="sun"></i><span>Environment</span>
+            <output id="solar-time" for="solar-hour">14:00</output>
+            <button id="reset-climate" aria-label="Reset environment" title="Reset environment">
+              <i data-lucide="rotate-ccw"></i>
+            </button>
+          </div>
+          <input
+            type="range"
+            id="solar-hour"
+            min="0"
+            max="23.75"
+            step="0.25"
+            value="14"
+            aria-label="Solar time"
+          />
+          <div role="group" aria-label="Season" class="env-row">
+            <button data-season="spring">Spring</button><button data-season="summer">Summer</button
+            ><button data-season="autumn">Autumn</button><button data-season="winter">Winter</button>
+          </div>
+          <div role="group" aria-label="Weather" class="env-row forecast">
+            <button data-weather="clear"><i data-lucide="sun"></i>Clear</button
+            ><button data-weather="overcast"><i data-lucide="cloud"></i>Cloudy</button
+            ><button data-weather="rain"><i data-lucide="cloud-rain"></i>Rain</button
+            ><button data-weather="fog"><i data-lucide="cloud-fog"></i>Fog</button
+            ><button data-weather="snow"><i data-lucide="snowflake"></i>Snow</button>
+          </div>
+          <small>Simulated solar time and weather. Walk outside to see precipitation.</small>
+        </section>
         <div class="walk-links" role="group" aria-label="Street views">
           <a data-look="steps">Steps ↗</a><a data-look="path">Path ↗</a><a data-look="road">Road ↗</a
           ><button id="open-street">A27</button>
