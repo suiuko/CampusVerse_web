@@ -22,10 +22,10 @@
     />
     <link rel="icon" type="image/svg+xml" href="./assets/public-mark-DuikoLV6.svg" />
     <title>CampusVerse · 3D campus explorer</title>
-    <script type="module" crossorigin src="./assets/index-COZMB-Cc.js"></script>
+    <script type="module" crossorigin src="./assets/index-BfR4vFSP.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="modulepreload" crossorigin href="./assets/language-C-ryuj9e.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-C2kU2GBp.css">
+    <link rel="modulepreload" crossorigin href="./assets/language-BHXoAkMf.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-BN4fID22.css">
   </head>
   <body>
     <main id="view" aria-label="Interactive 3D campus">
@@ -44,9 +44,20 @@
         <div id="campuses" class="card menu" hidden></div>
       </div>
       <div class="spacer"></div>
-      <div class="map-switch card" role="group" aria-label="Map style">
-        <button id="main-map" aria-pressed="true"><i data-lucide="map"></i>Main map</button>
-        <button id="fine-map" aria-pressed="false"><i data-lucide="scan"></i>Detailed map</button>
+      <div class="scene-tools card">
+        <button id="isaac" aria-haspopup="dialog" aria-controls="cinema">
+          <i data-lucide="scan"></i>Isaac Sim
+        </button>
+        <button
+          id="boost"
+          type="button"
+          aria-pressed="false"
+          aria-keyshortcuts="Shift"
+          aria-label="Hold to move twice as fast"
+          title="Hold Shift or press and hold for 2× speed"
+        >
+          <span>Boost</span> <b>2×</b>
+        </button>
       </div>
       <div class="spacer"></div>
       <div id="searchbox" class="card">
@@ -231,64 +242,78 @@
       <small class="touch-guide">Use the stick to drive. Drag to look.</small>
     </section>
     <section class="card" id="link-panel" hidden aria-label="Campus convoy">
-      <div class="link-heading"><strong>Fulton → Chichester</strong>
-        <button id="link-exit" aria-label="Exit convoy">×</button></div>
+      <div class="link-heading">
+        <strong>Fulton → Chichester</strong> <button id="link-exit" aria-label="Exit convoy">×</button>
+      </div>
       <div class="link-note">Four robots · Kinematic simulation</div>
       <div class="link-stops" role="group" aria-label="Jump to a landmark">
-        <button data-link="fulton">Fulton</button><button data-link="road">Main road</button><button data-link="gate">Chichester</button>
+        <button data-link="fulton">Fulton</button><button data-link="road">Main road</button
+        ><button data-link="gate">Chichester</button>
       </div>
       <div class="link-info"><strong id="link-state"></strong><output id="link-metres"></output></div>
       <div class="link-profile">
         <div><span>Terrain estimate · 4 m grade</span><strong id="link-grade"></strong></div>
         <svg id="link-elevation" viewBox="0 0 300 38" preserveAspectRatio="none" aria-hidden="true">
-          <path id="link-fill" fill="#d7eee9"/><path id="link-stroke" fill="none" stroke="#389783" stroke-width="1.8"/>
-          <g id="link-cursor"><path stroke="#124d6b" stroke-dasharray="2,2" d="M0 -38V38"/><circle fill="#1255d0" stroke="white" stroke-width="1.6" r="4"/></g>
+          <path id="link-fill" fill="#d7eee9" />
+          <path id="link-stroke" fill="none" stroke="#389783" stroke-width="1.8" />
+          <g id="link-cursor">
+            <path stroke="#124d6b" stroke-dasharray="2,2" d="M0 -38V38" />
+            <circle fill="#1255d0" stroke="white" stroke-width="1.6" r="4" />
+          </g>
         </svg>
       </div>
       <input type="range" id="link-track" aria-label="Route progress" step="0.01" />
-      <div class="link-actions"><button id="link-play">Pause</button>
-        <select id="link-driver" aria-label="Follow robot"><option value="quadruped">Go2</option><option value="biped">G1</option><option value="ackermann">LIMO</option><option value="differential">Burger</option></select>
+      <div class="link-actions">
+        <button id="link-play">Pause</button>
+        <select id="link-driver" aria-label="Follow robot">
+          <option value="quadruped">Go2</option>
+          <option value="biped">G1</option>
+          <option value="ackermann">LIMO</option>
+          <option value="differential">Burger</option>
+        </select>
         <button id="link-view">Wide view</button><button id="link-speed">16×</button>
       </div>
       <button id="link-indoor">Start Fulton indoor route → 112</button>
     </section>
     <section class="card" id="encounter" hidden aria-label="Crosswalk simulation">
-     <div class="cr-title">
-      <strong id="cr-title">Crosswalk</strong><span>SIM</span>
-      <button id="cr-route"></button>
-      <button id="cr-log" title="Export a local simulation log">JSON ↓</button>
-      <button id="cr-exit" aria-label="Exit crossing">×</button>
-     </div>
-     <div class="cr-pair">
-      <select id="cr-driver" aria-label="Robot type">
-       <option value="ackermann">AgileX LIMO</option>
-       <option value="differential">TurtleBot3 Burger</option>
-       <option value="biped">Unitree G1</option>
-       <option value="quadruped">Unitree Go2</option>
-      </select>
-      <select id="cr-scene" aria-label="Crossing scenario">
-       <option value="traffic">Traffic · 18 m</option>
-       <option value="blind">Blind corner</option>
-       <option value="open">Open view</option>
-       <option value="stay">Pedestrian stops</option>
-       <option value="quiet">Empty street</option>
-      </select>
-     </div>
-     <div class="cr-read"><b id="cr-phase" role="status"></b><output id="cr-speed"></output></div>
-     <div class="cr-road"><div></div></div>
-     <div class="cr-read cr-meta"><output id="cr-observe"></output><output id="cr-time"></output></div>
-     <div class="cr-pair">
-      <button aria-pressed="true" id="cr-assist" title="Switch roadside sensing and restart">Roadside sensor</button>
-      <button id="cr-person">+ Pedestrian</button>
-     </div>
-     <div class="cr-controls">
-      <button id="cr-play"></button>
-      <button id="cr-reset" aria-label="Restart crossing"><i data-lucide="rotate-ccw"></i></button>
-      <button id="cr-rate" aria-label="Playback speed">1×</button>
-      <button id="cr-rays" aria-pressed="true">Scan</button>
-      <button id="cr-camera" aria-label="Change camera">Follow</button>
-     </div>
-     <small>Simulated actors · Kinematics · 200 ms sensing delay</small>
+      <div class="cr-title">
+        <strong id="cr-title">Crosswalk</strong><span>SIM</span>
+        <button id="cr-route"></button>
+        <button id="cr-log" title="Export a local simulation log">JSON ↓</button>
+        <button id="cr-exit" aria-label="Exit crossing">×</button>
+      </div>
+      <div class="cr-pair">
+        <select id="cr-driver" aria-label="Robot type">
+          <option value="ackermann">AgileX LIMO</option>
+          <option value="differential">TurtleBot3 Burger</option>
+          <option value="biped">Unitree G1</option>
+          <option value="quadruped">Unitree Go2</option>
+        </select>
+        <select id="cr-scene" aria-label="Crossing scenario">
+          <option value="traffic">Traffic · 18 m</option>
+          <option value="blind">Blind corner</option>
+          <option value="open">Open view</option>
+          <option value="stay">Pedestrian stops</option>
+          <option value="quiet">Empty street</option>
+        </select>
+      </div>
+      <div class="cr-read"><b id="cr-phase" role="status"></b><output id="cr-speed"></output></div>
+      <div class="cr-road"><div></div></div>
+      <div class="cr-read cr-meta"><output id="cr-observe"></output><output id="cr-time"></output></div>
+      <div class="cr-pair">
+        <button aria-pressed="true" id="cr-assist" title="Switch roadside sensing and restart">
+          Roadside sensor
+        </button>
+        <button id="cr-person">+ Pedestrian</button>
+      </div>
+      <div class="cr-controls">
+        <button id="cr-play"></button>
+        <button id="cr-reset" aria-label="Restart crossing"><i data-lucide="rotate-ccw"></i></button>
+        <button id="cr-rate" aria-label="Playback speed">1×</button>
+        <button id="cr-rays" aria-pressed="true">Scan</button>
+        <button id="cr-camera" aria-label="Change camera">Follow</button>
+      </div>
+      <small>Simulated actors · Kinematics · 200 ms sensing delay</small>
     </section>
     <section id="delivery" class="card" hidden aria-label="Fulton delivery">
       <div class="spread">
@@ -338,6 +363,10 @@
       </div>
     </section>
     <section id="street" hidden class="card quick">
+      <div class="floor-line">
+        <strong>Street views</strong
+        ><button id="main-map" aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
       <div id="places" class="selector"></div>
       <div id="facade-view">
         <div id="street-frame"></div>
@@ -363,13 +392,58 @@
       <small id="street-desc"></small>
       <a id="street-open" class="primary"></a>
     </section>
+    <dialog id="cinema" aria-labelledby="cinema-title">
+      <div class="screen-head">
+        <div>
+          <small>ISAAC SIM &nbsp; / &nbsp; SUSSEX</small>
+          <h2 id="cinema-title">Main road to Fulton 112</h2>
+        </div>
+        <button id="cinema-close" aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <div class="screen">
+        <video
+          id="tour"
+          aria-label="Simulated route through Fulton"
+          controls
+          playsinline
+          muted
+          preload="none"
+        ></video>
+        <span id="tour-alert" role="status" hidden
+          >Film unavailable. Explore the route in 3D below.</span
+        >
+      </div>
+      <div id="chapters" role="group" aria-label="Jump to a landmark">
+        <button>Road</button><button>Entrance</button><button>Lift</button><button>Corridor</button
+        ><button>Room 112</button>
+      </div>
+      <p id="cinema-copy">
+        Rendered camera tour in Isaac Sim. Door widths, lift height and furnishings are illustrative. The
+        interactive map runs in your browser.
+      </p>
+      <div class="screen-actions">
+        <a id="tour-walk" href="./?campus=sussex&amp;mode=walk&amp;building=w103649001&amp;entry=lift"
+          >Walk the route</a
+        >
+        <a id="tour-drive" href="./?campus=sussex&amp;mode=delivery&amp;driver=biped">Try G1 in 3D</a>
+      </div>
+    </dialog>
     <dialog id="workbench" class="card">
       <div class="floor-line">
         <h2>Tools and help</h2>
         <button id="close-tools" aria-label="Close"><i data-lucide="x"></i></button>
       </div>
-      <p>Main map shows the campuses. Detailed map opens reconstructed views and street imagery.</p>
+      <p>
+        Switch between Natural and Classic in Layers. For local views, select a building or open A27
+        street imagery.
+      </p>
       <section id="tool-cards">
+        <button id="street-resume">
+          <i data-lucide="scan"></i
+          ><span
+            ><b>Street views</b><small>Selected building views and opt-in road imagery.</small></span
+          >
+        </button>
         <a id="studio" href="./world.html"
           ><i data-lucide="bot"></i
           ><span

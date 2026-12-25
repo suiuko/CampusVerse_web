@@ -6,6 +6,18 @@ Explore two neighbouring campuses in Falmer, England. Drive along the main road,
 
 [![Aerial view of CampusVerse. Open the interactive map.](./preview.jpg)](https://suiuko.github.io/CampusVerse_web/)
 
+## Follow the route to Fulton 112
+
+[Watch the Isaac Sim tour](https://suiuko.github.io/CampusVerse_web/?campus=sussex&show=isaac&lang=en) · [中文导览](https://suiuko.github.io/CampusVerse_web/?campus=sussex&show=isaac&lang=zh) · [Walk through the entrance](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=w103649001&entry=lift&lang=en) · [Try G1 in the browser](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=delivery&driver=biped&lang=en)
+
+Select **Isaac Sim** at the top of the map. Jump to the entrance, lift, first-floor corridor or room 112 in the 24-second rendered tour. This film shows a virtual camera moving between landmarks. It contains no robot experiments or field footage. The lift and interior dimensions include modelling assumptions.
+
+Use **Layers** to choose Natural or Classic on one map. Hold either **Shift** key or the **2×** button while walking or driving to advance browser time twice as quickly. Release to resume normal speed. The interactive model runs in the browser. All Isaac Lab dynamics runs stay offline.
+
+打开地图顶部的 **Isaac Sim**，可按章节观看主路、南门、电梯、一楼走廊和 112 室的场景导览。24 秒短片由虚拟相机离线渲染。楼层高度、电梯、门宽和家具含模拟设定。视频中没有真机实验或现场影像。
+
+**图层** 提供自然材质和轻量卡通。漫游或驾驶时，按住任一 **Shift** 键或长按 **2×** 按钮加速，松开恢复正常速度。网页执行简化运动学，Isaac Lab 动力学回放保留在本地。
+
 ## Terrain along the route
 
 [Follow G1 on the road](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=convoy&driver=biped&stop=road&lang=en) · [中文版 · 主路纵坡](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=convoy&driver=biped&stop=road&lang=zh)
@@ -98,14 +110,14 @@ Pick a robot at Sussex or open a link above. The simulation starts on the same r
 
 Press **W** or push the stick up. The slope control shows pitch and roll. Tap it to switch between the trial and the main road. Speed drops on inclines. A sharp ledge, inadequate grip or excessive side slope can still stop the model.
 
-This is a browser simulation with a fixed starting point. Door positions, doorway clearance, cabin alignment, floor heights and furniture include assumptions. This route is unsuitable for real access or robot control. The public detailed map uses selected rendered views. It remembers the last selected frame when you switch back within a campus. The recorded corridor volume and collision model stay offline.
+This is a browser simulation with a fixed starting point. Door positions, doorway clearance, cabin alignment, floor heights and furniture include assumptions. This route is unsuitable for real access or robot control. Select **Tools and help → Street views** for individual views. The recorded corridor volume and collision model stay offline.
 
-## Two maps
+## Map and street views
 
 | View | Try it |
 | --- | --- |
 | **[Main map](https://suiuko.github.io/CampusVerse_web/?lang=en)** | Search for a building, walk, drive a robot, open a floor plan or compare outdoor routes. The mini map shows the camera focus or your simulated position. |
-| **[Detailed map](https://suiuko.github.io/CampusVerse_web/?lang=en&mode=detail&spot=r5650417)** | Drag through selected pre-rendered 3D Gaussian Splatting views at Falmer House, Chichester II and Pevensey I. Select A27 for opt-in street imagery near either campus. The public view covers individual sites. |
+| **[Street views](https://suiuko.github.io/CampusVerse_web/?lang=en&mode=detail&spot=r5650417)** | Drag through selected pre-rendered 3D Gaussian Splatting views at Falmer House, Chichester II and Pevensey I. Select A27 for opt-in street imagery near either campus. The public view covers individual sites. |
 
 ### Try a 60-second visit
 
@@ -164,14 +176,14 @@ Fulton 漫游复用 OpenStreetMap 的局部室内几何。[校方楼层索引](h
 
 **坡道体验**　[Sussex](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=drive&driver=biped&slope=1&lang=zh) · [Brighton](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=drive&driver=ackermann&slope=1&lang=zh)。按住 W 或向上推摇杆。点「坡道」切换到主路，↗ 和 ↔ 分别显示模拟纵坡、横坡。陡坡、横坡和地面突变仍可能触发停车。所有结果仅供仿真演示。
 
-精细地图记住同一校园上次查看的机位。公网仅展示已审核的预渲染视图和可选街景，原始采集、局部高斯体和激光碰撞模型均保留在本地。
+从「工具与帮助」打开街景，可查看已审核的局部渲染。原始采集、局部高斯体和激光碰撞模型保留在本地。
 
-两校共用一套界面。左上角切换校区，顶部只分两种地图。我们希望用有限的现场时间，找出最值得再测、最可能改变机器人路线的地点。
+两校共用一套界面。左上角切换校区，顶部可以打开场景导览。我们希望用有限的现场时间，找出最值得再测、最可能改变机器人路线的地点。
 
 | 地图 | 可以做什么 |
 | --- | --- |
 | [主地图](https://suiuko.github.io/CampusVerse_web/?lang=zh) | 用风格化校园找楼、步行、驾驶、看室内和规划路线。小地图跟随当前位置或镜头焦点。 |
-| [精细地图](https://suiuko.github.io/CampusVerse_web/?mode=detail&spot=r5650417&lang=zh) | 查看 Falmer House、Chichester II、Pevensey I 三处局部 3DGS 预渲染机位，或按需打开 A27 道路街景。公网暂未覆盖全校园实景。 |
+| [街景与局部视图](https://suiuko.github.io/CampusVerse_web/?mode=detail&spot=r5650417&lang=zh) | 查看 Falmer House、Chichester II、Pevensey I 三处局部 3DGS 预渲染机位，或按需打开 A27 道路街景。公网暂未覆盖全校园实景。 |
 
 - **[开车穿过 Sussex 拱门](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=drive&driver=ackermann&lang=zh)** 或 [从 Brighton 出发](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=drive&lang=zh)。点「机器人」选车，用 **W/S** 前后、**A/D** 转向，也可以用方向键。**V** 换车，**空格**刹车，**R** 复位，**Esc** 退出。手机用摇杆，拖动画面转动镜头。
 - **[进 Fulton 找 112 室](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=w103649001&mode=inside&floor=1&lang=zh)**。选房间后点「进入室内」。小图跟随位置，绿点表示地图中标注的门。Sussex 5 栋楼合计 8 层有局部室内资料，另外 7 栋提供带校方楼层信息的轮廓示意。方括号是列表索引。
