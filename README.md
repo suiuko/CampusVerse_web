@@ -25,6 +25,13 @@ The [Environment Agency first-return surface](https://environment.data.gov.uk/da
 The hall follows an OpenStreetMap room outline. The [Sussex room directory](https://www.sussex.ac.uk/studentsystems/roompic.php?asset=328) and [campus floor index](https://www.sussex.ac.uk/studentsystems/plans/Pev1.php) identify the lecture theatre. The approach, seating and fittings are simulated. Use the university's own directions when visiting.
 
 
+## See steps and street furniture
+
+Walk around [Sussex](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=w111280220&lang=en) or [Brighton Falmer](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=walk&building=w154329641&lang=en). Tap **Steps · Posts** below the nearby map to toggle orange stair lines and purple bollard dots. The full-campus view hides this detail. The terrain profile estimates the next 12 metres.
+
+The browser draws 198 street features from mapped points across the two sites, including benches, bollards, bins, lamps and cycle stands. Dimensions and orientations are illustrative. These objects provide visual context only. The map may miss obstacles or suggest unavailable entrances. Do not use it to judge real access or safety.
+
+
 ## See the terrain ahead
 
 [Walk at Sussex](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=w111280220&lang=en) · [Walk at Brighton Falmer](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=walk&building=w154329641&lang=en)
