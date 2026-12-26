@@ -25,6 +25,17 @@ The [Environment Agency first-return surface](https://environment.data.gov.uk/da
 The hall follows an OpenStreetMap room outline. The [Sussex room directory](https://www.sussex.ac.uk/studentsystems/roompic.php?asset=328) and [campus floor index](https://www.sussex.ac.uk/studentsystems/plans/Pev1.php) identify the lecture theatre. The approach, seating and fittings are simulated. Use the university's own directions when visiting.
 
 
+## Try two more entrances
+
+[Walk to Bramber House](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=w111280220&entry=sketch&lang=en) · [Explore a Falmer residence](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=walk&building=w154329641&entry=sketch&lang=en)
+
+Walk forward from the approach. Simulated doors now favour straight wall sections and gentler slopes. Door positions, rooms and clearances are illustrative. Check campus guidance for actual access.
+
+[中文 · 走进 Bramber House](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=w111280220&entry=sketch&lang=zh) · [中文 · Falmer 宿舍模拟入口](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=walk&building=w154329641&entry=sketch&lang=zh)
+
+从门前向前移动即可进入。模拟入口优先选择墙面完整、坡度平缓的位置。门位、室内布局和净宽均为推演，实际通行请参考校方指引。
+
+
 ## Follow the route to Fulton 112
 
 [Watch the Isaac Sim tour](https://suiuko.github.io/CampusVerse_web/?campus=sussex&show=isaac&lang=en) · [中文导览](https://suiuko.github.io/CampusVerse_web/?campus=sussex&show=isaac&lang=zh) · [Walk through the entrance](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=w103649001&entry=lift&lang=en) · [Try G1 in the browser](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=delivery&driver=biped&lang=en)
