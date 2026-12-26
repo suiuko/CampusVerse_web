@@ -6,6 +6,17 @@ Explore two neighbouring campuses in Falmer, England. Drive along the main road,
 
 [![Aerial view of CampusVerse. Open the interactive map.](./preview.jpg)](https://suiuko.github.io/CampusVerse_web/)
 
+## Follow the street lights
+
+[Sussex at night](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&ground=lamps&season=autumn&hour=22&lang=en) · [Brighton after rain](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=walk&ground=lamps&weather=rain&hour=22&lang=en)
+
+Choose **Map layers → Environment → Night walk**. Move the clock back to noon to compare the same spot by day. Lamp positions come from OpenStreetMap. Light coverage, seasonal litter, stair edge contrast, facade trim and furniture details are illustrative. The map cannot establish whether a route is lit or accessible.
+
+[萨塞克斯夜游](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&ground=lamps&season=autumn&hour=22&lang=zh) · [布莱顿雨夜](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=walk&ground=lamps&weather=rain&hour=22&lang=zh)
+
+从「地图图层 → 环境 → 路灯夜游」进入，拨动时间滑块即可在原地对照昼夜。灯位来自 OpenStreetMap。照明范围、落叶、台阶色带、立面及设施细节是模拟效果，不能据此判断现场照明与通行条件。
+
+
 ## See the campuses through the seasons
 
 [Spring at Falmer House](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=r5650417&season=spring&hour=9&lang=en) · [Sussex in the rain](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&ground=road&season=autumn&weather=rain&hour=15.5&lang=en) · [Winter at Falmer Library](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=walk&building=w154044783&season=winter&weather=snow&hour=10&lang=en)
