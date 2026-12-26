@@ -25,6 +25,17 @@ The [Environment Agency first-return surface](https://environment.data.gov.uk/da
 The hall follows an OpenStreetMap room outline. The [Sussex room directory](https://www.sussex.ac.uk/studentsystems/roompic.php?asset=328) and [campus floor index](https://www.sussex.ac.uk/studentsystems/plans/Pev1.php) identify the lecture theatre. The approach, seating and fittings are simulated. Use the university's own directions when visiting.
 
 
+## See the terrain ahead
+
+[Walk at Sussex](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=w111280220&lang=en) · [Walk at Brighton Falmer](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=walk&building=w154329641&lang=en)
+
+In outdoor walk and robot views, the mini map shows a 12 m terrain profile along the current heading. The percentage estimates net rise divided by horizontal distance. Tap the map to switch between local and campus scale. The profile hides in overview and inside buildings. Bridges, steps and obstacles can differ from the terrain. Check access with the university before visiting.
+
+[中文 · 萨塞克斯](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=w111280220&lang=zh) · [中文 · 布莱顿](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=walk&building=w154329641&lang=zh)
+
+在室外漫游或操控机器人时，小地图下方显示朝向前方 12 米的地形剖面。百分比按起终点高差与水平距离估算。点按地图切换范围。进入建筑或查看全校时，剖面自动隐藏。台阶、桥面和障碍可能与地面高程不同，实际通行请查阅校方指引。
+
+
 ## Try two more entrances
 
 [Walk to Bramber House](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&building=w111280220&entry=sketch&lang=en) · [Explore a Falmer residence](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=walk&building=w154329641&entry=sketch&lang=en)
