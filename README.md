@@ -6,6 +6,15 @@ Explore two neighbouring campuses in Falmer, England. Drive along the main road,
 
 [![Aerial view of CampusVerse. Open the interactive map.](./preview.jpg)](https://suiuko.github.io/CampusVerse_web/)
 
+## From the pavement to the doorway
+
+[Walk up the Sussex steps](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&ground=steps&lang=en) · [Explore Brighton Sport & Health Complex](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&building=w386609508&lang=en) · [Find the cycle shelter](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=w909747801&lang=en)
+
+Choose **Natural** and open **Building details and tools** to check a height source. Local height estimates use public Environment Agency elevation data. Some roofs, walls, steps, ground finishes and interior fittings are illustrative. **Nearby Street View** opens Google Maps separately, with a suggested viewpoint and direction where possible. Coverage varies. The viewer does not load Google imagery.
+
+在自然材质模式下选中建筑，展开详情即可查看高度来源。屋面高度可能来自公开高程数据或模拟假设，台阶和室内设施仍需现场核验。街景链接只在外部地图打开，校园模型不含谷歌街景影像。请以现场标志和校方无障碍指南为准。
+
+
 ## Read the buildings and steps
 
 [Sussex steps](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&ground=steps&season=autumn&hour=10&lang=en) · [Falmer Library](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&building=w154044783&lang=en) · [Medical School](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=w169092567&lang=en)
