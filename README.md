@@ -6,6 +6,17 @@ Explore two neighbouring campuses in Falmer, England. Drive along the main road,
 
 [![Aerial view of CampusVerse. Open the interactive map.](./preview.jpg)](https://suiuko.github.io/CampusVerse_web/)
 
+## Read the buildings and steps
+
+[Sussex steps](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&ground=steps&season=autumn&hour=10&lang=en) · [Falmer Library](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&building=w154044783&lang=en) · [Medical School](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=w169092567&lang=en)
+
+Choose a building, then open **Building details and tools** for its height source. The natural view uses additional estimates derived from Environment Agency first and last returns. The [Sussex university directory](https://www.sussex.ac.uk/studentsystems/plans/roomplan.php) provides teaching room references. Its plans are schematic. The [Brighton campus guide](https://www.brighton.ac.uk/about-us/contact-us/maps/falmer-campus.aspx) helps identify sites. The viewer infers individual risers and some stair widths. It cannot certify step dimensions, access or a safe route.
+
+[台阶漫游](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&ground=steps&season=autumn&hour=10&lang=zh) · [布莱顿图书馆](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&building=w154044783&lang=zh) · [医学院](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=w169092567&lang=zh)
+
+点击楼栋可查看高度来源。自然材质版新增英国环境署激光雷达回波估计。部分楼层提供校方导览链接。教学楼示意图、台阶和推演门厅均不能用于判定现场通行条件。
+
+
 ## Follow the street lights
 
 [Sussex at night](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&ground=lamps&season=autumn&hour=22&lang=en) · [Brighton after rain](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=walk&ground=lamps&weather=rain&hour=22&lang=en)
