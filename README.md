@@ -6,6 +6,21 @@ Explore two neighbouring campuses in Falmer, England. Drive along the main road,
 
 [![Aerial view of CampusVerse. Open the interactive map.](./preview.jpg)](https://suiuko.github.io/CampusVerse_web/)
 
+## Enter Richmond and the libraries
+
+[Richmond](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=w103649023&mode=walk&entry=sketch&lang=en) · [Sussex Library Square](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=r9969123&mode=walk&entry=sketch&lang=en) · [North entrance](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=r9969123&mode=walk&entry=north&lang=en) · [Falmer Library](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&building=w154044783&mode=walk&entry=sketch&lang=en)
+
+Choose a building, select a level in the cutaway, then use **Walk in** or the named entrance. Try the lift and stairs in Richmond or select **≈ AS03** on level 1. The [Richmond access guide](https://www.accessable.co.uk/university-of-sussex/access-guides/richmond-building) describes five steps after the entrance. The [Sussex Library guide](https://www.sussex.ac.uk/library/using-the-library/accessibility) distinguishes the main entrance from the north door. The [Falmer Library guide](https://www.accessable.co.uk/university-of-brighton/falmer-campus-brighton/access-guides/falmer-library) describes its entrance, but the location in the viewer is estimated.
+
+[走进 Richmond](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=w103649023&mode=walk&entry=sketch&lang=zh) · [萨塞克斯图书馆正门](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=r9969123&mode=walk&entry=sketch&lang=zh) · [北门](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=r9969123&mode=walk&entry=north&lang=zh) · [布莱顿 Falmer 图书馆](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&building=w154044783&mode=walk&entry=sketch&lang=zh)
+
+点楼查看分层剖面，选入口后从门外走入。Richmond 的 1 层可选择「≈ AS03」。萨塞克斯图书馆可从广场或北门进入，北地下室仅有目录。布莱顿图书馆入口位置为推演。建筑详情分别标明外墙材料、高度、漫游入口与室内资料来源。
+
+**Simulation only.** A matching OpenStreetMap door indicates map alignment. It does not establish public access, surveyed geometry or an accessible route. Room partitions, roof profiles, glazing, step locations and furnishings are illustrative. Some small buildings have a single open space. Outdoor route targets can differ from visitor doors. Street View opens separately. No Google imagery is included.
+
+门点对齐只表示与地图坐标相符。隔间、屋脊、门窗和部分楼层均为模拟。部分小建筑仅有开放空间。室外路线终点可能与漫游入口不同。请以校方通行规定与现场标志为准。
+
+
 ## From the pavement to the doorway
 
 [Walk up the Sussex steps](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&ground=steps&lang=en) · [Explore Brighton Sport & Health Complex](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&building=w386609508&lang=en) · [Find the cycle shelter](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=w909747801&lang=en)
