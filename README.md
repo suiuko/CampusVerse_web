@@ -6,6 +6,17 @@ Explore two neighbouring campuses in Falmer, England. Drive along the main road,
 
 [![Aerial view of CampusVerse. Open the interactive map.](./preview.jpg)](https://suiuko.github.io/CampusVerse_web/)
 
+## Visit a lecture theatre or a sample room
+
+[Richmond level 2 via the lift](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=w103649023&mode=walk&entry=sketch&lang=en) · [JMS lecture theatre](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=w105340159&mode=walk&entry=sketch&lang=en) · [Northfield](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=w247239520&mode=walk&entry=sketch&lang=en) · [Paddock Field](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&building=w373406722&mode=walk&entry=sketch&lang=en) · [Ringmer House](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&building=w154044774&mode=walk&entry=sketch&lang=en)
+
+At Richmond, ride the lift up one level to see the corrected landing. At JMS, enter through the shared lobby and select **≈ JMS 1A1**. At a residence, select **≈ Sample room**. **≈** indicates an illustrative destination. Visitors should check access with the university before travelling.
+
+The [JMS teaching plan](https://www.sussex.ac.uk/studentsystems/plans/JMS1.php) informs the lobby layout. [Sussex room examples](https://www.sussex.ac.uk/study/accommodation/on-campus/northfield) and [Brighton room areas](https://www.brighton.ac.uk/accommodation-and-locations/university-accommodation/falmer-halls.aspx) inform the sample interiors. The [East Slope diagram](https://www.sussex.ac.uk/study/documents/east-slope-and-swanborough-map.pdf) indicates entrance sides. [Ringmer](https://www.accessable.co.uk/university-of-brighton/falmer-campus-brighton/access-guides/ringmer-house), [Dallington](https://www.accessable.co.uk/university-of-brighton/falmer-campus-brighton/access-guides/dallington-house) and [the laundry](https://www.accessable.co.uk/university-of-brighton/falmer-campus-brighton/access-guides/paddock-field-halls-of-residence-laundry) use selected access-guide details. Door locations without map points, floor layouts and furniture remain approximate. Building footprints and mapped doors © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+
+[走进 Richmond](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=w103649023&mode=walk&entry=sketch&lang=zh) 后按「电梯上行」检查二楼平台。[JMS](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=w105340159&mode=walk&entry=sketch&lang=zh) 从共用门厅进入。[Northfield](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=w247239520&mode=walk&entry=sketch&lang=zh) 和 [Paddock Field](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&building=w373406722&mode=walk&entry=sketch&lang=zh) 可选择「≈ 样板间」。房型参考校方资料，室内排布和未经核实的门位均为推演。模拟通行不代表实际开放。
+
+
 ## Enter Richmond and the libraries
 
 [Richmond](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=w103649023&mode=walk&entry=sketch&lang=en) · [Sussex Library Square](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=r9969123&mode=walk&entry=sketch&lang=en) · [North entrance](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=r9969123&mode=walk&entry=north&lang=en) · [Falmer Library](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&building=w154044783&mode=walk&entry=sketch&lang=en)
