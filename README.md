@@ -8,6 +8,8 @@ Explore two neighbouring campuses in Falmer, England. Drive along the main road,
 
 ## Explore the entrances
 
+Walk through the [John Maynard Smith Building](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=r1687160&mode=walk&entry=sketch&lang=en) to see the tiled corridor and the covered footpath alongside it. The room layout is illustrative.
+
 Start at [Chichester II](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=w973853899&mode=walk&entry=sketch&lang=en), walk down the central corridor or use the room picker. In [Jubilee Large Lecture Theatre](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=w248258094&mode=walk&entry=sketch&lang=en) the seating follows a single auditorium. Compare the [university’s corridor diagram](https://www.sussex.ac.uk/studentsystems/plans/Chi2.php) and [ground floor guide](https://www.sussex.ac.uk/studentsystems/plans/Jub0.php) with the simplified cutaways.
 
 At [Great Wilkins](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&building=w386610204&mode=walk&entry=sketch&lang=en) look left for the lift and right for the stairs. The [access guide](https://www.accessable.co.uk/university-of-brighton/falmer-campus-brighton/access-guides/great-wilkins-halls-of-residence) describes that relationship. The choice of block, entrance point, number of visible levels and room positions are estimates. Visit [Watson](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&building=w371912039&mode=walk&entry=sketch&lang=en) to compare a teaching building.
