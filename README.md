@@ -6,6 +6,16 @@ Explore two neighbouring campuses in Falmer, England. Drive along the main road,
 
 [![Aerial view of CampusVerse. Open the interactive map.](./preview.jpg)](https://suiuko.github.io/CampusVerse_web/)
 
+## Explore the entrances
+
+Start at [Chichester II](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=w973853899&mode=walk&entry=sketch&lang=en), walk down the central corridor or use the room picker. In [Jubilee Large Lecture Theatre](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=w248258094&mode=walk&entry=sketch&lang=en) the seating follows a single auditorium. Compare the [university’s corridor diagram](https://www.sussex.ac.uk/studentsystems/plans/Chi2.php) and [ground floor guide](https://www.sussex.ac.uk/studentsystems/plans/Jub0.php) with the simplified cutaways.
+
+At [Great Wilkins](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&building=w386610204&mode=walk&entry=sketch&lang=en) look left for the lift and right for the stairs. The [access guide](https://www.accessable.co.uk/university-of-brighton/falmer-campus-brighton/access-guides/great-wilkins-halls-of-residence) describes that relationship. The choice of block, entrance point, number of visible levels and room positions are estimates. Visit [Watson](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&building=w371912039&mode=walk&entry=sketch&lang=en) to compare a teaching building.
+
+**Reading the labels**
+An OSM door coincides with an existing map point. A footway estimate uses the surrounding paths to suggest a possible opening. The ≈ sign marks an illustrative space. The [Brighton campus map](https://www.brighton.ac.uk/about-us/contact-us/maps/falmer-campus.aspx) and [accommodation examples](https://www.brighton.ac.uk/accommodation-and-locations/university-accommodation/falmer-halls.aspx) provide context. Door positions, stairs, interior arrangements and gradients in the viewer cannot establish access permission, accessibility or safe routes.
+
+
 ## Visit a lecture theatre or a sample room
 
 [Richmond level 2 via the lift](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=w103649023&mode=walk&entry=sketch&lang=en) · [JMS lecture theatre](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=w105340159&mode=walk&entry=sketch&lang=en) · [Northfield](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=w247239520&mode=walk&entry=sketch&lang=en) · [Paddock Field](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&building=w373406722&mode=walk&entry=sketch&lang=en) · [Ringmer House](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&building=w154044774&mode=walk&entry=sketch&lang=en)
