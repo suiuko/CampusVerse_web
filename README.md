@@ -10,7 +10,7 @@ Explore two neighbouring campuses in Falmer, England. Drive along the main road,
 
 [实景增强 · Sussex](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&v=263) · [轻量卡通](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&style=classic&mode=walk&ground=arrival&v=263) · [English](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=en&v=263) · [Brighton Falmer](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&lang=en&v=263)
 
-打开 Sussex 即可漫游。浏览器会按位置自动加载高细节三维展示模型，无需安装软件或手动下载场景。点击右上方 **S263 · 实景增强** 可跳转到 Richmond、Falmer House、北区、Chichester II 或 Asa Briggs，也可以切回轻量卡通。手机优先加载附近的基础细节。
+打开 Sussex 即可漫游。浏览器会按位置自动加载高细节三维展示模型，无需安装软件或手动下载场景。点击右上方 **S263 · 实景增强** 可跳转到 Richmond、Falmer House、北区、Chichester II 或 Asa Briggs，也可以切回轻量卡通。手机优先加载附近的基础细节。可从其他机位直接跳回 Richmond 查看转角踏步和上层平台。
 
 公开展示版包含 Richmond 转角台阶及临街护栏、Falmer House 实体拱廊、北区步道、树木和 64 栋建筑的外观配置。其中 20 栋的窗格和设施主要按建筑类型推演，楼层与入口位置仍有误差。其他区域和 Brighton Falmer 主要依据公开地图生成。展示模型只用于浏览，不能作为现场测量、通行保证或真机验证结果。**完整高清科研模型可在论文录用后，经授权和隐私复核再公开。** 公开网页中的三维资源可由访问者保存。
 
