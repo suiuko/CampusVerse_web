@@ -6,6 +6,14 @@ Explore two neighbouring campuses in Falmer, England. Drive along the main road,
 
 [![Aerial view of CampusVerse. Open the interactive map.](./preview.jpg)](https://suiuko.github.io/CampusVerse_web/)
 
+## S260 · Open a local scene
+
+[Sussex · 街道漫游](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&mode=walk&ground=road&v=260) · [Brighton Falmer](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&lang=en)
+
+在右上方点 **S260 · 街景** 可以直接进入街道。如果你持有 Sussex 的 S260 实景包，选择 **打开本机实景包** 即可在立体增强图层中查看三维细节。文件仅在当前标签页读取，不上传。刷新、移除实景包或关闭标签页后需要重新选择。分享链接只分享机位。无文件时显示基于公开地图的推演场景。
+
+Select **S260 · Street** to enter the street or open a compatible Sussex S260 `.cvscene` file from your device. The optional geometry stays in this tab and is cleared on reload. A shared link contains only the viewpoint. The public scene is illustrative. No private survey or robot validation results are distributed.
+
 ## Inspect street details
 
 [Walk through Sussex](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&ground=road&lang=en) · [Explore Brighton Falmer](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=walk&ground=road&lang=en)

@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="en">
-  <head><meta name="campusverse-static" content="1">
+  <head><meta name="campusverse-static" content="1"><meta name="campusverse-version" content="260">
+<style>
+#scene-version {position:fixed;top:calc(env(safe-area-inset-top) + 87px);right:24px;z-index:8;display:flex;align-items:center;border:1px solid #a7eed1;background:#103b34;color:white;box-shadow:0 3px 12px #082c2822;border-radius:20px;gap:8px;padding:10px 16px;font:bold 13px system-ui;cursor:pointer}
+#scene-version:before{content:'';width:7px;height:7px;background:#93efb4;border-radius:100%}
+#pack-dialog {font:15px/1.6 system-ui;max-width:min(396px,90vw);box-sizing:border-box;padding:24px;border-radius:20px;border:0;background:#fbfdfc;color:#192f2f;box-shadow:0 16px 48px #16383329}
+#pack-dialog::backdrop{background:#071f2c70}
+#pack-dialog h2{margin:0;font-size:22px}
+#pack-dialog p{color:#48605c;margin:10px 0 18px}
+#pack-dialog button{background:#e6f2ef;padding:11px 15px;font-weight:bold;color:#16483d;cursor:pointer;border-radius:12px;margin:0 6px 6px 0}
+#pack-dialog #go-street{background:#11614c;color:white}
+#pack-dialog button[hidden],#pack-file,.scene-badge[hidden],body:has(#options:not([hidden])) #scene-version,body:has(#panel:not([hidden])) #scene-version,body[data-interior] #scene-version,body:has(#matches:not([hidden])) #scene-version{display:none}
+#street-spot:not([hidden]){display:block;width:100%;border:1px solid #acbfb7;border-radius:9px;padding:9px;background:#f0f7f4;color:#123d32;font-size:15px;margin:0 0 14px}
+#pack-dialog form{float:right}#pack-dialog form button{margin:0;padding:4px 11px;font-size:18px}
+#pack-result{display:block;color:#994f2b;font-size:13px}
+#pack-dialog button[data-lang-toggle]{display:none!important}
+@media(max-width:960px){#scene-version{top:calc(env(safe-area-inset-top) + 162px);font-size:12px;padding:7px 12px;right:10px}}
+</style>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#e1ebdf" />
@@ -22,7 +38,7 @@
     />
     <link rel="icon" type="image/svg+xml" href="./assets/public-mark-DuikoLV6.svg" />
     <title>CampusVerse · 3D campus explorer</title>
-    <script type="module" crossorigin src="./assets/index-DAxHWO8B.js"></script>
+    <script type="module" crossorigin src="./assets/index-CRg3x8md.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="./assets/language-CRgj5Gwc.js">
     <link rel="stylesheet" crossorigin href="./assets/index-BN4fID22.css">
@@ -550,5 +566,7 @@
         ><span>·</span><button id="source">Map data</button>
       </div>
     </footer>
-  </body>
+  <button type="button" class="scene-badge" id="scene-version" aria-haspopup="dialog">S260</button>
+<dialog id="pack-dialog" aria-labelledby="pack-title"><form method="dialog"><button aria-label="Close">×</button></form>
+<h2 id="pack-title"></h2><p id="pack-description"></p><select id="street-spot" aria-label="Street viewpoint"><option value="north">Richmond · Shawcross</option><option value="arch">Chichester II</option><option value="asa">Asa Briggs Lecture Theatre</option></select><button id="go-street"></button><button id="choose-pack"></button><button id="clear-pack" hidden></button><input hidden type="file" accept=".cvscene" id="pack-file"><output id="pack-result" aria-live="polite"></output></dialog></body>
 </html>
