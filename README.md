@@ -6,21 +6,25 @@ Explore two neighbouring campuses in Falmer, England. Drive along the main road,
 
 [![Aerial view of CampusVerse. Open the interactive map.](./preview.jpg)](https://suiuko.github.io/CampusVerse_web/)
 
-## S260 · Open a local scene
+## S261 · Walk through Sussex
 
-[Sussex · 街道漫游](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&mode=walk&ground=road&v=260) · [Brighton Falmer](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&lang=en)
+[实景增强 · Sussex](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&v=261) · [轻量卡通](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&style=classic&mode=walk&ground=arrival&v=261) · [English](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=en&v=261) · [Brighton Falmer](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&lang=en&v=261)
 
-在右上方点 **S260 · 街景** 可以直接进入街道。如果你持有 Sussex 的 S260 实景包，选择 **打开本机实景包** 即可在立体增强图层中查看三维细节。文件仅在当前标签页读取，不上传。刷新、移除实景包或关闭标签页后需要重新选择。分享链接只分享机位。无文件时显示基于公开地图的推演场景。
+打开 Sussex 即可漫游。浏览器会按位置自动加载经过简化、脱敏的三维展示模型，无需安装软件或手动下载场景。点击右上方 **S261 · 实景增强** 可跳转到 Richmond、Chichester II 或 Asa Briggs，也可以切回轻量卡通。手机优先加载附近的基础细节。
 
-Select **S260 · Street** to enter the street or open a compatible Sussex S260 `.cvscene` file from your device. The optional geometry stays in this tab and is cleared on reload. A shared link contains only the viewpoint. The public scene is illustrative. No private survey or robot validation results are distributed.
+公开展示版保留部分街道和 29 栋建筑的近似外观。其他区域和 Brighton Falmer 主要依据公开地图生成。展示模型只用于浏览，不能作为现场测量、通行保证或真机验证结果。**完整高清科研模型可在论文录用后，经授权和隐私复核再公开。** 公开网页中的精简资源可由访问者保存。
+
+Start walking in Sussex. Nearby display geometry loads automatically. Use **S261 · Enhanced** to jump between three streets or switch to Classic. Phones load a smaller set of details. The simplified, de-identified preview includes approximate street details and façade treatments for 29 buildings. Other areas and Brighton Falmer use the public map. The viewer is illustrative and provides no evidence of real robot performance.
+
+**The full-resolution research model may be released after paper acceptance, subject to permission and privacy review.** Visitors can save the simplified public assets. Full research scenes, survey recordings, training weights and development sources remain private.
 
 ## Inspect street details
 
 [Walk through Sussex](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&ground=road&lang=en) · [Explore Brighton Falmer](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=walk&ground=road&lang=en)
 
-Open **Layers** and toggle **Street details** to compare the kerbs, building trim, tree bases and street furniture. These shapes are generated from public map features. They are illustrative and do not change robot collisions. In outdoor walk mode choose **Copy walk viewpoint** and include the link with a description of any misplaced feature. No feedback is sent automatically.
+Open **Layers** and toggle **Street details** to compare the kerbs, building trim, tree bases and street furniture. These details combine public map features with simplified reconstructions in parts of Sussex. They are illustrative and do not change robot collisions. In outdoor walk mode choose **Copy walk viewpoint** and include the link with a description of any misplaced feature. No feedback is sent automatically.
 
-中文界面下，在“图层”中切换“街道细节”。室外漫游时可用“复制漫游机位”分享位置与视角。公开版的补充几何依据公开地图推演，不包含现场采集数据。
+中文界面下，在“图层”中切换“街道细节”。室外漫游时可用“复制漫游机位”分享位置与视角。Sussex 的部分室外细节来自简化重建，公开版不分发原始采集记录。
 
 ## Explore the entrances
 
