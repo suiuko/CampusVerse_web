@@ -6,15 +6,15 @@ Explore two neighbouring campuses in Falmer, England. Drive along the main road,
 
 [![Aerial view of CampusVerse. Open the interactive map.](./preview.jpg)](https://suiuko.github.io/CampusVerse_web/)
 
-## S261 · Walk through Sussex
+## S262 · Walk through Sussex
 
-[实景增强 · Sussex](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&v=261) · [轻量卡通](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&style=classic&mode=walk&ground=arrival&v=261) · [English](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=en&v=261) · [Brighton Falmer](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&lang=en&v=261)
+[实景增强 · Sussex](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&v=262) · [轻量卡通](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&style=classic&mode=walk&ground=arrival&v=262) · [English](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=en&v=262) · [Brighton Falmer](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&lang=en&v=262)
 
-打开 Sussex 即可漫游。浏览器会按位置自动加载经过简化、脱敏的三维展示模型，无需安装软件或手动下载场景。点击右上方 **S261 · 实景增强** 可跳转到 Richmond、Chichester II 或 Asa Briggs，也可以切回轻量卡通。手机优先加载附近的基础细节。
+打开 Sussex 即可漫游。浏览器会按位置自动加载经过简化、脱敏的三维展示模型，无需安装软件或手动下载场景。点击右上方 **S262 · 实景增强** 可跳转到 Richmond、Chichester II 或 Asa Briggs，也可以切回轻量卡通。手机优先加载附近的基础细节。
 
-公开展示版保留部分街道和 29 栋建筑的近似外观。其他区域和 Brighton Falmer 主要依据公开地图生成。展示模型只用于浏览，不能作为现场测量、通行保证或真机验证结果。**完整高清科研模型可在论文录用后，经授权和隐私复核再公开。** 公开网页中的精简资源可由访问者保存。
+公开展示版包含 Richmond 临街护栏、沿线树木、垃圾桶、路缘和 43 栋建筑的近似外观。部分细节为推演，楼层与入口位置仍有误差。其他区域和 Brighton Falmer 主要依据公开地图生成。展示模型只用于浏览，不能作为现场测量、通行保证或真机验证结果。**完整高清科研模型可在论文录用后，经授权和隐私复核再公开。** 公开网页中的精简资源可由访问者保存。
 
-Start walking in Sussex. Nearby display geometry loads automatically. Use **S261 · Enhanced** to jump between three streets or switch to Classic. Phones load a smaller set of details. The simplified, de-identified preview includes approximate street details and façade treatments for 29 buildings. Other areas and Brighton Falmer use the public map. The viewer is illustrative and provides no evidence of real robot performance.
+Start walking in Sussex. Nearby display geometry loads automatically. Use **S262 · Enhanced** to jump between three streets or switch to Classic. Phones load a smaller set of details. The simplified, de-identified preview includes approximate railings along Richmond, street furniture, vegetation, kerbs and façade treatments for 43 buildings. Other areas and Brighton Falmer use the public map. The viewer is illustrative and provides no evidence of real robot performance.
 
 **The full-resolution research model may be released after paper acceptance, subject to permission and privacy review.** Visitors can save the simplified public assets. Full research scenes, survey recordings, training weights and development sources remain private.
 
