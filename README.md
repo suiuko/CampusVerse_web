@@ -6,6 +6,14 @@ Explore two neighbouring campuses in Falmer, England. Drive along the main road,
 
 [![Aerial view of CampusVerse. Open the interactive map.](./preview.jpg)](https://suiuko.github.io/CampusVerse_web/)
 
+## Inspect street details
+
+[Walk through Sussex](https://suiuko.github.io/CampusVerse_web/?campus=sussex&mode=walk&ground=road&lang=en) · [Explore Brighton Falmer](https://suiuko.github.io/CampusVerse_web/?campus=brighton_falmer&mode=walk&ground=road&lang=en)
+
+Open **Layers** and toggle **Street details** to compare the kerbs, building trim, tree bases and street furniture. These shapes are generated from public map features. They are illustrative and do not change robot collisions. In outdoor walk mode choose **Copy walk viewpoint** and include the link with a description of any misplaced feature. No feedback is sent automatically.
+
+中文界面下，在“图层”中切换“街道细节”。室外漫游时可用“复制漫游机位”分享位置与视角。公开版的补充几何依据公开地图推演，不包含现场采集数据。
+
 ## Explore the entrances
 
 Walk through the [John Maynard Smith Building](https://suiuko.github.io/CampusVerse_web/?campus=sussex&building=r1687160&mode=walk&entry=sketch&lang=en) to see the tiled corridor and the covered footpath alongside it. The room layout is illustrative.
