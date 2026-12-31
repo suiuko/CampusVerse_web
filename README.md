@@ -6,15 +6,19 @@ Explore two neighbouring campuses in Falmer, England. Drive along the main road,
 
 [![Aerial view of CampusVerse. Open the interactive map.](./preview.jpg)](https://suiuko.github.io/CampusVerse_web/)
 
-## S265 · Walk through Sussex
+## S266 · Walk through Sussex
 
-[Richmond 门厅](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&mode=walk&inspect=81.69,-64.80,-1.344,-0.11&v=265.1) · [Richmond 南侧](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&mode=walk&inspect=86.21,-81.54,0.14,0.014&v=265.1) · [北区宿舍](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&mode=walk&inspect=-103.18,462.46,0.12,0.035&v=265.1) · [进入 Sussex](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&v=265.1) · [Chichester II 台阶](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&mode=walk&inspect=97.66,-144.89,0.23,-0.055&v=265.1) · [斜柱连廊](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&mode=walk&inspect=0.78,83.56,0.20,0.01&v=265.1) · [骑行道](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&mode=walk&inspect=-16.54,-8.67,-2.91,-0.04&v=265.1) · [Bramber House](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&mode=walk&inspect=-62.19,129.5,-2.80,-0.07&v=265.1) · [轻量版](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&style=classic&mode=walk&ground=arrival&v=265.1)
+[Silverstone 拱门](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&mode=walk&inspect=-124.65,-56.4,2.324,0.085&v=266) · [Arts A 连廊](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&mode=walk&inspect=-7.67,-99.97,2.656,0.012&v=266) · [Richmond 门厅](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&mode=walk&inspect=81.69,-64.80,-1.344,-0.11&v=266) · [Richmond 南侧](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&mode=walk&inspect=86.21,-81.54,0.14,0.014&v=266) · [北区宿舍](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&mode=walk&inspect=-103.18,462.46,0.12,0.035&v=266) · [进入 Sussex](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&v=266) · [Chichester II 台阶](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&mode=walk&inspect=97.66,-144.89,0.23,-0.055&v=266) · [斜柱连廊](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&mode=walk&inspect=0.78,83.56,0.20,0.01&v=266) · [骑行道](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&mode=walk&inspect=-16.54,-8.67,-2.91,-0.04&v=266) · [Bramber House](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&mode=walk&inspect=-62.19,129.5,-2.80,-0.07&v=266) · [轻量版](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&style=classic&mode=walk&ground=arrival&v=266)
 
-在 Sussex 选择 **S265 · 实景增强**，可直接跳转到 Richmond 门厅、转角台阶、Swanborough 连廊、West Slope 路口和北区宿舍。北区宿舍按两处视角估计了三层凸窗和小山墙，前场位置仍待核对。Richmond 室内仍为推演。附近模型按需加载，手机使用较轻的细节。键盘使用 WASD 移动，按住 Shift 加速，手机使用左侧摇杆。
+本版增加 Silverstone 拱门、Arts A 柱廊、Fulton 竖窗、Pevensey I 窄窗和北区庭院视角。树冠、开间、屋檐与路缘均为多视角推演，局部遮挡与高度仍有误差。
+
+在 Sussex 选择 **S266 · 实景增强**，可直接跳转到 Richmond 门厅、转角台阶、Swanborough 连廊、West Slope 路口和北区宿舍。北区宿舍按两处视角估计了三层凸窗和小山墙，前场位置仍待核对。Richmond 室内仍为推演。附近模型按需加载，手机使用较轻的细节。键盘使用 WASD 移动，按住 Shift 加速，手机使用左侧摇杆。
 
 新版依据校园实拍估计铺装、建筑分格、台阶、栏杆、路灯和树木形态。部分立面和北区位置仍有不确定性，未确认区域沿用公开地图。展示模型仅供浏览，不代表现场测量或机器人实测。**完整高清科研模型可在论文录用后，经授权和隐私复核再公开。** 网页展示资源可被访问者保存。
 
-Select **S265 · Enhanced** to explore the Richmond forecourt and illustrative interior, reconstructed footways, covered entrances, stairs and street furniture. Use WASD and hold Shift to move faster, or use the touch joystick. Neighbouring meshes load automatically. Some elevations, object positions and façades are approximate. The scene is illustrative and provides no evidence of real robot performance. Other areas and Brighton Falmer use the public map.
+New street views include Silverstone, Arts A, Fulton, Pevensey I and Lewes Court. Some archways and window bays are inferred from street views.
+
+Select **S266 · Enhanced** to explore the Richmond forecourt and illustrative interior, reconstructed footways, covered entrances, stairs and street furniture. Use WASD and hold Shift to move faster, or use the touch joystick. Neighbouring meshes load automatically. Some elevations, object positions and façades are approximate. The scene is illustrative and provides no evidence of real robot performance. Other areas and Brighton Falmer use the public map.
 
 **The full-resolution research model may be released after paper acceptance, subject to permission and privacy review.** Source recordings and development files stay private. Visitors can save browser assets.
 
