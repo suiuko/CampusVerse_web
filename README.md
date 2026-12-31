@@ -8,7 +8,7 @@ Explore two neighbouring campuses in Falmer, England. Drive along the main road,
 
 ## S264 · Walk through Sussex
 
-[进入 Sussex](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&v=264.1) · [Chichester II 台阶](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&mode=walk&inspect=97.66,-144.89,0.23,-0.055&v=264.1) · [斜柱连廊](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&mode=walk&inspect=0.78,83.56,0.20,0.01&v=264.1) · [骑行道](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&mode=walk&inspect=-16.54,-8.67,-2.91,-0.04&v=264.1) · [轻量版](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&style=classic&mode=walk&ground=arrival&v=264.1)
+[进入 Sussex](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&v=264.2) · [Chichester II 台阶](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&mode=walk&inspect=97.66,-144.89,0.23,-0.055&v=264.2) · [斜柱连廊](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&mode=walk&inspect=0.78,83.56,0.20,0.01&v=264.2) · [骑行道](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&mode=walk&inspect=-16.54,-8.67,-2.91,-0.04&v=264.2) · [Bramber House](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&mode=walk&inspect=-62.19,129.5,-2.80,-0.07&v=264.2) · [轻量版](https://suiuko.github.io/CampusVerse_web/?campus=sussex&lang=zh&style=classic&mode=walk&ground=arrival&v=264.2)
 
 在 Sussex 选择 **S264 · 实景增强**，可直接跳转到新建的门廊、转角台阶、步道和桥下骑行道。附近模型按需加载，手机使用较轻的细节。键盘使用 WASD 移动，按住 Shift 加速，手机使用左侧摇杆。
 
